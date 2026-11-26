@@ -1,0 +1,156 @@
+{
+  "fold": 0,
+  "best_epoch": 10,
+  "R1_conv_rel_drift_by_block": {
+    "denseblock1": 0.12010496125590953,
+    "denseblock2": 0.1329576711486426,
+    "denseblock3": 0.17453321175164324,
+    "denseblock4": 0.15498388700382715,
+    "stem": 0.015780774876475334,
+    "transition1": 0.04163874313235283,
+    "transition2": 0.06804270297288895,
+    "transition3": 0.1211705282330513
+  },
+  "R1_top10_drifted_tensors": [
+    {
+      "tensor": "features.denseblock3.denselayer23.conv2.weight",
+      "rel_drift": 0.4081120789051056
+    },
+    {
+      "tensor": "features.denseblock3.denselayer23.conv1.weight",
+      "rel_drift": 0.40594273805618286
+    },
+    {
+      "tensor": "features.denseblock3.denselayer12.conv1.weight",
+      "rel_drift": 0.3182915151119232
+    },
+    {
+      "tensor": "features.denseblock3.denselayer12.conv2.weight",
+      "rel_drift": 0.3105931580066681
+    },
+    {
+      "tensor": "features.denseblock4.denselayer13.conv2.weight",
+      "rel_drift": 0.2975911796092987
+    },
+    {
+      "tensor": "features.denseblock4.denselayer13.conv1.weight",
+      "rel_drift": 0.2778273820877075
+    },
+    {
+      "tensor": "features.denseblock4.denselayer14.conv1.weight",
+      "rel_drift": 0.26392146944999695
+    },
+    {
+      "tensor": "features.denseblock4.denselayer14.conv2.weight",
+      "rel_drift": 0.2494954764842987
+    },
+    {
+      "tensor": "features.denseblock3.denselayer22.conv1.weight",
+      "rel_drift": 0.24539968371391296
+    },
+    {
+      "tensor": "features.denseblock3.denselayer15.conv1.weight",
+      "rel_drift": 0.24227775633335114
+    }
+  ],
+  "R2_norm0_running_var_median": {
+    "pretrained": 1023132.375,
+    "finetuned": 0.5852430462837219
+  },
+  "R2_conv0_rel_drift": 0.015780774876475334,
+  "R3_head": {
+    "w_l2": 0.6646337509155273,
+    "bias": -2.3216495513916016,
+    "n_pos_w": 390,
+    "channels_for_50pct": 67,
+    "channels_for_90pct": 293,
+    "feature_mean_abs": 0.270206093788147,
+    "top10_channels_by_|w|*std": [
+      694,
+      696,
+      656,
+      683,
+      737,
+      727,
+      641,
+      777,
+      530,
+      726
+    ]
+  },
+  "R4_cosine_with_pathology_heads": {
+    "Atelectasis": -0.0010999999940395355,
+    "Consolidation": 0.1363999992609024,
+    "Pneumothorax": 0.15299999713897705,
+    "Edema": 0.12020000070333481,
+    "Effusion": 0.09260000288486481,
+    "Pneumonia": 0.1428000032901764,
+    "Cardiomegaly": 0.11020000278949738,
+    "Lung Lesion": 0.11969999969005585,
+    "Fracture": 0.10509999841451645,
+    "Lung Opacity": 0.020999999716877937,
+    "Enlarged Cardiomediastinum": 0.14190000295639038
+  },
+  "R4_frac_norm2_in_pathology_span": 0.06910636276006699,
+  "R4_expected_frac_if_random": 0.0107421875,
+  "R4_corr_pathology_logits_pretrained_vs_finetuned_features": {
+    "Atelectasis": 0.22005170189965825,
+    "Consolidation": -0.07452054001204773,
+    "Pneumothorax": 0.02721107179706098,
+    "Edema": -0.3439618787730481,
+    "Effusion": 0.3294620869495646,
+    "Pneumonia": 0.15058443980492778,
+    "Cardiomegaly": 0.010060011155564064,
+    "Lung Lesion": -0.26609181179628616,
+    "Fracture": 0.3295338768394446,
+    "Lung Opacity": 0.05115413657016373,
+    "Enlarged Cardiomediastinum": -0.1506545010174721
+  },
+  "R5_cos_w_with_confounder_dirs": {
+    "view=AP": -0.02440212884437755,
+    "view=PA": -0.3192636784396717,
+    "view=NA": 0.1540165028707208,
+    "scanner=1.3.51.0": -0.07960096812086512,
+    "scanner=1.3.12.2": 0.164746537804154,
+    "scanner=1.3.46.670589": -0.04397889569913651,
+    "scanner=1.3.76.6": -0.3044477015507671
+  },
+  "R5_logit_predicts_AP_vs_PA_AUC(train+dev)": 0.7670973658853714,
+  "R5_dev_auc_overall": 0.6346491228070176,
+  "R6_explained_var_PC1_5": [
+    0.556110680103302,
+    0.14618724584579468,
+    0.07720214873552322,
+    0.060599423944950104,
+    0.0320194773375988
+  ],
+  "R6_corr_logit_with_PC1_5(train)": [
+    -0.6139947822347427,
+    0.7706238489034501,
+    -0.04270522269963351,
+    0.011228518816142447,
+    -0.07237894835522643
+  ],
+  "R6_cos_w_with_PC1_5": [
+    -0.13261616230010986,
+    0.32463860511779785,
+    -0.02475588023662567,
+    0.007346857339143753,
+    -0.06515048444271088
+  ],
+  "R6_abs_cos_PC1_with_confounder_dirs": {
+    "view=AP": 0.934428993592442,
+    "view=PA": 0.6456753627607065,
+    "view=NA": 0.9947960907766903,
+    "scanner=1.3.51.0": 0.886612528232803,
+    "scanner=1.3.12.2": 0.9640324860283849,
+    "scanner=1.3.46.670589": 0.8564143070120164,
+    "scanner=1.3.76.6": 0.47375202030677566
+  },
+  "R6_PC1_mortality_AUC_dev": 0.6530701754385965,
+  "R6_PC1_by_view_mean(train)": {
+    "AP": 2.1198351590193054,
+    "PA": 1.6060733642549283,
+    "NA": 12.48455655027409
+  }
+}

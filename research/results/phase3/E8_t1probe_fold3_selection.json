@@ -1,0 +1,19 @@
+{
+  "fold": 3,
+  "E8a": "E8a_pre_t1_std",
+  "E8a_invariant": "E8a_pre_t1_std",
+  "E8b": "E8b_fusion_gamma1.0",
+  "E8b_inv": "E8b_inv_fusion_gamma1.0",
+  "E6_selected": "E6b_norm0_instance",
+  "weight_share_by_category": {
+    "box-geometry": 0.012647524035369034,
+    "global-intensity": 0.8696672557801924,
+    "other": 0.11768522018443843
+  },
+  "forward_pass_budget_images(partial, to transition1)": {
+    "train": 2668,
+    "dev": 668,
+    "test": 1112
+  },
+  "minutes": 9.243388378620148
+}

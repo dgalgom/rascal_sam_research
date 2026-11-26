@@ -1,0 +1,49 @@
+{
+  "members": [
+    "B_single",
+    "E1b_sparse",
+    "E1c_prior",
+    "E1d_bias_shift",
+    "E3b_fusion",
+    "E2a_wiseft",
+    "E2b_block_revert",
+    "E2c_greedy_soup",
+    "E2c_uniform_soup"
+  ],
+  "ensembles": [
+    "ENS_weighted_perfold",
+    "ENS_weighted_pooled",
+    "ENS_uniform"
+  ],
+  "core": [
+    "B_single",
+    "B_ensemble10",
+    "E1b_sparse",
+    "E1c_prior",
+    "E1d_bias_shift",
+    "E3b_fusion",
+    "E2a_wiseft",
+    "E2b_block_revert",
+    "E2c_greedy_soup",
+    "E2c_uniform_soup",
+    "ENS_weighted_perfold",
+    "ENS_weighted_pooled",
+    "ENS_uniform"
+  ],
+  "nboot": 1000,
+  "dup_r": 0.9999,
+  "failed_segmentation_idx": [
+    59,
+    149,
+    166,
+    191,
+    291,
+    301,
+    465,
+    808,
+    899,
+    1022,
+    1034,
+    1052
+  ]
+}

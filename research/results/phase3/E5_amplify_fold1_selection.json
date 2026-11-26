@@ -1,0 +1,10 @@
+{
+  "fold": 1,
+  "E5": null,
+  "reason": "E4 no-go",
+  "E4": {
+    "n_S": 3,
+    "dev_AUC_S": 0.637280701754386,
+    "dev_AUC_S_within_AP": 0.7031900138696254
+  }
+}

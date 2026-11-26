@@ -1,0 +1,15 @@
+{
+  "fold": 2,
+  "E8a": "E8a_ft_t1_std",
+  "E8a_invariant": "E8a_pre_t1_std",
+  "E8b": "E8b_fusion_gamma1.0",
+  "E8b_inv": "E8b_inv_fusion_gamma1.0",
+  "E6_selected": "E6a_input_std",
+  "weight_share_by_category": {},
+  "forward_pass_budget_images(partial, to transition1)": {
+    "train": 2668,
+    "dev": 668,
+    "test": 1112
+  },
+  "minutes": 8.652277318636576
+}

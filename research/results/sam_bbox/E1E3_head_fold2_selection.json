@@ -1,0 +1,6 @@
+{
+  "fold": 2,
+  "E1b": "E1b_sparse_k64",
+  "E1c": "E1c_prior_lambda0.25",
+  "E3b": "E3b_fusion_gamma0.25"
+}

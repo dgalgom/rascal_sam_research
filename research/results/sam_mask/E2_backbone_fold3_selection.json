@@ -1,0 +1,19 @@
+{
+  "fold": 3,
+  "E2a": "B_single_bnrecal",
+  "E2b": "E2b_revert_composed",
+  "E2c": "E2c_greedy_soup",
+  "greedy_soup_epochs": [
+    6,
+    8
+  ],
+  "E2b_reverted_groups": [
+    "G1_db1+tr1"
+  ],
+  "forward_pass_budget_images": {
+    "train": 8671,
+    "dev": 4509,
+    "test": 4726
+  },
+  "minutes": 69.68069718678792
+}

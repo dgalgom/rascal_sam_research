@@ -1,0 +1,133 @@
+{
+  "fold": 0,
+  "net": "finetuned",
+  "n_S": 16,
+  "n_S_by_depth": {
+    "transition1": 0,
+    "transition2": 0,
+    "transition3": 6,
+    "norm5": 10
+  },
+  "n_S_flagged_geometry": 4,
+  "category_counts": {
+    "norm5": {
+      "box-geometry": 90,
+      "global-intensity": 513,
+      "localized": 7,
+      "other": 414
+    },
+    "transition1": {
+      "box-geometry": 7,
+      "global-intensity": 106,
+      "localized": 0,
+      "other": 15
+    },
+    "transition2": {
+      "box-geometry": 7,
+      "global-intensity": 211,
+      "localized": 0,
+      "other": 38
+    },
+    "transition3": {
+      "box-geometry": 32,
+      "global-intensity": 338,
+      "localized": 5,
+      "other": 137
+    }
+  },
+  "dev_AUC_S": 0.5199561403508772,
+  "dev_AUC_S_within_AP": 0.42735768903993204,
+  "test_AUC_S(descriptive)": 0.4681758530183727,
+  "test_AUC_S_within_AP(descriptive)": 0.4835493519441674,
+  "dev_AUC_S_transition3": 0.5256578947368421,
+  "dev_AUC_S_norm5": 0.5195175438596491,
+  "GO_E5": false,
+  "S": [
+    [
+      "transition3",
+      137,
+      1.0
+    ],
+    [
+      "transition3",
+      155,
+      -1.0
+    ],
+    [
+      "transition3",
+      166,
+      -1.0
+    ],
+    [
+      "transition3",
+      177,
+      1.0
+    ],
+    [
+      "transition3",
+      293,
+      1.0
+    ],
+    [
+      "transition3",
+      326,
+      1.0
+    ],
+    [
+      "norm5",
+      28,
+      1.0
+    ],
+    [
+      "norm5",
+      110,
+      1.0
+    ],
+    [
+      "norm5",
+      137,
+      1.0
+    ],
+    [
+      "norm5",
+      155,
+      -1.0
+    ],
+    [
+      "norm5",
+      166,
+      -1.0
+    ],
+    [
+      "norm5",
+      177,
+      1.0
+    ],
+    [
+      "norm5",
+      293,
+      1.0
+    ],
+    [
+      "norm5",
+      326,
+      1.0
+    ],
+    [
+      "norm5",
+      386,
+      1.0
+    ],
+    [
+      "norm5",
+      463,
+      1.0
+    ]
+  ],
+  "minutes": 28.943425011634826,
+  "forward_pass_budget_images": {
+    "train": 1718,
+    "dev": 334,
+    "test": 556
+  }
+}

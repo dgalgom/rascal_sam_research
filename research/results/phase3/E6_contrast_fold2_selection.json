@@ -1,0 +1,22 @@
+{
+  "fold": 2,
+  "E6": "E6a_input_std",
+  "passing_invariance": [
+    "E6a_input_std",
+    "E6a_input_std_bnrecal",
+    "E6b_norm0_instance",
+    "E6b_norm0_instance_bnrecal"
+  ],
+  "inv_threshold": 0.1,
+  "pop_input_mean_sd": [
+    0.20690526068210602,
+    0.30165645480155945
+  ],
+  "epoch": 8,
+  "forward_pass_budget_images": {
+    "train": 2001,
+    "dev": 4529,
+    "test": 1946
+  },
+  "minutes": 52.20002156496048
+}

@@ -1,0 +1,31 @@
+{
+  "fold": 1,
+  "E7": "E7ab_bnrecal",
+  "E7_inv": "E7b_bg_fill_bnrecal+E6a",
+  "passing_gate": [
+    "E7b_bg_fill",
+    "E7b_bg_fill_bnrecal",
+    "E7ab_bnrecal",
+    "E7b_bg_fill_bnrecal+E6a",
+    "E7ab_bnrecal+E6a"
+  ],
+  "gate": 0.05,
+  "train_sub_overlap_leak": {
+    "B_single": 0.720108695652174,
+    "REF_E6b_norm0_instance_bnrecal": 0.8476751207729468,
+    "E7a_mask_pool": 0.7063707729468599,
+    "E7b_bg_fill": 0.5093599033816425,
+    "E7b_bg_fill_bnrecal": 0.5276268115942029,
+    "E7ab_bnrecal": 0.5034722222222222,
+    "E7a_mask_pool+E6b_norm0_instance_bnrecal": 0.8903985507246377,
+    "E7b_bg_fill_bnrecal+E6a": 0.6153381642512078,
+    "E7ab_bnrecal+E6a": 0.5772946859903381
+  },
+  "E6_selected": "E6b_norm0_instance_bnrecal",
+  "forward_pass_budget_images": {
+    "train": 7902,
+    "dev": 2799,
+    "test": 2502
+  },
+  "minutes": 81.44657200177511
+}
