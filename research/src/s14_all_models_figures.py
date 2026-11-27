@@ -13,7 +13,7 @@ dev for models rebuilt from training runs); nothing is chosen on test.
 
 Outputs
   results/all_models/all_models_metrics.csv     AUC [95% CI], Brier, ECE, calibration slope/intercept,
-                                                O/E, 2×2 counts, Sens/Spec/BalAcc/PPV, DeLong vs B_single s42
+                                                E/O (mean predicted / observed) and O/E, 2×2 counts, Sens/Spec/BalAcc/PPV, DeLong vs B_single s42
   results/all_models/all_models_preds.csv.gz    one row per image, one column per model (prob + pred)
   figures/all_models_calibration.png            reliability curves (pooled OOF, risk deciles) per group
   figures/all_models_calibration_summary.png    calibration slope / intercept / ECE / Brier per model
@@ -242,7 +242,7 @@ for name, grp, d in REG:
     rows.append({"model": name, "group": grp, "AUC": m["AUC"], "AUC_lo": lo, "AUC_hi": hi,
                  "dAUC_vs_B_single_s42": dl[0], "p_DeLong": dl[2], "AUPRC": m["AUPRC"],
                  "Brier": m["Brier"], "ECE": m["ECE"], "cal_slope": sl, "cal_intercept": it,
-                 "O_E": float(p.mean() / Y.mean()), "mean_pred": float(p.mean()),
+                 "E_O": float(p.mean() / Y.mean()), "O_E": float(Y.mean() / p.mean()), "mean_pred": float(p.mean()),
                  "TP": tp, "FN": fn, "FP": fp, "TN": tn, "Sens": tp / (tp + fn), "Spec": tn / (tn + fp),
                  "BalAcc": (tp / (tp + fn) + tn / (tn + fp)) / 2, "PPV": tp / max(tp + fp, 1),
                  "pred_pos_rate": (tp + fp) / N, "dev_thresholds": ";".join(f"{x:.3f}" for x in t),
@@ -342,4 +342,4 @@ save_json({"models": [n for n, _, _ in REG], "groups": GROUPS, "n": N, "deaths":
           os.path.join(OUT, "config.json"))
 pd.set_option("display.width", 220)
 print(M[["model", "AUC", "AUC_lo", "AUC_hi", "p_DeLong", "Brier", "ECE", "cal_slope", "cal_intercept",
-         "O_E", "Sens", "Spec", "BalAcc"]].round(3).to_string(index=False))
+         "E_O", "Sens", "Spec", "BalAcc"]].round(3).to_string(index=False))

@@ -1,0 +1,313 @@
+{
+ "protocol_version": "P4.0-2026-11-27",
+ "source_csv_sha256": "1581d58aa4c78f2380de62f923e3a14b4b4ee8c132382203f87764af3e01a48a",
+ "n_rows": 1112,
+ "n_events": 98,
+ "unique_patients": 1112,
+ "unique_sop_uids": 1112,
+ "unique_filenames": 1112,
+ "test_exactly_once": true,
+ "test_role_matches_fold": true,
+ "roles": {
+  "fold0": {
+   "train": {
+    "n": 667,
+    "events": 59
+   },
+   "dev": {
+    "n": 167,
+    "events": 15
+   },
+   "test": {
+    "n": 278,
+    "events": 24
+   }
+  },
+  "fold1": {
+   "train": {
+    "n": 667,
+    "events": 59
+   },
+   "dev": {
+    "n": 167,
+    "events": 15
+   },
+   "test": {
+    "n": 278,
+    "events": 24
+   }
+  },
+  "fold2": {
+   "train": {
+    "n": 667,
+    "events": 58
+   },
+   "dev": {
+    "n": 167,
+    "events": 15
+   },
+   "test": {
+    "n": 278,
+    "events": 25
+   }
+  },
+  "fold3": {
+   "train": {
+    "n": 667,
+    "events": 58
+   },
+   "dev": {
+    "n": 167,
+    "events": 15
+   },
+   "test": {
+    "n": 278,
+    "events": 25
+   }
+  }
+ },
+ "saved_run_splits_match": {
+  "n_checked": 32,
+  "all_match": true,
+  "mismatches": []
+ },
+ "exists_I0_full": 1112,
+ "exists_I1_experts": 1112,
+ "exists_I2_sam_bbox": 1112,
+ "exists_I3_sam_mask": 1112,
+ "sha256_seconds": 1.1,
+ "duplicate_file_hashes": {
+  "full": 0,
+  "experts": 7,
+  "sam_bbox": 0,
+  "sam_mask": 0
+ },
+ "image_audit_seconds": 86.2,
+ "full_image": {
+  "modes": {
+   "RGB": 1112
+  },
+  "rgb_channels_identical": 1112,
+  "rgb_max_channel_diff": {
+   "min": 0.0,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 0.0,
+   "max": 0.0
+  },
+  "size_hw_top": {
+   "2320x2828": 343,
+   "2330x2846": 155,
+   "2364x3000": 155,
+   "2350x2866": 125,
+   "2320x2832": 114
+  },
+  "n_distinct_sizes": 108,
+  "mean": {
+   "min": 19.1856,
+   "p01": 30.75,
+   "median": 155.6931,
+   "p99": 204.2918,
+   "max": 222.5114
+  },
+  "zero_frac": {
+   "min": 0.0,
+   "p01": 0.0,
+   "median": 0.0058,
+   "p99": 0.0344,
+   "max": 0.0419
+  }
+ },
+ "I1_experts": {
+  "same_canvas_as_full": 1112,
+  "nz_frac": {
+   "min": 0.0,
+   "p01": 0.0237,
+   "median": 0.4767,
+   "p99": 0.7071,
+   "max": 0.8778
+  },
+  "mad_inside_vs_full": {
+   "min": 0.0101,
+   "p01": 0.0297,
+   "median": 0.2627,
+   "p99": 0.644,
+   "max": 12.0803
+  },
+  "frac_pixels_diff_gt20": {
+   "min": 0.0001,
+   "p01": 0.0003,
+   "median": 0.0012,
+   "p99": 0.0029,
+   "max": 0.0718
+  },
+  "n_mad_gt5": 1,
+  "bbox_frac_of_canvas": {
+   "min": 0.0072,
+   "p01": 0.2539,
+   "median": 0.5361,
+   "p99": 0.7837,
+   "max": 0.8847
+  },
+  "removed_frac": {
+   "min": 0.1199,
+   "p01": 0.2884,
+   "median": 0.5142,
+   "p99": 0.7514,
+   "max": 0.9948
+  }
+ },
+ "I2_sam_bbox": {
+  "same_canvas_as_full": 1112,
+  "nz_frac": {
+   "min": 0.0819,
+   "p01": 0.1179,
+   "median": 0.3187,
+   "p99": 0.5769,
+   "max": 0.7053
+  },
+  "mad_inside_vs_full": {
+   "min": 0.0194,
+   "p01": 0.032,
+   "median": 0.3205,
+   "p99": 0.8355,
+   "max": 1.1034
+  },
+  "frac_pixels_diff_gt20": {
+   "min": 0.0002,
+   "p01": 0.0004,
+   "median": 0.0015,
+   "p99": 0.004,
+   "max": 0.0061
+  },
+  "n_mad_gt5": 0,
+  "bbox_frac_of_canvas": {
+   "min": 0.1313,
+   "p01": 0.2037,
+   "median": 0.4242,
+   "p99": 0.7027,
+   "max": 0.8312
+  },
+  "removed_frac": {
+   "min": 0.2947,
+   "p01": 0.4191,
+   "median": 0.6743,
+   "p99": 0.8696,
+   "max": 0.9138
+  }
+ },
+ "I3_sam_mask": {
+  "same_canvas_as_full": 1112,
+  "nz_frac": {
+   "min": 0.05,
+   "p01": 0.0742,
+   "median": 0.1839,
+   "p99": 0.3262,
+   "max": 0.441
+  },
+  "mad_inside_vs_full": {
+   "min": 0.2127,
+   "p01": 0.3172,
+   "median": 1.6544,
+   "p99": 2.7591,
+   "max": 3.317
+  },
+  "frac_pixels_diff_gt20": {
+   "min": 0.005,
+   "p01": 0.006,
+   "median": 0.0099,
+   "p99": 0.0162,
+   "max": 0.0214
+  },
+  "n_mad_gt5": 0,
+  "bbox_frac_of_canvas": {
+   "min": 0.1313,
+   "p01": 0.2052,
+   "median": 0.4242,
+   "p99": 0.7027,
+   "max": 0.8312
+  },
+  "removed_frac": {
+   "min": 0.559,
+   "p01": 0.6673,
+   "median": 0.8083,
+   "p99": 0.9116,
+   "max": 0.943
+  }
+ },
+ "near_duplicates_dhash_le4": {
+  "pairs": 1515,
+  "cross_patient": 1515,
+  "same_test_fold": 367,
+  "different_test_fold": 1148,
+  "exact_dhash": 1
+ },
+ "endpoint": {
+  "definition": "label = Outcome == 1 and dias_estancia <= 30 (admission-based)",
+  "outcome_x_label": {
+   "outcome0_label0": 1003,
+   "outcome0_label1": 0,
+   "outcome1_label0": 11,
+   "outcome1_label1": 98
+  },
+  "dias_estancia_equals_alta_minus_ingreso": 1047,
+  "negative_stay": 0,
+  "stay_missing": 0,
+  "stay_days": {
+   "min": 1.0,
+   "p01": 2.0,
+   "median": 8.0,
+   "p99": 43.89,
+   "max": 93.0
+  },
+  "cxr_day_from_admission": {
+   "min": 0.0,
+   "p01": 0.0,
+   "median": 2.0,
+   "p99": 7.0,
+   "max": 11.0
+  },
+  "cxr_before_admission": 0,
+  "cxr_after_outcome_date": 0,
+  "cxr_after_outcome_date_in_deaths": 0,
+  "days_cxr_to_outcome_in_deaths": {
+   "min": 0.0,
+   "p01": 0.0,
+   "median": 9.0,
+   "p99": 52.28,
+   "max": 69.0
+  },
+  "deaths_after_day30_labelled_0": 11,
+  "image_based_label_events": "98 + <5",
+  "image_vs_admission_label_disagree": "<5",
+  "transfers_labelled_survivor": 11,
+  "admission_match_diff_days": {
+   "min": 0.0,
+   "p01": 0.0,
+   "median": 0.0,
+   "p99": 4.0,
+   "max": 7.0
+  },
+  "study_date_range": [
+   "2020-03-02",
+   "2020-06-11"
+  ]
+ },
+ "acquisition": {
+  "view": {
+   "AP": 757,
+   "PA": 200,
+   "NA": 155
+  },
+  "view_NA_events": 23,
+  "failed_expert_segmentations": 12,
+  "scanner_roots": 7,
+  "modality": {
+   "CR": 802,
+   "DX": 310
+  }
+ },
+ "manifest_sha256": "e47267290bd53472c991a8b80eb26b06f0dc5391e0501b3bbffd6298a66849df",
+ "total_seconds": 88.7,
+ "_public_note": "Counts below 5 suppressed; per-category discharge-reason cross-tab removed (data-use agreement)."
+}

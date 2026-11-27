@@ -166,8 +166,8 @@ Date of work: 2026-11-20. Code: `src/`. Numbers: `results/`. Figures: `figures/`
 * SAM bbox/mask baselines, E1d, the E2c soup and the weighted ensemble;
 * the metadata-only reference.
 
-It writes `results/all_models/all_models_metrics.csv` (AUC with bootstrap CI and DeLong vs B_single s42, Brier, ECE, calibration slope and intercept, O/E, and 2×2 counts at each fold's dev threshold) and `all_models_preds.csv.gz`. Its figures are `figures/all_models_calibration.png` (reliability, risk deciles, per group), `all_models_calibration_summary.png` and `all_models_confusion_matrices.png`. Missing models are skipped, so the script can be re-run as runs finish.
-*Calibration finding (test run on the models available at 09:30):* every network trained with `pos_weight` = n_neg/n_pos over-predicts risk about 5× (O/E 4.9–5.8, ECE 0.34–0.42, calibration intercept ≈ −2.5). The cause is the class weighting of the original recipe, not the edits. Only models with a dev-fitted output map are calibrated (ECE 0.006–0.021): E1d bias shift, the s08 ensembles (Platt), E8 (Platt) and metadata-only. Calibration slopes are below 1 for most single checkpoints (0.2–0.8, over-dispersed scores) and above 1 for 10-checkpoint ensembles. AUC is unaffected. Thresholds are taken on dev, so the 2×2 tables are unaffected too.
+It writes `results/all_models/all_models_metrics.csv` (AUC with bootstrap CI and DeLong vs B_single s42, Brier, ECE, calibration slope and intercept, E/O and O/E, and 2×2 counts at each fold's dev threshold) and `all_models_preds.csv.gz`. Its figures are `figures/all_models_calibration.png` (reliability, risk deciles, per group), `all_models_calibration_summary.png` and `all_models_confusion_matrices.png`. Missing models are skipped, so the script can be re-run as runs finish.
+*Calibration finding (test run on the models available at 09:30):* every network trained with `pos_weight` = n_neg/n_pos over-predicts risk about 5× (E/O 4.9–5.8, ECE 0.34–0.42, calibration intercept ≈ −2.5). The cause is the class weighting of the original recipe, not the edits. Only models with a dev-fitted output map are calibrated (ECE 0.006–0.021): E1d bias shift, the s08 ensembles (Platt), E8 (Platt) and metadata-only. Calibration slopes are below 1 for most single checkpoints (0.2–0.8, over-dispersed scores) and above 1 for 10-checkpoint ensembles. AUC is unaffected. Thresholds are taken on dev, so the 2×2 tables are unaffected too.
 *Retrain:* `run_after_phase2.sh` (log `logs/after_phase2.log`) waits for Phase 2 and runs s14. It then retrains seeds 123 and 7 with standardised input (`s02 --seed N --input-std`; about 3.5 h per seed at full CPU) and re-runs s14 so that the 3-seed retrain and its 30-checkpoint ensemble are included.
 
 **D33 — Phase 2 complete: SAM bbox and SAM mask vs expert segmentation (2026-11-24 14:25).** Both SAM conditions ran the full seed-42 pipeline (s02–s08) on the same rows, folds and dev splits as the experts, with no failures. Reports: `results/sam_{bbox,mask}/comparison/comparison_report.md`. All-models figures were regenerated at 14:24 (`figures/all_models_*.png`). DeLong tests are against expert B_single s42 (0.618).
@@ -175,12 +175,77 @@ It writes `results/all_models/all_models_metrics.csv` (AUC with bootstrap CI and
 *Edits within each SAM condition:* no edit beats its own condition's B_single. The best is the E2c uniform soup (bbox 0.582; mask 0.602, p = 0.46). In SAM mask, E1b sparse falls significantly (−0.041, p = 0.005), and the weighted ensembles (0.588) are significantly below that condition's B_ensemble10 (p ≈ 0.035).
 *Shortcut:* E1a erasure of the view or scanner signal drops AUC to 0.47–0.53 in both SAM conditions, as with the expert masks. **The shortcut reliance is not an artefact of the expert segmentation.** Metadata-only (0.629) is at least as good as every SAM image model.
 *Thresholds:* SAM mask B_single and E1d transfer poorly from dev to test, with a predicted-positive rate of 0.21–0.23 and sensitivity 0.27–0.30 against 0.46–0.57 for the other baselines. Their calibration slopes are the lowest of all models (0.21), which means over-dispersed scores. The SAM bbox E2c soup shows the same pattern (sensitivity 0.32).
-*Calibration:* unchanged from D32. Every pos_weight network has O/E ≈ 5. Only dev-mapped models (E1d, ensembles, E8, metadata-only) have ECE ≤ 0.03.
+*Calibration:* unchanged from D32. Every pos_weight network has E/O ≈ 5 (mean predicted / observed). Only dev-mapped models (E1d, ensembles, E8, metadata-only) have ECE ≤ 0.03.
 *Fix:* the s07 and s08 report and ROC titles were hard-coded "expert segmentation"; they now use `SEG`. The title of the SAM bbox report file was corrected by hand. Its ROC figure title is stale until s07 is re-run for sam_bbox.
 *Next:* standardised-input retrain seeds 123 and 7 started 14:24 (about 7 h), then a final s14 run.
 
 **D34 — 3-seed standardised-input retrain and final all-models figures (2026-11-24 21:12).** Seeds 123 and 7 trained 14:24–21:01 without failures. `s14` was re-run at 21:03 and the SAM bbox s07 figures were refreshed at 21:12, so their titles are now correct. All figures in `figures/all_models_*.png` include the 3 seeds and the 30-checkpoint retrain ensemble.
 *Discrimination (pooled OOF; DeLong against expert B_single s42, 0.618):* retrained B_single scores 0.716 / 0.728 / 0.734 for seeds 42 / 123 / 7 (all p < 0.001). Its seed spread is narrower than the original recipe's (0.603–0.636). The 30-checkpoint retrain ensemble reaches **0.739 [0.686, 0.791]**. Against the original 30-checkpoint ensemble (0.651) that is +0.088 (p < 0.0001); against metadata-only, +0.110 (p = 0.0009); against E8b, +0.039 (p = 0.088, n.s.).
 *Shortcut checks:* AP-only AUC is 0.666 / 0.702 / 0.691 for the three seeds and 0.698 for the ensemble, against 0.583 for B_single and 0.610 for B_ens10. **The gain is within-view, not shortcut.** NA-leak is 0.70–0.76, against 0.81–0.86 for the original baselines. It is still well above 0.5, so the view-NA darkness remains partly learnable.
-*Calibration:* unchanged problem. The retrain over-predicts risk about 5× (O/E 4.8–5.2, ECE 0.34–0.37), because it uses the same pos_weight recipe. Its 30-checkpoint ensemble is under-dispersed (slope 1.46). It needs the same dev-fitted mapping (Platt / E1d-style bias shift) before risk values are reported.
+*Calibration:* unchanged problem. The retrain over-predicts risk about 5× (E/O 4.8–5.2, ECE 0.34–0.37), because it uses the same pos_weight recipe. Its 30-checkpoint ensemble is under-dispersed (slope 1.46). It needs the same dev-fitted mapping (Platt / E1d-style bias shift) before risk values are reported.
 *2×2 at dev thresholds:* the retrain ens30 has sensitivity 0.755 and specificity 0.618 (BalAcc 0.687), the best balanced accuracy of all 37 models.
+
+**D35 — Phase 4 started: plan agreed, E/O label fixed, P4.0 data and protocol lock (2026-11-27).**
+*Plan:* `RASCAL_SAM_pretrained_ensemble_plan.md` (27 Nov). The user agreed points 1, 2, 7, 8, 9 and 10:
+* frozen-feature fusion with ridge logistic is primary; late fusion (F09) is secondary;
+* success = higher point-estimate AUC than B2 (0.739) with better calibration and less shortcut leakage, and significance is not required;
+* F02 = 6 TorchXRayVision scores + COVID-Net GEO/OPC, falling back to XRV-only if COVID-Net cannot run;
+* the plan's step order is kept, with no external-cohort step;
+* code lives in `frozen_fusion/`, and only aggregates go to the fork.
+
+Questions 3–6 are still open: model access and the data-use agreement, GPU, environments, and data gates.
+*E/O fix (agreed point 10):* the column called `O_E` in `results/all_models/all_models_metrics.csv` was mean predicted / observed. It is now `E_O`, and a true `O_E` column was added. `s14` was re-run (2 min 36 s). D32–D34 and the fork's CONCLUSIONS now say E/O ≈ 5. The conclusion (about 5× over-prediction) is unchanged.
+*P4.0:* protocol locked in `frozen_fusion/configs/experiment.json` (JSON, because there is no YAML library in the environment). `frozen_fusion/src/manifest.py` builds the restricted manifest and audit in 89 s; the report is `frozen_fusion/reports/P4.0_data_protocol.md`. Results:
+* one patient per row;
+* folds identical to all 32 saved run splits;
+* all four inputs available for 1,112/1,112, with I0_full = `all_cxr_rgb/`, the pixel source of all three exports (the windowing artefact is therefore present in I0 too);
+* no cross-patient duplicates (top thumbnail correlation 0.973);
+* the image-based endpoint differs by fewer than 5 events.
+
+**Issue:** the CXR-file outcome and the clinical discharge reason disagree for 19 patients. These are 12 of the 98 labelled deaths and 7 labelled survivors, 6 of whom would be events. 11 transfers are counted as survivors. A sensitivity analysis excluding the 19 is proposed, pending the user.
+
+**D36 — P4.2: frozen TorchXRayVision scores + ridge logistic (2026-11-27).**
+*User decisions (27 Nov):* add the label-conflict sensitivity analysis (19 patients) and the data-owner query entry; publish only small-cell-suppressed versions of the P4.0 report. The 19-patient list is in `notes/data_owner_query/death_coding_conflicts_19.csv` (local only). 12 of the 19 have an inexact admission match (`diff_dias` > 0), against 4.8% of the rest, which points to wrong-episode matching.
+*Run:* XRV DenseNet121-all, official P0 preprocessing, 4 conditions. Extraction took 20.6 min on CPU and fitting 95 s for 8 pipelines × 4 folds. Every parity and frozen-weight check passed.
+*Results (pooled OOF; report `frozen_fusion/reports/P4.2_xrv_mvp.md`):*
+* XRV-18 on the full image reaches 0.694 [0.641, 0.743]; the F02 fallback (XRV-6) reaches 0.678 on the full image and 0.653 on the expert bbox.
+* Against B2 dev-Platt (0.739): the locked primary contrast (XRV-6, I1) is −0.086 (p = 0.002), and the best pipeline is −0.044 (p = 0.063). Against B_single s42 the best pipeline is +0.077 (p = 0.019).
+* Within AP, the frozen scores match B2 (0.700 vs 0.698), with less view leakage (0.57 vs 0.68).
+* Calibrated without recalibration: ECE ≤ 0.02.
+* The full image is better than the segmentations; the SAM mask is −0.073 (p = 0.029).
+* Without the 19 conflicting labels, all AUCs rise by 0.02–0.04 and the ranking is unchanged.
+
+The success criterion is not met at this step.
+*Issues:*
+* 1-SE ridge over-shrinkage: C_chosen < C_best in 25/32 fits, giving slope 1.3–1.6.
+* The official XRV centre crop drops more than 5% of lung pixels in 68–265 segmented images.
+* The Pneumonia and Edema scores read the view-NA artefact (NA-leak 0.84–0.90).
+
+*Proposed, pending the user:* (A) a best-C sensitivity analysis, (B) a pad-to-square sensitivity, (C) an exploratory variant without the leaking scores.
+
+**D37 — Sensitivity analyses A and B approved; COVID-Net severity unavailable, locked fallback accepted (2026-11-27).**
+*User decisions:*
+* (A) a best inner-CV C sensitivity analysis: **approved**;
+* (B) a pad-to-square preprocessing sensitivity analysis: **approved**;
+* (C) a variant without the leaking Pneumonia/Edema scores: **rejected**;
+* separate environments: approved (`envs/tf_legacy`: Python 3.11, TF-CPU 2.15.1);
+* no GPU;
+* local inference with third-party weights: confirmed.
+
+*COVID-Net:* the official catalogue (`docs/models.md`) links COVIDNet-S-GEO/OPC and COVIDNet-SEV-GEO/OPC to Google Drive folders that return 404 (checked 27 Nov). COVIDNet-CXR-3 (M02) downloaded fine (114 MB) and gives 0.992 positive on the upstream example image. **User chose option 1:** F02 = the locked XRV-6 fallback (as evaluated in P4.2); CXR-3 stays in F03 as planned; the authors will be asked for the GEO/OPC checkpoints, and if they arrive, F02 will be run as originally specified. COVIDNet-CXR-S (available) is not used. No COVID-Net feature had been linked to labels when this decision was made.
+
+**D38 — P4.2 sensitivity analyses A and B; attention maps; README summary (2026-11-27).**
+*A, best inner-CV C instead of the 1-SE rule:*
+* calibration slopes move to about 1 (0.75–1.13, against 1.3–7.6);
+* AUC changes by 0.000 to +0.024; the best pipeline is XRV-18 on the full image at 0.697 [0.645, 0.747], −0.042 vs B2 dev-Platt (p = 0.071).
+
+The conclusions are unchanged.
+*B, pad to square before the official XRV crop:*
+* expert bbox improves: XRV-6 reaches 0.682 (+0.029), −0.056 vs B2 (p = 0.035);
+* the full image gets worse (XRV-18: 0.680, −0.014);
+* SAM bbox gets worse (−0.02 to −0.03);
+* SAM mask is unchanged.
+
+No variant reaches B2. The full image with the official crop stays the best XRV input.
+*Attention maps:* `frozen_fusion/src/attention_maps.py` computes exact CAMs of the mortality logit. Reconstructed probabilities equal the OOF predictions. The public figure uses 2 NIH ChestX-ray14 test images (torchxrayvision test set); the CDSL version (2 random patients, seed 2026) stays local in `frozen_fusion/runs/attention/`. In those CDSL examples, B2 draws part of its positive evidence from the black background and the box borders (box-geometry shortcut, D24), while the XRV head's map stays within the thorax.
+*README:* `src/s15_readme_summary.py` writes `results/all_models/summary_all_models.csv` and `figures/summary_auc_forest.png` (all models, AUC with CI and within-AP AUC).

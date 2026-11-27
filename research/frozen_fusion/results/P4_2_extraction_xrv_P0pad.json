@@ -1,0 +1,115 @@
+{
+ "model": "M05 TorchXRayVision DenseNet121 (densenet121-res224-all)",
+ "xrv_version": "1.4.0",
+ "torch_version": "2.7.1+cpu",
+ "weights_file_sha256": "56524913dd16a906422e8d8b66a7a5c46be1d82eb7ac012d8103776f1aa68899",
+ "state_dict_sha256": "5a73cfd834ff08021fb7cf4e1f303a57f6372134dc0ae24552e63014a4d0679e",
+ "pathologies": [
+  "Atelectasis",
+  "Consolidation",
+  "Infiltration",
+  "Pneumothorax",
+  "Edema",
+  "Emphysema",
+  "Fibrosis",
+  "Effusion",
+  "Pneumonia",
+  "Pleural_Thickening",
+  "Cardiomegaly",
+  "Nodule",
+  "Mass",
+  "Hernia",
+  "Lung Lesion",
+  "Fracture",
+  "Lung Opacity",
+  "Enlarged Cardiomediastinum"
+ ],
+ "preprocessing": "P0pad (pad to square, then official XRV)",
+ "conditions": {
+  "I0_full": {
+   "n": 1112,
+   "finite": true,
+   "seconds_total": 409.8,
+   "seconds_preprocess": 144.5,
+   "seconds_inference": 260.4,
+   "ms_per_image_inference": 234.2,
+   "crop_retained": {
+    "min": 1.0,
+    "p01": 1.0,
+    "median": 1.0
+   },
+   "crop_retained_below_0.95": 0,
+   "batch1_vs_batch_maxabs": 1.430511474609375e-06,
+   "repeat_maxabs": 1.9073486328125e-06,
+   "logits_reproduce_forward_maxabs": 0.0,
+   "input_range": [
+    -1024.0,
+    1008.4554443359375
+   ]
+  },
+  "I1_experts": {
+   "n": 1112,
+   "finite": true,
+   "seconds_total": 1025.3,
+   "seconds_preprocess": 312.5,
+   "seconds_inference": 706.5,
+   "ms_per_image_inference": 635.4,
+   "crop_retained": {
+    "min": 1.0,
+    "p01": 1.0,
+    "median": 1.0
+   },
+   "crop_retained_below_0.95": 0,
+   "batch1_vs_batch_maxabs": 2.384185791015625e-06,
+   "repeat_maxabs": 1.9073486328125e-06,
+   "logits_reproduce_forward_maxabs": 0.0,
+   "input_range": [
+    -1024.0,
+    937.3432006835938
+   ]
+  },
+  "I2_sam_bbox": {
+   "n": 1112,
+   "finite": true,
+   "seconds_total": 1021.8,
+   "seconds_preprocess": 333.6,
+   "seconds_inference": 669.3,
+   "ms_per_image_inference": 601.9,
+   "crop_retained": {
+    "min": 1.0,
+    "p01": 1.0,
+    "median": 1.0
+   },
+   "crop_retained_below_0.95": 0,
+   "batch1_vs_batch_maxabs": 1.9073486328125e-06,
+   "repeat_maxabs": 2.384185791015625e-06,
+   "logits_reproduce_forward_maxabs": 0.0,
+   "input_range": [
+    -1024.0,
+    931.1419677734375
+   ]
+  },
+  "I3_sam_mask": {
+   "n": 1112,
+   "finite": true,
+   "seconds_total": 924.8,
+   "seconds_preprocess": 327.5,
+   "seconds_inference": 584.7,
+   "ms_per_image_inference": 525.8,
+   "crop_retained": {
+    "min": 1.0,
+    "p01": 1.0,
+    "median": 1.0
+   },
+   "crop_retained_below_0.95": 0,
+   "batch1_vs_batch_maxabs": 1.9073486328125e-06,
+   "repeat_maxabs": 1.9073486328125e-06,
+   "logits_reproduce_forward_maxabs": 0.0,
+   "input_range": [
+    -1024.0,
+    725.1236572265625
+   ]
+  }
+ },
+ "weights_unchanged": true
+}

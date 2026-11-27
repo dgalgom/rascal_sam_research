@@ -1,0 +1,65 @@
+{
+  "_comment": "Phase 4 protocol lock (P4.0). Frozen 2026-11-27 before any Phase 4 outcome-based analysis. Changes after this date need a dated entry in DECISION_LOG.md and the user's approval.",
+  "protocol_version": "P4.0-2026-11-27",
+  "plan": "RASCAL_SAM_pretrained_ensemble_plan.md (27 Nov 2026), agreed points 1, 2, 7, 8, 9, 10",
+
+  "cohort": {
+    "manifest": "frozen_fusion/data/manifest.csv.gz",
+    "source": "data/dataset_experts.csv (historical 1,112 rows, folds and roles unchanged)",
+    "endpoint": "mortalidad_30d (historical, admission-based: Outcome == 1 and length of stay <= 30 d). Image-based endpoint pending the user's decision (plan gate 2).",
+    "folds": "outer StratifiedKFold(4, shuffle, seed 42); roles role_f0..role_f3 (train / dev / test) exactly as in data/dataset_experts.csv"
+  },
+
+  "conditions": {
+    "I0_full": "unsegmented frontal CXR, all_cxr_rgb/<Filename>",
+    "I1_experts": "Segmented_images/1_Experts/<Filename>",
+    "I2_sam_bbox": "Segmented_images/2_SAM_bboxs/<Filename>",
+    "I3_sam_mask": "Segmented_images/3_SAM_masks/<Filename>"
+  },
+
+  "preprocessing": {
+    "primary": "P0_native: each model's official preprocessing from the original-resolution export (not the 320x320 cache)",
+    "sensitivity": "P1_robust: per-image lung-region affine standardisation to a fixed display reference, then native preprocessing; run for the primary pipeline and the single-model probes"
+  },
+
+  "feature_sets": {
+    "F02_primary": ["xrv_all:Pneumonia", "xrv_all:Edema", "xrv_all:Infiltration", "xrv_all:Consolidation", "xrv_all:Lung Opacity", "xrv_all:Effusion", "covidnet:GEO_0_8", "covidnet:OPC_0_8"],
+    "F02_fallback_if_covidnet_unavailable": ["xrv_all:Pneumonia", "xrv_all:Edema", "xrv_all:Infiltration", "xrv_all:Consolidation", "xrv_all:Lung Opacity", "xrv_all:Effusion"],
+    "fallback_rule": "decided from checkpoint availability and upstream-parity checks only, before any mortality label is used with Phase 4 features",
+    "xrv_score": "raw classifier logits (pre operating-point normalisation); normalised scores stored for audit only"
+  },
+
+  "mortality_head": {
+    "model": "L2 logistic regression, unweighted likelihood (class_weight=None)",
+    "tuning": "inner stratified 4-fold CV on outer-train only; grid C in {0.001, 0.01, 0.1, 1, 10}; scoring neg_log_loss; most regularised C within 1 SE of the best",
+    "embeddings": "per-encoder StandardScaler -> PCA(k) -> StandardScaler, k in {4, 8, 16}, total latent dimension <= 32",
+    "calibration": "primary: raw model probabilities; secondary: dev intercept-only shift; Platt on dev reported as sensitivity",
+    "threshold": "find_threshold_clinical on dev (max balanced accuracy, 200-point grid), per fold, identical to WSP",
+    "late_fusion_F09": "secondary: cross-fitted per-model mortality heads inside outer-train, ridge stacker"
+  },
+
+  "comparators": {
+    "B0": "intercept only (outer-train prevalence)",
+    "B1": "original DenseNet recipe, expert input (B_single s42/s123/s7, B_ensemble30)",
+    "B2": "standardised-input retrain ensemble30 (pooled AUC 0.739); raw and dev-recalibrated (Platt / intercept shift on dev)",
+    "B3": "E8b and E8b_inv",
+    "B4": "metadata only (view, scanner, modality); negative control, never a fusion member"
+  },
+
+  "contrasts": {
+    "primary": "F02 I1_experts vs B2 (dev-recalibrated), paired on identical patients",
+    "key_secondary": ["F02 I1_experts vs F02 I0_full", "F06 vs F02 (same condition)", "I2/I3 vs I0/I1 within F02"],
+    "multiplicity": "Holm within the key-secondary family"
+  },
+
+  "success_criterion": "agreed point 2: higher point-estimate AUC than B2 together with better calibration (ECE, slope, intercept, Brier) and lower shortcut leakage (within-AP AUC, view-leak and NA-leak AUC); a significant ΔAUC is not required and its absence is reported as uncertainty, not equivalence",
+
+  "statistics": {
+    "pooled_oof": true,
+    "bootstrap": "stratified patient-level paired bootstrap, 2,000 replicates (1,000 for exact legacy parity)",
+    "delong": "paired DeLong on pooled OOF predictions",
+    "ece_bins": 10
+  },
+
+  "data_handling": "patient-level features, predictions and manifests stay under frozen_fusion/{data,cache,runs}/ (local only); only aggregate tables, figures and code are copied to the GitHub fork"
+}

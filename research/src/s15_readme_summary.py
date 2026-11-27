@@ -1,0 +1,96 @@
+"""
+Step 15 — One summary of every model in the study (WSP phases 0–3, SAM conditions, standardised-input retrain,
+Phase 4 frozen-model fusion) for the repository README.
+
+Inputs (aggregate or local predictions): results/all_models/all_models_{metrics.csv, preds.csv.gz} (s14) and
+frozen_fusion/results/P4_2*_metrics.csv / *_contrasts.csv (P4.2 and sensitivities A/B, when present).
+Outputs: results/all_models/summary_all_models.csv and figures/summary_auc_forest.png.
+Within-AP AUC and leakage are computed from pooled OOF predictions; WSP CIs are the s14 bootstrap (1,000),
+Phase 4 CIs the stratified bootstrap (2,000). p = paired DeLong vs B_single s42.
+"""
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from sklearn.metrics import roc_auc_score  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FFR = os.path.join(ROOT, "frozen_fusion", "results")
+A = pd.read_csv(os.path.join(ROOT, "results", "all_models", "all_models_metrics.csv"))
+P = pd.read_csv(os.path.join(ROOT, "results", "all_models", "all_models_preds.csv.gz")).sort_values("idx")
+y, view = P.label.values, P.view.fillna("NA").values
+
+
+def auc(yy, s):
+    return roc_auc_score(yy, s) if 0 < yy.sum() < len(yy) else np.nan
+
+
+rows = []
+for _, r in A.iterrows():
+    s = P[f"{r.model}__prob"].values
+    known = view != "NA"
+    rows.append({"model": r.model, "family": r.group, "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi,
+                 "p_vs_B_single": r.p_DeLong, "AUC_within_AP": auc(y[view == "AP"], s[view == "AP"]),
+                 "view_leak": auc((view[known] == "AP").astype(int), s[known]),
+                 "NA_leak": auc((view == "NA").astype(int), s), "ECE": r.ECE, "Brier": r.Brier,
+                 "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
+
+P4 = {"": "Phase 4 frozen XRV + ridge (locked 1-SE)", "_bestC": "Phase 4 sensitivity A (best C)",
+      "_pad": "Phase 4 sensitivity B (pad to square)"}
+COND = {"I0_full": "full image", "I1_experts": "expert bbox", "I2_sam_bbox": "SAM bbox", "I3_sam_mask": "SAM mask"}
+for suf, fam in P4.items():
+    f = os.path.join(FFR, f"P4_2{suf}_metrics.csv")
+    if not os.path.exists(f):
+        continue
+    m = pd.read_csv(f)
+    c = pd.read_csv(os.path.join(FFR, f"P4_2{suf}_contrasts.csv"))
+    for _, r in m[m.pipeline.str.startswith("F") & m.pipeline.str.endswith("_raw")].iterrows():
+        fam_, rest = r.pipeline.split("_", 2)[:2], r.pipeline.split("_", 2)[2]
+        cond = rest.rsplit("_", 1)[0]
+        nm = f"XRV-{fam_[1][3:]} scores, {COND[cond]}" + {"": "", "_bestC": " (best C)", "_pad": " (padded)"}[suf]
+        pv = c[(c.pipeline == r.pipeline) & (c.reference == "B1 B_single s42")].p_DeLong
+        rows.append({"model": nm, "family": fam, "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi,
+                     "p_vs_B_single": float(pv.iloc[0]) if len(pv) else np.nan, "AUC_within_AP": r.AUC_within_AP,
+                     "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC, "ECE": r.ECE, "Brier": r.Brier,
+                     "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
+    if suf == "":
+        r = m[m.pipeline == "B2 std-input ens30 dev-platt"].iloc[0]
+        rows.append({"model": "Retrain std-input ens30, dev-Platt", "family": "Retrain, standardised input",
+                     "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi, "p_vs_B_single": np.nan,
+                     "AUC_within_AP": r.AUC_within_AP, "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC,
+                     "ECE": r.ECE, "Brier": r.Brier, "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
+S = pd.DataFrame(rows)
+S.to_csv(os.path.join(ROOT, "results", "all_models", "summary_all_models.csv"), index=False)
+
+# ---------------------------------------------------------------- forest figure
+order = ["Baselines (experts)", "WSP edits E1–E3 (experts)", "WSP Phase 3 (experts)", "Retrain, standardised input",
+         "SAM bbox", "SAM mask", "Reference"] + list(P4.values())
+S["fo"] = S.family.map({f: i for i, f in enumerate(order)}).fillna(99)
+S = S.sort_values(["fo", "AUC"], ascending=[True, True]).reset_index(drop=True)
+cols = dict(zip(order, plt.cm.tab10(np.arange(len(order)))))
+fig, ax = plt.subplots(figsize=(12.5, 0.24 * len(S) + 1.6))
+yy = np.arange(len(S))[::-1]
+for i, r in S.iterrows():
+    c = cols.get(r.family, "grey")
+    ax.plot([r.AUC_lo, r.AUC_hi], [yy[i]] * 2, color=c, lw=1.4)
+    ax.plot(r.AUC, yy[i], "o", color=c, ms=5)
+    ax.plot(r.AUC_within_AP, yy[i], "D", mfc="none", mec=c, ms=4.5)
+ax.axvline(0.5, color="k", lw=.6)
+ref = S.loc[S.model == "B_single s42", "AUC"].iloc[0]
+best = S.loc[S.model == "Retrain std-input ens30 (3 seeds)", "AUC"].iloc[0]
+ax.axvline(ref, color="grey", ls="--", lw=.8); ax.axvline(best, color="tab:red", ls=":", lw=.9)
+ax.set_yticks(yy, S.model, fontsize=7); ax.set_xlim(0.40, 0.82)
+ax.set_xlabel("pooled out-of-fold AUC (1,112 images, 98 deaths). ● AUC with 95% CI; ◇ AUC within AP views only")
+for f in order:
+    if f in set(S.family):
+        ax.plot([], [], "s", color=cols[f], label=f)
+ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=True)
+ax.set_title(f"All models. Dashed: original single model ({ref:.3f}); dotted: best model, standardised-input "
+             f"retrain ens30 ({best:.3f})", fontsize=9)
+ax.grid(axis="x", lw=.3)
+fig.tight_layout()
+fig.savefig(os.path.join(ROOT, "figures", "summary_auc_forest.png"), dpi=150)
+print(S.drop(columns="fo").round(3).to_string(index=False))

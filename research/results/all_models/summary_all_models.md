@@ -1,0 +1,64 @@
+| Model | Family | AUC [95% CI] | Within-AP AUC | ECE | E/O | Sens / Spec | NA-leak |
+|---|---|---|---|---|---|---|---|
+| B_single s42 | Baselines (experts) | 0.618 [0.559, 0.677] | 0.583 | 0.409 | 5.65 | 0.57 / 0.60 | 0.81 |
+| B_single s123 | Baselines (experts) | 0.636 [0.580, 0.689] | 0.593 | 0.387 | 5.40 | 0.52 / 0.68 | 0.83 |
+| B_single s7 | Baselines (experts) | 0.603 [0.545, 0.662] | 0.547 | 0.393 | 5.46 | 0.58 / 0.54 | 0.82 |
+| B_ensemble10 s42 | Baselines (experts) | 0.650 [0.592, 0.706] | 0.610 | 0.369 | 5.19 | 0.46 / 0.67 | 0.85 |
+| B_ensemble30 (3 seeds) | Baselines (experts) | 0.651 [0.594, 0.704] | 0.614 | 0.372 | 5.22 | 0.50 / 0.66 | 0.88 |
+| E1b sparse head | WSP edits E1–E3 (experts) | 0.584 [0.523, 0.644] | 0.554 | 0.414 | 5.70 | 0.51 / 0.63 | 0.82 |
+| E1c prior head | WSP edits E1–E3 (experts) | 0.607 [0.550, 0.665] | 0.569 | 0.401 | 5.55 | 0.56 / 0.59 | 0.81 |
+| E1d bias shift | WSP edits E1–E3 (experts) | 0.618 [0.560, 0.677] | 0.584 | 0.015 | 1.16 | 0.57 / 0.63 | 0.81 |
+| E3b zero-shot fusion | WSP edits E1–E3 (experts) | 0.623 [0.562, 0.680] | 0.594 | 0.408 | 5.62 | 0.54 / 0.65 | 0.81 |
+| E2a WiSE-FT | WSP edits E1–E3 (experts) | 0.619 [0.558, 0.678] | 0.587 | 0.400 | 5.53 | 0.55 / 0.62 | 0.80 |
+| E2b block revert | WSP edits E1–E3 (experts) | 0.598 [0.539, 0.656] | 0.577 | 0.372 | 5.22 | 0.53 / 0.58 | 0.77 |
+| E2c greedy soup | WSP edits E1–E3 (experts) | 0.645 [0.586, 0.703] | 0.617 | 0.391 | 5.44 | 0.40 / 0.79 | 0.83 |
+| E2c uniform soup | WSP edits E1–E3 (experts) | 0.656 [0.600, 0.709] | 0.628 | 0.382 | 5.34 | 0.57 / 0.64 | 0.84 |
+| Weighted ensemble (per fold) | WSP edits E1–E3 (experts) | 0.631 [0.571, 0.685] | 0.604 | 0.016 | 1.07 | 0.56 / 0.64 | 0.85 |
+| Weighted ensemble (pooled) | WSP edits E1–E3 (experts) | 0.631 [0.572, 0.686] | 0.604 | 0.015 | 1.07 | 0.56 / 0.63 | 0.84 |
+| Uniform ensemble | WSP edits E1–E3 (experts) | 0.631 [0.572, 0.686] | 0.605 | 0.015 | 1.07 | 0.56 / 0.64 | 0.84 |
+| E6 contrast (dev-sel.) | WSP Phase 3 (experts) | 0.604 [0.547, 0.660] | 0.555 | 0.421 | 5.77 | 0.52 / 0.60 | 0.54 |
+| E7 geometry (registered) | WSP Phase 3 (experts) | 0.514 [0.450, 0.579] | 0.521 | 0.400 | 5.53 | 0.30 / 0.77 | 0.61 |
+| E7_inv (fallback E6) | WSP Phase 3 (experts) | 0.611 [0.556, 0.669] | 0.580 | 0.413 | 5.68 | 0.52 / 0.65 | 0.50 |
+| E8b t1 fusion* | WSP Phase 3 (experts) | 0.700 [0.649, 0.753] | 0.669 | 0.010 | 1.05 | 0.71 / 0.60 | 0.68 |
+| E8b_inv t1 fusion* | WSP Phase 3 (experts) | 0.688 [0.634, 0.741] | 0.655 | 0.021 | 1.02 | 0.63 / 0.65 | 0.64 |
+| Retrain std-input s42 | Retrain, standardised input | 0.716 [0.667, 0.767] | 0.666 | 0.367 | 5.16 | 0.65 / 0.66 | 0.70 |
+| Retrain std-input s123 | Retrain, standardised input | 0.728 [0.676, 0.776] | 0.702 | 0.344 | 4.90 | 0.65 / 0.68 | 0.74 |
+| Retrain std-input s7 | Retrain, standardised input | 0.734 [0.677, 0.787] | 0.691 | 0.361 | 5.10 | 0.67 / 0.68 | 0.73 |
+| Retrain std-input ens10 s42 | Retrain, standardised input | 0.718 [0.665, 0.771] | 0.663 | 0.340 | 4.86 | 0.60 / 0.70 | 0.73 |
+| Retrain std-input ens30 (3 seeds) | Retrain, standardised input | 0.739 [0.686, 0.791] | 0.698 | 0.338 | 4.83 | 0.76 / 0.62 | 0.76 |
+| SAM-bbox B_single | SAM bbox | 0.574 [0.512, 0.637] | 0.509 | 0.406 | 5.61 | 0.46 / 0.66 | 0.84 |
+| SAM-bbox B_ensemble10 | SAM bbox | 0.594 [0.531, 0.656] | 0.541 | 0.394 | 5.47 | 0.55 / 0.56 | 0.83 |
+| SAM-bbox E1d bias shift | SAM bbox | 0.574 [0.512, 0.636] | 0.509 | 0.017 | 1.13 | 0.44 / 0.67 | 0.84 |
+| SAM-bbox E2c uniform soup | SAM bbox | 0.582 [0.524, 0.643] | 0.505 | 0.372 | 5.22 | 0.32 / 0.78 | 0.88 |
+| SAM-bbox Weighted ensemble (per fold) | SAM bbox | 0.582 [0.519, 0.642] | 0.511 | 0.016 | 1.02 | 0.50 / 0.65 | 0.88 |
+| SAM-mask B_single | SAM mask | 0.587 [0.531, 0.647] | 0.529 | 0.349 | 4.91 | 0.30 / 0.78 | 0.79 |
+| SAM-mask B_ensemble10 | SAM mask | 0.620 [0.562, 0.680] | 0.557 | 0.418 | 5.74 | 0.46 / 0.63 | 0.87 |
+| SAM-mask E1d bias shift | SAM mask | 0.587 [0.531, 0.648] | 0.529 | 0.030 | 0.95 | 0.27 / 0.80 | 0.79 |
+| SAM-mask E2c uniform soup | SAM mask | 0.603 [0.545, 0.663] | 0.534 | 0.409 | 5.64 | 0.46 / 0.64 | 0.87 |
+| SAM-mask Weighted ensemble (per fold) | SAM mask | 0.588 [0.529, 0.648] | 0.517 | 0.024 | 1.01 | 0.52 / 0.62 | 0.82 |
+| Metadata only (view, scanner, modality) | Reference | 0.629 [0.576, 0.684] | 0.569 | 0.006 | 1.00 | 0.64 / 0.47 | 0.94 |
+| XRV-6 scores, full image | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.678 [0.625, 0.731] | 0.681 | 0.014 | 1.00 | 0.56 / 0.72 | 0.71 |
+| XRV-18 scores, full image | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.694 [0.641, 0.743] | 0.700 | 0.019 | 1.00 | 0.57 / 0.69 | 0.74 |
+| XRV-6 scores, expert bbox | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.653 [0.597, 0.706] | 0.655 | 0.009 | 1.01 | 0.74 / 0.44 | 0.77 |
+| XRV-18 scores, expert bbox | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.649 [0.594, 0.704] | 0.655 | 0.017 | 1.00 | 0.61 / 0.57 | 0.76 |
+| XRV-6 scores, SAM bbox | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.657 [0.602, 0.712] | 0.637 | 0.009 | 1.01 | 0.70 / 0.46 | 0.64 |
+| XRV-18 scores, SAM bbox | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.677 [0.623, 0.729] | 0.651 | 0.018 | 1.00 | 0.63 / 0.57 | 0.74 |
+| XRV-6 scores, SAM mask | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.605 [0.551, 0.657] | 0.563 | 0.000 | 0.99 | 0.77 / 0.38 | 0.82 |
+| XRV-18 scores, SAM mask | Phase 4 frozen XRV + ridge (locked 1-SE) | 0.607 [0.550, 0.665] | 0.559 | 0.001 | 1.00 | 0.33 / 0.71 | 0.88 |
+| Retrain std-input ens30, dev-Platt | Retrain, standardised input | 0.739 [0.687, 0.784] | 0.698 | 0.022 | 1.07 | 0.77 / 0.61 | 0.76 |
+| XRV-6 scores, full image (best C) | Phase 4 sensitivity A (best C) | 0.688 [0.634, 0.739] | 0.686 | 0.015 | 1.00 | 0.49 / 0.74 | 0.74 |
+| XRV-18 scores, full image (best C) | Phase 4 sensitivity A (best C) | 0.697 [0.645, 0.747] | 0.695 | 0.006 | 0.99 | 0.57 / 0.69 | 0.76 |
+| XRV-6 scores, expert bbox (best C) | Phase 4 sensitivity A (best C) | 0.659 [0.603, 0.712] | 0.635 | 0.011 | 1.00 | 0.62 / 0.56 | 0.77 |
+| XRV-18 scores, expert bbox (best C) | Phase 4 sensitivity A (best C) | 0.650 [0.596, 0.700] | 0.645 | 0.008 | 1.00 | 0.68 / 0.52 | 0.79 |
+| XRV-6 scores, SAM bbox (best C) | Phase 4 sensitivity A (best C) | 0.674 [0.618, 0.726] | 0.649 | 0.003 | 1.01 | 0.63 / 0.57 | 0.68 |
+| XRV-18 scores, SAM bbox (best C) | Phase 4 sensitivity A (best C) | 0.679 [0.626, 0.728] | 0.656 | 0.010 | 1.01 | 0.66 / 0.56 | 0.76 |
+| XRV-6 scores, SAM mask (best C) | Phase 4 sensitivity A (best C) | 0.629 [0.576, 0.679] | 0.587 | 0.003 | 1.00 | 0.74 / 0.48 | 0.83 |
+| XRV-18 scores, SAM mask (best C) | Phase 4 sensitivity A (best C) | 0.607 [0.547, 0.661] | 0.569 | 0.010 | 1.00 | 0.67 / 0.50 | 0.80 |
+| XRV-6 scores, full image (padded) | Phase 4 sensitivity B (pad to square) | 0.667 [0.612, 0.718] | 0.660 | 0.009 | 1.00 | 0.53 / 0.72 | 0.74 |
+| XRV-18 scores, full image (padded) | Phase 4 sensitivity B (pad to square) | 0.680 [0.628, 0.729] | 0.679 | 0.014 | 1.00 | 0.70 / 0.57 | 0.74 |
+| XRV-6 scores, expert bbox (padded) | Phase 4 sensitivity B (pad to square) | 0.682 [0.627, 0.734] | 0.674 | 0.017 | 1.00 | 0.48 / 0.76 | 0.77 |
+| XRV-18 scores, expert bbox (padded) | Phase 4 sensitivity B (pad to square) | 0.671 [0.616, 0.723] | 0.660 | 0.008 | 1.00 | 0.48 / 0.73 | 0.75 |
+| XRV-6 scores, SAM bbox (padded) | Phase 4 sensitivity B (pad to square) | 0.638 [0.582, 0.691] | 0.604 | 0.008 | 1.00 | 0.68 / 0.51 | 0.72 |
+| XRV-18 scores, SAM bbox (padded) | Phase 4 sensitivity B (pad to square) | 0.650 [0.597, 0.704] | 0.611 | 0.011 | 1.00 | 0.65 / 0.50 | 0.80 |
+| XRV-6 scores, SAM mask (padded) | Phase 4 sensitivity B (pad to square) | 0.601 [0.544, 0.660] | 0.529 | 0.006 | 1.00 | 0.68 / 0.48 | 0.86 |
+| XRV-18 scores, SAM mask (padded) | Phase 4 sensitivity B (pad to square) | 0.609 [0.546, 0.669] | 0.518 | 0.020 | 1.00 | 0.50 / 0.65 | 0.78 |

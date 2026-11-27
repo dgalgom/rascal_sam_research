@@ -1,0 +1,86 @@
+{
+ "models": {
+  "CXR-3": {
+   "files": {
+    "checkpoint": "011c96b970c1f56137037924fe1a0f0851369b0ee6692e120aea798615326f48",
+    "model.data-00000-of-00001": "f0a732d3c6843ed6e60e717dd510307903cf268a08949595b823080d9438462a",
+    "model.index": "88e322bfddf83c60043ab36bc391adf2a5774a96f1975882d9fbe8850ab46eb1",
+    "model.meta": "758773197b2c9ef9d4e934f5d2588cfaa26f98bbba155447ed1b213adaa3da30"
+   },
+   "variables_sha256": "5031ebcdcb3a94b39ddeb3b133cda34856bf0467d920635b2882ceb11a015e8e",
+   "load_seconds": 43.0,
+   "tf_version": "2.15.1",
+   "variables_unchanged": true
+  }
+ },
+ "runs": {
+  "CXR-3/I0_full": {
+   "n": 1112,
+   "finite": true,
+   "seconds_total": 1159.7,
+   "seconds_preprocess": 70.9,
+   "seconds_inference": 1080.0,
+   "ms_per_image_inference": 971.2,
+   "min_median_max": {
+    "softmax": [
+     0.0,
+     0.7515,
+     0.9999
+    ]
+   },
+   "single_vs_batch_maxabs": 1.7881393432617188e-07,
+   "repeat_maxabs": 5.960464477539063e-08
+  },
+  "CXR-3/I1_experts": {
+   "n": 1112,
+   "finite": false,
+   "seconds_total": 1074.4,
+   "seconds_preprocess": 53.2,
+   "seconds_inference": 1010.9,
+   "ms_per_image_inference": 909.1,
+   "min_median_max": {
+    "softmax": [
+     NaN,
+     NaN,
+     NaN
+    ]
+   },
+   "single_vs_batch_maxabs": 1.1920928955078125e-07,
+   "repeat_maxabs": 5.960464477539063e-08
+  },
+  "CXR-3/I2_sam_bbox": {
+   "n": 1112,
+   "finite": true,
+   "seconds_total": 856.5,
+   "seconds_preprocess": 44.6,
+   "seconds_inference": 804.4,
+   "ms_per_image_inference": 723.4,
+   "min_median_max": {
+    "softmax": [
+     0.0,
+     0.214,
+     0.9999
+    ]
+   },
+   "single_vs_batch_maxabs": 5.960464477539063e-08,
+   "repeat_maxabs": 5.960464477539063e-08
+  },
+  "CXR-3/I3_sam_mask": {
+   "n": 1112,
+   "finite": true,
+   "seconds_total": 467.5,
+   "seconds_preprocess": 25.2,
+   "seconds_inference": 438.9,
+   "ms_per_image_inference": 394.7,
+   "min_median_max": {
+    "softmax": [
+     0.0,
+     0.1528,
+     0.9966
+    ]
+   },
+   "single_vs_batch_maxabs": 1.4901161193847656e-07,
+   "repeat_maxabs": 5.960464477539063e-08
+  }
+ }
+}

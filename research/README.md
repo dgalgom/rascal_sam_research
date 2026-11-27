@@ -16,9 +16,10 @@ The original pipeline in the repository root is unchanged. Everything here was a
 | [`CONCLUSIONS.md`](CONCLUSIONS.md) | Main results table, conclusions, open issues |
 | [`METHODS.md`](METHODS.md) | Protocol (4-fold CV with a dev split), every edit with its formula and footprint, evaluation, reproduction steps |
 | [`DECISION_LOG.md`](DECISION_LOG.md) | Dated decisions D1–D34: why each choice was made, and interim and final results |
-| `results/` | Numerical results for the expert segmentation (top level), `results/sam_bbox/`, `results/sam_mask/`, `results/phase3/` (E4–E8) and `results/all_models/` (one table for all 37 models: AUC with CI, DeLong, Brier, ECE, calibration slope/intercept, O/E, 2×2 counts) |
+| `results/` | Numerical results for the expert segmentation (top level), `results/sam_bbox/`, `results/sam_mask/`, `results/phase3/` (E4–E8) and `results/all_models/` (one table for all 37 models: AUC with CI, DeLong, Brier, ECE, calibration slope/intercept, E/O and O/E, 2×2 counts) |
 | `results/**/comparison/` | Comparison package per segmentation condition: `comparison_report.md`, pooled and per-fold metrics, 2×2 matrices, flips, error rates by stratum, weighted-ensemble weights |
 | `figures/` | All figures. `all_models_*.png` compare every model; `figures/sam_bbox/` and `figures/sam_mask/` repeat the per-condition figures |
+| `frozen_fusion/` | Phase 4 (in progress): frozen pretrained CXR models + calibrated logistic head. Protocol `configs/experiment.json`, step reports `reports/`, aggregate results and figures |
 | `src/` | Code: `s00`–`s14` scripts in run order, `common.py` (paths and condition switch), `wsp_lib.py` and `p3_lib.py` (edit and evaluation helpers), and the shell scripts that queued the runs |
 
 ## Data handling
