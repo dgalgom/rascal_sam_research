@@ -1,0 +1,139 @@
+# Frozen-model registry for RASCAL-SAM Phase 4 (plan section 4, "models.lock.yaml").
+# Access checked 2026-11-27 from a cloud sandbox. Hashes are of the bytes actually
+# downloaded on that date. status values:
+#   verified       downloaded, hash pinned, label-free smoke test passed
+#   downloaded     downloaded and hash pinned, smoke test not yet run
+#   gated          public but needs a licence acceptance + token from a human account
+#   request_only   weights released only after a human submits a request form
+#   not_public     official link resolves, but the files are not publicly shared
+#   not_released   no public checkpoint exists for this output
+# Licences below are copied from upstream pages; legal/DUA review is still required (plan gate 5).
+
+models:
+
+  M05_xrv_densenet121_all:
+    status: verified
+    framework: pytorch
+    library: torchxrayvision==1.5.7        # torch 2.15.0, torchvision 0.29.2 used for the test
+    weights_name: densenet121-res224-all
+    sources:
+      - https://github.com/mlmed/torchxrayvision/releases/download/v1/nih-pc-chex-mimic_ch-google-openi-kaggle-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt
+      - https://huggingface.co/torchxrayvision/densenet121-res224-all/resolve/588eadcc6a744da71f8dce768bc974ec629443f5/model.pt
+    files:
+      - name: nih-pc-chex-mimic_ch-google-openi-kaggle-densenet121-d121-tw-lr001-rot45-tr15-sc15-seed0-best.pt
+        bytes: 28382008
+        sha256: 56524913dd16a906422e8d8b66a7a5c46be1d82eb7ac012d8103776f1aa68899   # identical on GitHub and HF
+    licence: apache-2.0 (HF model card)
+    training_data: nih, padchest, chexpert, mimic_ch, google, openi, rsna (per upstream description)
+    input: 1x224x224 grayscale, xrv.datasets.normalize(img, 255) -> [-1024, 1024], XRayCenterCrop + XRayResizer(224)
+    outputs:
+      labels: [Atelectasis, Consolidation, Infiltration, Pneumothorax, Edema, Emphysema, Fibrosis, Effusion,
+               Pneumonia, Pleural_Thickening, Cardiomegaly, Nodule, Mass, Hernia, Lung Lesion, Fracture,
+               Lung Opacity, Enlarged Cardiomediastinum]
+      logits: classifier(relu(features(x)).mean(2,3)) -> [B,18]
+      library_scores: model(x) -> [B,18], operating-point normalised (op_threshs set); NOT sigmoid(logits)
+      embedding: [B,1024]
+    smoke_test: scripts/smoke_xrv.py
+    smoke_result:
+      deterministic_repeat_max_abs_diff: 0.0
+      batch1_vs_batchN_max_abs_diff: 1.19e-07
+      params_buffers_unchanged: true
+      max_abs_diff_sigmoid_logits_vs_library_scores: 0.494   # store raw logits separately
+
+  M02_covidnet_cxr3:
+    status: verified
+    framework: tensorflow (TF1 graph via tf.compat.v1; ran on tensorflow-cpu 2.21.0, no separate TF1 env needed)
+    sources:
+      short_link: https://bit.ly/COVIDNet-CXR-3
+      drive_folder: 1qa5BoiiWC_xf_Mwx11tMPgOwWwAbhdlz
+    files:
+      - {name: checkpoint,                 drive_id: 1dM1dckEttdcdqMWaf4uDhx7xCojr_xrG, bytes: 67,        sha256: 011c96b970c1f56137037924fe1a0f0851369b0ee6692e120aea798615326f48}
+      - {name: model.index,                drive_id: 1raASOFKc11W6LLKbOhsweUtycxStcWuG, bytes: 14360,     sha256: 88e322bfddf83c60043ab36bc391adf2a5774a96f1975882d9fbe8850ab46eb1}
+      - {name: model.meta,                 drive_id: 1txBKQR7_sSW2z0htv77uHN51Ir-xIOA3, bytes: 2182952,   sha256: 758773197b2c9ef9d4e934f5d2588cfaa26f98bbba155447ed1b213adaa3da30}
+      - {name: model.data-00000-of-00001,  drive_id: 1_V9Exlzn0HNFip3W63S_6Ta9qQY9uiYQ, bytes: 116663180, sha256: f0a732d3c6843ed6e60e717dd510307903cf268a08949595b823080d9438462a}
+    licence: code AGPL-3.0 (upstream README + LICENSE.md); weight terms not stated separately - confirm with authors
+    architecture: MEDUSA backbone (two inputs) - upstream inference.py must be run with --is_medusa_backbone
+    input:
+      input_2:0: [B,480,480,3] BGR via cv2.imread, top_percent=0, crop=False, resize 480, /255
+      input_1:0: [B,256,256,1] grayscale, resize 256, per-image (x-mean)/std
+      keras_learning_phase:0: False
+    outputs:
+      softmax: softmax/Softmax:0 -> [B,2], class order {0: negative, 1: positive}
+      logits: final_output/BiasAdd:0 -> [B,2]
+    smoke_test: scripts/smoke_covidnet_cxr3.py
+    smoke_result:
+      deterministic_repeat_max_abs_diff: 0.0
+      batch1_vs_batchN_max_abs_diff: 1.19e-07
+      upstream_example_ex-covid.jpeg_p_positive: 0.9917
+    note: preprocessing re-implemented from upstream data.py/inference.py; byte-level parity with the upstream CLI not yet run
+
+  M03_M04_covidnet_severity_geo_opc:
+    status: not_public
+    checked_links:
+      COVIDNet-S-GEO:   {short_link: https://bit.ly/COVIDNet-S-GEO,   drive_folder: 1o3hOPrXAza73kWbb44iRrcSZAsAtlt7D, public_listing: HTTP 404}
+      COVIDNet-S-OPC:   {short_link: https://bit.ly/COVIDNet-S-OPC,   drive_folder: 1XL1DVBdOdya0kTqxleqXNomPZpfzPlA5, public_listing: HTTP 404}
+      COVIDNet-SEV-GEO: {short_link: https://bit.ly/COVIDNet-SEV-GEO, drive_folder: 1Ew-ZkxzH40inJ3z59jKpcjamc4ZsSqh4, public_listing: HTTP 404}
+      COVIDNet-SEV-OPC: {short_link: https://bit.ly/COVIDNet-SEV-OPC, drive_folder: 1U8Z2sG-afhlMGAscyTrP4gQyuETWor8r, public_listing: HTTP 404}
+    action: request from COVID-Net authors; until then the plan's locked fallback (XRV-only semantic F02) applies (plan 7.1)
+    spec_from_upstream_code (inference_severity.py, for when weights are obtained):
+      default_checkpoints: COVIDNet-SEV-GEO / COVIDNet-SEV-OPC (the plan names S-GEO / S-OPC - choose one before outcome analysis)
+      input: input_1:0 [B,480,480,3], BGR, top 8% crop, central square crop, resize 480, /255; keras_learning_phase:0 False
+      output: MLP/dense_1/MatMul:0 -> 3 logits; softmax; score = sum(softmax * [1/6, 1/2, 5/6]); display 0-8 = score*8
+      consequence: decoded 0-8 score is bounded to [1.33, 6.67]; store the 3 logits as the raw output
+
+  M01_meta_covidprognosis_moco:
+    status: verified (encoder only)
+    framework: pytorch
+    sources:
+      manifest: https://github.com/facebookresearch/CovidPrognosis/blob/main/configs/models.yaml
+      file_url: https://dl.fbaipublicfiles.com/CovidPrognosis/pretrained_models/mimic-chexpert_lr_0.01_bs_128_fd_128_qs_65536.pt
+    files:
+      - name: mimic-chexpert_lr_0.01_bs_128_fd_128_qs_65536.pt
+        bytes: 91513759
+        sha256: b8096dc6b8ea6e4e59c23cda501e2e8279c3b6bd919e3af64367276c86332f5c
+    licence: code MIT (repo LICENSE); README restricts to research use - verify weight terms
+    content: state_dict with model.encoder_q.* (727), model.encoder_k.* (727), model.queue [128,65536], model.queue_ptr
+    architecture: torchvision densenet121, 3-channel input; encoder_q loads with strict=True
+    representation: relu(features) -> global avg pool -> [B,1024] (pre-projection); classifier is a 1024->128 MoCo projection, not a task head
+    sip_adverse_event_head: not_released (only MoCo weights are in the public manifest) - request from authors
+    eval_transform (cp_examples/sip_finetune/train_sip.py): Resize(224), CenterCrop(224), ToTensor, HistogramNormalize
+    alternative_checkpoints: 11 further MoCo variants in the manifest (choose one a priori)
+
+  M07_chexfound:
+    status: downloaded (smoke test not run - see ACCESS_REPORT.md)
+    framework: pytorch (DINOv2 fork; xFormers optional, pure-PyTorch fallback present in code)
+    sources:
+      code: https://github.com/RPIDIAL/CheXFound  (commit 7e288d06532f24abedb7d00781185c36727d9d69)
+      drive_folder: 1GX2BWbujuVABtVpSZ4PTBykGULzrw806
+    files:
+      - {name: teacher_checkpoint.pth, drive_id: 1qvbxNIVhTiUWwAnOYy83I8ZX7s__FaMQ, bytes: 1610888895, sha256: 839de84b9971d7ad77cda2d032801503d71aca5ac30cbb08126e76b8e3660909}
+      - {name: config.yaml,            drive_id: 1nd2OA6kPgaDO_SuYrbobSyQtofD2XIHW, bytes: 2740,       sha256: e2589192806ae53dc5a6a983fe435e181e86ec4cd146fc8527ef6b8f8ca91659}
+      - {name: glori.pth,              drive_id: 1i-cBIp0_jV4SRDrt4n1re5QVRUTAAUBQ, bytes: 940144351,  sha256: not_downloaded}   # GLoRI head, optional
+      - {name: results_eval_linear.json, drive_id: 1K9EJ9SKBkKx9eTGVOojdkkBfPRcPM6Ak, bytes: 1368,    sha256: not_downloaded}
+    licence: code MIT (repo LICENSE); checkpoint terms not stated - confirm
+    architecture_from_config: vit_large (embed_dim 1024, depth 24, heads 16), patch 16, num_register_tokens 4,
+      ffn_layer swiglufused, layerscale 1e-5, qkv/proj/ffn bias true, global crop 512
+    tokens_at_512px: 1 CLS + 4 register + 1024 patch (32x32); forward_features keys x_norm_clstoken / x_norm_regtokens / x_norm_patchtokens
+    loading_caveat: official notebook uses load_state_dict(strict=False) after stripping 'backbone.' and block-chunk index; report missing/unexpected keys
+    eval_transform (official): PIL RGB, Resize(512), CenterCrop(512), ToTensor, ImageNet mean/std
+
+  M08_google_cxr_foundation:
+    status: gated
+    sources:
+      hf_repo: google/cxr-foundation
+      hf_revision: e5af8ea44a17bad5504f7e485388d6b05786860f
+    gating: "auto" - approved immediately after the account holder accepts the HAI-DEF terms on Hugging Face
+    licence: Health AI Developer Foundations terms (https://developers.google.com/health-ai-developer-foundations/terms)
+    files_listed: [elixr-c-v2-pooled/ (TF SavedModel), pax-elixr-b-text/ (TF SavedModel), precomputed_embeddings/]
+    framework: tensorflow SavedModel (the existing TF venv may serve; not tested)
+    action: account holder accepts terms, then provides an HF read token to the session
+
+  M06_ark_plus:
+    status: request_only
+    sources:
+      repo: https://github.com/JLiangLab/Ark
+      request_form: https://forms.gle/qkoDGXNiKRPTDdCe8   # alternative: https://www.wjx.cn/vm/OvwfYFx.aspx
+    expected_file: Ark6_swinLarge768_ep50.pth.tar (per README example)
+    licence: ASU GitHub Project License (code); weight terms shown on request
+    action: a project member submits the request form; links appear after submission
+    loader_note: timm 0.5.4 SwinTransformer; README deletes attn_mask and head keys before loading

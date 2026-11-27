@@ -1,0 +1,8 @@
+weights/
+cache/
+data/
+runs/
+*.pt
+*.pth
+*.pth.tar
+*.npy
