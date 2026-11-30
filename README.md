@@ -17,7 +17,7 @@ This fork adds a study of the RASCAL-SAM mortality model on the same CDSL cohort
 1. reading and directly editing the model's weights ("weight-space programming", WSP);
 2. replacing the expert segmentation with SAM;
 3. retraining with standardised input;
-4. Phase 4, in progress: using frozen pretrained chest X-ray models with a small, calibrated logistic head.
+4. Phase 4, in progress: using frozen pretrained chest X-ray models with a small, calibrated logistic head (TorchXRayVision and CovidPrognosis MoCo done; CheXFound running; Ark+ and Google CXR Foundation pending access).
 
 **Protocol.** Every model uses the same outer 4-fold cross-validation and the same 20% dev split. Checkpoints, thresholds and every tuning choice are made on dev or outer-train only. Results are pooled out-of-fold. Full details are in [`research/METHODS.md`](research/METHODS.md), [`research/DECISION_LOG.md`](research/DECISION_LOG.md) and [`research/CONCLUSIONS.md`](research/CONCLUSIONS.md).
 
@@ -35,12 +35,16 @@ This fork adds a study of the RASCAL-SAM mortality model on the same CDSL cohort
 | SAM bounding-box input, single checkpoint | 0.574 [0.512, 0.637] | 0.509 | 0.406 | 5.61 | 0.46 / 0.66 | 0.84 |
 | SAM mask input, 10-checkpoint ensemble | 0.620 [0.562, 0.680] | 0.557 | 0.418 | 5.74 | 0.46 / 0.63 | 0.87 |
 | Retrain with standardised input, single checkpoint (seed 42) | 0.716 [0.667, 0.767] | 0.666 | 0.367 | 5.16 | 0.65 / 0.66 | 0.70 |
-| **Retrain with standardised input, 30-checkpoint ensemble (raw)** | 0.739 [0.686, 0.791] | 0.698 | 0.338 | 4.83 | 0.76 / 0.62 | 0.76 |
-| **… same, Platt-recalibrated on dev** | 0.739 [0.687, 0.784] | 0.698 | 0.022 | 1.07 | 0.77 / 0.61 | 0.76 |
+| Retrain with standardised input, 30-checkpoint ensemble (raw) | 0.739 [0.686, 0.791] | 0.698 | 0.338 | 4.83 | 0.76 / 0.62 | 0.76 |
+| … same, Platt-recalibrated on dev (**reference B2**) | 0.739 [0.687, 0.784] | 0.698 | 0.022 | 1.07 | 0.77 / 0.61 | 0.76 |
 | Phase 4 primary (locked F02 fallback): 6 frozen XRV scores, expert bbox | 0.653 [0.597, 0.706] | 0.655 | 0.009 | 1.01 | 0.74 / 0.44 | 0.77 |
 | … same, padded to square (sensitivity B) | 0.682 [0.627, 0.734] | 0.674 | 0.017 | 1.00 | 0.48 / 0.76 | 0.77 |
 | Phase 4: 18 frozen XRV scores, full image | 0.694 [0.641, 0.743] | 0.700 | 0.019 | 1.00 | 0.57 / 0.69 | 0.74 |
 | … same, best-C ridge (sensitivity A) | 0.697 [0.645, 0.747] | 0.695 | 0.006 | 0.99 | 0.57 / 0.69 | 0.76 |
+| Phase 4: frozen MoCo encoder, PCA probe, expert bbox | 0.690 [0.634, 0.742] | 0.678 | 0.009 | 0.98 | 0.70 / 0.57 | 0.67 |
+| … same, direct ridge probe | 0.743 [0.694, 0.790] | 0.724 | 0.014 | 0.98 | 0.73 / 0.62 | 0.70 |
+| **Phase 4: frozen MoCo encoder, PCA probe, full image (exploratory)** | 0.781 [0.736, 0.822] | 0.748 | 0.015 | 0.98 | 0.64 / 0.71 | 0.74 |
+| **… same, direct ridge probe** | 0.793 [0.748, 0.834] | 0.763 | 0.017 | 0.97 | 0.74 / 0.70 | 0.72 |
 
 * **AUC within AP:** discrimination within anteroposterior images only, so it can't benefit from telling views apart.
 * **NA-leak:** how well the score separates images with an unknown view, which are darker exports; 0.5 = no leakage.
@@ -48,19 +52,20 @@ This fork adds a study of the RASCAL-SAM mortality model on the same CDSL cohort
 * **Sens / Spec:** taken at each fold's dev-chosen threshold.
 * **\* label-fitted:** E8 is a readout head fitted to the labels, not a pure weight edit.
 
-<details><summary>All 64 models (WSP phases 0–3, SAM conditions, retrain, Phase 4 and its sensitivity analyses)</summary>
+<details><summary>All 78 models (WSP phases 0–3, SAM conditions, retrain, Phase 4 and its sensitivity analyses)</summary>
 
 See [`research/results/all_models/summary_all_models.md`](research/results/all_models/summary_all_models.md); the CSV version is [`summary_all_models.csv`](research/results/all_models/summary_all_models.csv).
 </details>
 
 ![AUC of all models](research/figures/summary_auc_forest.png)
 
-*Pooled AUC with 95% CI (●) and AUC within AP views only (◇) for every model. Dashed line: original single model; dotted line: best model.*
+*Pooled AUC with 95% CI (●) and AUC within AP views only (◇) for every model. Dashed line: original single model (0.618); dotted line: standardised-input retrain (0.739).*
 
 **Main findings so far**
 * **The original model reads acquisition more than disease.** Metadata alone (view, scanner, modality) matches it (0.629 vs 0.618), and erasing the view/scanner directions from its head drops it to chance.
 * **Post-hoc weight edits did not help.** None improved discrimination reliably, and SAM segmentation neither helped nor hurt.
-* **Fixing the input at training time is what worked.** Retraining with per-image standardisation of the lung region gives the best model, AUC 0.739. The gain holds within AP views (0.698 vs 0.583).
+* **Fixing the input at training time was the best fix to the original network.** Retraining with per-image standardisation of the lung region gives AUC 0.739. The gain holds within AP views (0.698 vs 0.583).
+* **New (30 Nov): a frozen self-supervised encoder exceeds the best retrained model.** Meta's CovidPrognosis MoCo encoder, read with a small PCA + logistic probe on the **full** radiograph, reaches AUC 0.781 [0.736, 0.822] against 0.739 for the retrain (+0.043, p = 0.049). It is consistent across folds (0.76–0.81), better within AP views (0.748 vs 0.698), uncorrelated with acquisition date, and calibrated without recalibration (ECE 0.015). The gain disappears on segmented inputs (expert bbox 0.69–0.74, SAM 0.58–0.67), so the signal involves the whole radiograph. It is exploratory: the pre-registered primary contrast (disease scores on the expert bbox) was negative, and this p-value is not adjusted for the many pipelines compared. Possible proxies (age, ICU devices, positioning) are being audited.
 * **Frozen disease scores come close without training any network.** TorchXRayVision scores with a 19-parameter logistic head reach 0.694–0.697 on the full image. Within AP views they match the best model (0.700 vs 0.698). They are calibrated without any recalibration step and leak less view information. They don't beat it on pooled AUC (−0.044, p = 0.06).
 * **Almost every network trained with class weighting over-predicts risk about 5× (E/O ≈ 5).** Only dev-recalibrated models give usable probabilities.
 * **Label noise caps all models.** The two source files disagree on death for 19 patients; without them, every AUC rises by 0.02–0.04.

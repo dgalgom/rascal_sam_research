@@ -62,15 +62,33 @@ for suf, fam in P4.items():
                      "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi, "p_vs_B_single": np.nan,
                      "AUC_within_AP": r.AUC_within_AP, "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC,
                      "ECE": r.ECE, "Brier": r.Brier, "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
+# Phase 4 embedding probes (P4.4, F04): one file per encoder group
+import glob  # noqa: E402
+ENC_NAME = {"moco": "MoCo (CovidPrognosis)", "chexfound": "CheXFound CLS", "chexfound_patch": "CheXFound patch-mean"}
+for f in sorted(glob.glob(os.path.join(FFR, "P4_4_*_metrics.csv"))):
+    if f.endswith("excl_conflicts.csv"):
+        continue
+    m = pd.read_csv(f)
+    c = pd.read_csv(f.replace("_metrics.csv", "_contrasts.csv"))
+    for _, r in m[m.pipeline.str.endswith("|raw")].iterrows():
+        enc, probe, cond, rule, _ = r.pipeline.split("|")
+        nm = f"{ENC_NAME.get(enc, enc)} {probe} probe, {COND[cond]}" + ("" if rule == "1se" else " (best C)")
+        pv = c[(c.pipeline == r.pipeline) & (c.reference == "B1 B_single s42")].p_DeLong
+        rows.append({"model": nm, "family": "Phase 4 embedding probes (F04)" + ("" if rule == "1se" else ", sensitivity A"),
+                     "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi,
+                     "p_vs_B_single": float(pv.iloc[0]) if len(pv) else np.nan, "AUC_within_AP": r.AUC_within_AP,
+                     "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC, "ECE": r.ECE, "Brier": r.Brier,
+                     "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
 S = pd.DataFrame(rows)
 S.to_csv(os.path.join(ROOT, "results", "all_models", "summary_all_models.csv"), index=False)
 
 # ---------------------------------------------------------------- forest figure
 order = ["Baselines (experts)", "WSP edits E1–E3 (experts)", "WSP Phase 3 (experts)", "Retrain, standardised input",
-         "SAM bbox", "SAM mask", "Reference"] + list(P4.values())
+         "SAM bbox", "SAM mask", "Reference"] + list(P4.values()) + ["Phase 4 embedding probes (F04)",
+                                                                      "Phase 4 embedding probes (F04), sensitivity A"]
 S["fo"] = S.family.map({f: i for i, f in enumerate(order)}).fillna(99)
 S = S.sort_values(["fo", "AUC"], ascending=[True, True]).reset_index(drop=True)
-cols = dict(zip(order, plt.cm.tab10(np.arange(len(order)))))
+cols = dict(zip(order, [plt.cm.tab20(i / 20) for i in [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 1, 5, 9, 13]]))
 fig, ax = plt.subplots(figsize=(12.5, 0.24 * len(S) + 1.6))
 yy = np.arange(len(S))[::-1]
 for i, r in S.iterrows():
@@ -82,13 +100,13 @@ ax.axvline(0.5, color="k", lw=.6)
 ref = S.loc[S.model == "B_single s42", "AUC"].iloc[0]
 best = S.loc[S.model == "Retrain std-input ens30 (3 seeds)", "AUC"].iloc[0]
 ax.axvline(ref, color="grey", ls="--", lw=.8); ax.axvline(best, color="tab:red", ls=":", lw=.9)
-ax.set_yticks(yy, S.model, fontsize=7); ax.set_xlim(0.40, 0.82)
+ax.set_yticks(yy, S.model, fontsize=7); ax.set_xlim(0.40, 0.87)
 ax.set_xlabel("pooled out-of-fold AUC (1,112 images, 98 deaths). ● AUC with 95% CI; ◇ AUC within AP views only")
 for f in order:
     if f in set(S.family):
         ax.plot([], [], "s", color=cols[f], label=f)
 ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=True)
-ax.set_title(f"All models. Dashed: original single model ({ref:.3f}); dotted: best model, standardised-input "
+ax.set_title(f"All models. Dashed: original single model ({ref:.3f}); dotted: standardised-input "
              f"retrain ens30 ({best:.3f})", fontsize=9)
 ax.grid(axis="x", lw=.3)
 fig.tight_layout()

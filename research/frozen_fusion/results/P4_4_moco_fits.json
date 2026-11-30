@@ -1,0 +1,933 @@
+{
+ "fit_seconds": 636.7,
+ "pipelines": [
+  {
+   "pipeline": "moco|pca|I0_full|1se",
+   "seconds_total": 55.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7763,
+     "fit_seconds": 12.81
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7439,
+     "fit_seconds": 14.18
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7763,
+     "fit_seconds": 15.26
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.789,
+     "fit_seconds": 12.95
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|pca|I0_full|best",
+   "seconds_total": 55.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7763,
+     "fit_seconds": 13.23
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7031,
+     "fit_seconds": 13.95
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7763,
+     "fit_seconds": 12.94
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.789,
+     "fit_seconds": 14.89
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I0_full|1se",
+   "seconds_total": 24.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7934,
+     "fit_seconds": 6.33
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7232,
+     "fit_seconds": 6.27
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.8053,
+     "fit_seconds": 5.97
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7846,
+     "fit_seconds": 5.52
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I0_full|best",
+   "seconds_total": 24.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7934,
+     "fit_seconds": 5.87
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7232,
+     "fit_seconds": 6.63
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.8053,
+     "fit_seconds": 5.58
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7846,
+     "fit_seconds": 6.45
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|pca|I1_experts|1se",
+   "seconds_total": 47.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      10
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6853,
+     "fit_seconds": 11.47
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.725,
+     "fit_seconds": 11.78
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      1
+     ],
+     "dev_AUC": 0.75,
+     "fit_seconds": 11.12
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.789,
+     "fit_seconds": 12.61
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|pca|I1_experts|best",
+   "seconds_total": 51.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      10
+     ],
+     "chosen": [
+      8,
+      10
+     ],
+     "dev_AUC": 0.7717,
+     "fit_seconds": 13.57
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7531,
+     "fit_seconds": 12.59
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7746,
+     "fit_seconds": 12.44
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.8018,
+     "fit_seconds": 12.57
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I1_experts|1se",
+   "seconds_total": 31.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7787,
+     "fit_seconds": 7.92
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7724,
+     "fit_seconds": 7.67
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.764,
+     "fit_seconds": 7.31
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.8053,
+     "fit_seconds": 8.08
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I1_experts|best",
+   "seconds_total": 24.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7787,
+     "fit_seconds": 6.39
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7724,
+     "fit_seconds": 5.56
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.764,
+     "fit_seconds": 6.11
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.8053,
+     "fit_seconds": 6.17
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|pca|I2_sam_bbox|1se",
+   "seconds_total": 54.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6539,
+     "fit_seconds": 14.47
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6149,
+     "fit_seconds": 14.02
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7211,
+     "fit_seconds": 13.43
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5811,
+     "fit_seconds": 12.55
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|pca|I2_sam_bbox|best",
+   "seconds_total": 48.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6592,
+     "fit_seconds": 11.7
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.682,
+     "fit_seconds": 12.05
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.8013,
+     "fit_seconds": 12.56
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6079,
+     "fit_seconds": 11.68
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I2_sam_bbox|1se",
+   "seconds_total": 23.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.6408,
+     "fit_seconds": 5.36
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6702,
+     "fit_seconds": 5.96
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.7382,
+     "fit_seconds": 5.79
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.0001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.6355,
+     "fit_seconds": 6.41
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I2_sam_bbox|best",
+   "seconds_total": 26.7,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6351,
+     "fit_seconds": 5.84
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6702,
+     "fit_seconds": 6.71
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7724,
+     "fit_seconds": 7.29
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.0001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.6355,
+     "fit_seconds": 6.9
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|pca|I3_sam_mask|1se",
+   "seconds_total": 50.8,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.001
+     ],
+     "dev_AUC": 0.4816,
+     "fit_seconds": 12.71
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.3654,
+     "fit_seconds": 11.75
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.643,
+     "fit_seconds": 11.57
+    },
+    {
+     "fold": 3,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.001
+     ],
+     "dev_AUC": 0.7118,
+     "fit_seconds": 14.79
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|pca|I3_sam_mask|best",
+   "seconds_total": 55.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.5592,
+     "fit_seconds": 13.23
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.5461,
+     "fit_seconds": 13.46
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.643,
+     "fit_seconds": 13.4
+    },
+    {
+     "fold": 3,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.714,
+     "fit_seconds": 14.98
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I3_sam_mask|1se",
+   "seconds_total": 25.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.5351,
+     "fit_seconds": 6.81
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.0001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.4035,
+     "fit_seconds": 6.42
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6487,
+     "fit_seconds": 5.89
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.6956,
+     "fit_seconds": 5.87
+    }
+   ]
+  },
+  {
+   "pipeline": "moco|direct|I3_sam_mask|best",
+   "seconds_total": 26.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5596,
+     "fit_seconds": 6.22
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.0001
+     ],
+     "chosen": [
+      null,
+      0.0001
+     ],
+     "dev_AUC": 0.4035,
+     "fit_seconds": 6.8
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6487,
+     "fit_seconds": 7.19
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6737,
+     "fit_seconds": 6.32
+    }
+   ]
+  }
+ ]
+}

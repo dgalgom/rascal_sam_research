@@ -62,3 +62,19 @@
 | XRV-18 scores, SAM bbox (padded) | Phase 4 sensitivity B (pad to square) | 0.650 [0.597, 0.704] | 0.611 | 0.011 | 1.00 | 0.65 / 0.50 | 0.80 |
 | XRV-6 scores, SAM mask (padded) | Phase 4 sensitivity B (pad to square) | 0.601 [0.544, 0.660] | 0.529 | 0.006 | 1.00 | 0.68 / 0.48 | 0.86 |
 | XRV-18 scores, SAM mask (padded) | Phase 4 sensitivity B (pad to square) | 0.609 [0.546, 0.669] | 0.518 | 0.020 | 1.00 | 0.50 / 0.65 | 0.78 |
+| MoCo (CovidPrognosis) pca probe, full image | Phase 4 embedding probes (F04) | 0.781 [0.736, 0.822] | 0.748 | 0.015 | 0.98 | 0.64 / 0.71 | 0.74 |
+| MoCo (CovidPrognosis) pca probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.769 [0.724, 0.812] | 0.732 | 0.016 | 1.00 | 0.63 / 0.70 | 0.73 |
+| MoCo (CovidPrognosis) direct probe, full image | Phase 4 embedding probes (F04) | 0.793 [0.748, 0.834] | 0.763 | 0.017 | 0.97 | 0.74 / 0.70 | 0.72 |
+| MoCo (CovidPrognosis) direct probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.793 [0.748, 0.834] | 0.763 | 0.017 | 0.97 | 0.74 / 0.70 | 0.72 |
+| MoCo (CovidPrognosis) pca probe, expert bbox | Phase 4 embedding probes (F04) | 0.690 [0.634, 0.742] | 0.678 | 0.009 | 0.98 | 0.70 / 0.57 | 0.67 |
+| MoCo (CovidPrognosis) pca probe, expert bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.722 [0.672, 0.769] | 0.705 | 0.016 | 0.96 | 0.64 / 0.69 | 0.70 |
+| MoCo (CovidPrognosis) direct probe, expert bbox | Phase 4 embedding probes (F04) | 0.743 [0.694, 0.790] | 0.724 | 0.014 | 0.98 | 0.73 / 0.62 | 0.70 |
+| MoCo (CovidPrognosis) direct probe, expert bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.743 [0.694, 0.790] | 0.724 | 0.014 | 0.98 | 0.73 / 0.62 | 0.70 |
+| MoCo (CovidPrognosis) pca probe, SAM bbox | Phase 4 embedding probes (F04) | 0.635 [0.577, 0.691] | 0.620 | 0.012 | 0.98 | 0.60 / 0.64 | 0.57 |
+| MoCo (CovidPrognosis) pca probe, SAM bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.650 [0.593, 0.705] | 0.652 | 0.005 | 0.99 | 0.72 / 0.46 | 0.62 |
+| MoCo (CovidPrognosis) direct probe, SAM bbox | Phase 4 embedding probes (F04) | 0.650 [0.597, 0.704] | 0.645 | 0.018 | 0.99 | 0.69 / 0.50 | 0.57 |
+| MoCo (CovidPrognosis) direct probe, SAM bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.671 [0.618, 0.724] | 0.663 | 0.013 | 0.99 | 0.69 / 0.52 | 0.59 |
+| MoCo (CovidPrognosis) pca probe, SAM mask | Phase 4 embedding probes (F04) | 0.575 [0.513, 0.636] | 0.584 | 0.009 | 1.00 | 0.83 / 0.17 | 0.52 |
+| MoCo (CovidPrognosis) pca probe, SAM mask (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.590 [0.529, 0.654] | 0.593 | 0.007 | 0.99 | 0.53 / 0.62 | 0.50 |
+| MoCo (CovidPrognosis) direct probe, SAM mask | Phase 4 embedding probes (F04) | 0.611 [0.544, 0.675] | 0.578 | 0.016 | 0.99 | 0.31 / 0.79 | 0.54 |
+| MoCo (CovidPrognosis) direct probe, SAM mask (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.639 [0.581, 0.701] | 0.615 | 0.015 | 0.99 | 0.46 / 0.68 | 0.54 |

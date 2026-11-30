@@ -249,3 +249,28 @@ The conclusions are unchanged.
 No variant reaches B2. The full image with the official crop stays the best XRV input.
 *Attention maps:* `frozen_fusion/src/attention_maps.py` computes exact CAMs of the mortality logit. Reconstructed probabilities equal the OOF predictions. The public figure uses 2 NIH ChestX-ray14 test images (torchxrayvision test set); the CDSL version (2 random patients, seed 2026) stays local in `frozen_fusion/runs/attention/`. In those CDSL examples, B2 draws part of its positive evidence from the black background and the box borders (box-geometry shortcut, D24), while the XRV head's map stays within the thorax.
 *README:* `src/s15_readme_summary.py` writes `results/all_models/summary_all_models.csv` and `figures/summary_auc_forest.png` (all models, AUC with CI and within-AP AUC).
+
+**D39 — P4.4 started: MoCo and CheXFound; GLoRI scores approved as a sensitivity analysis (2026-11-27).**
+*MoCo (M01 fallback):* CovidPrognosis `mimic-chexpert_lr_0.01_bs_128_fd_128_qs_65536.pt`, fixed a priori (official `models.yaml`; the plan's example). Strict load: 727 tensors. The representation is the 1,024-d pooled features before the MoCo projection head. Preprocessing is the official SIP validation transform (Resize 224, CenterCrop 224, histogram equalisation). This is **MoCo transfer, not a Meta deterioration-risk model**: no public SIP head exists.
+*CheXFound (M07):* official Google Drive checkpoint (`teacher_checkpoint.pth`, `config.yaml`); upstream code pinned at 7e288d06. The environment is `envs/chexfound` (torch 2.2.2 CPU, no xFormers). All 344 backbone tensors load, with 0 missing and 16 training-head tensors ignored. Representation: normalised last-block CLS token, 1,024-d (primary); mean patch tokens are the registered ablation. The official eval transform is used at 512 px. Inference takes about 2.2 s/image on CPU.
+*Probes (`frozen_fusion/src/p4_4_embed.py`):* F04 PCA probe with k ∈ {4, 8, 16} and C tuned jointly on outer-train (locked 1-SE, plus sensitivity A, best), and the plan's secondary direct ridge probe.
+*User decision:* extract CheXFound's GLoRI 40-class pathology scores **as a sensitivity analysis**, after the primary analyses are complete. GLoRI needs the last 4 blocks, so it needs a second extraction pass.
+*2026-11-30 (operational):*
+* The 27 Nov extraction jobs died with that session.
+* The 08:53 relaunch deadlocked: worker processes were forked after PyTorch's thread pool had started, and the workers' torchvision transforms use torch. Each worker spent 0 s of CPU in 3 h.
+* Fix: `multiprocessing` "spawn" pools in `extract_moco.py` and `extract_chexfound.py`, tested on 8 images each.
+* Relaunched 12:15, detached (`setsid nohup`). No results are affected.
+
+**D40 — P4.4, MoCo probes: first model above B2 (2026-11-30).** MoCo extraction took 20.6 min, with every check passed and 7 constant dimensions in SAM mask. The probes took 10.6 min to fit and 15 min to evaluate. Report: `frozen_fusion/reports/P4.4_embeddings.md`.
+*Results:*
+* **The MoCo PCA probe on the full image (locked 1-SE) reaches 0.781 [0.736, 0.822]: +0.043 vs B2 dev-Platt (p = 0.049), +0.087 vs XRV-18 (p < 0.001).** Within AP it scores 0.748, against B2's 0.698; ECE is 0.015 and E/O 0.98.
+* The direct probe reaches 0.793 (+0.054, p = 0.022).
+* Per-fold AUC is 0.76–0.81, within-view and within-scanner AUC are high, and there is no date effect (ρ = −0.015). Without the 19 conflicts: 0.812.
+* Segmented inputs lose the gain: expert bbox 0.690–0.743, SAM bbox 0.635–0.671, SAM mask 0.575–0.639.
+* View-leak (AP vs PA) is higher than B2 (0.76 vs 0.68).
+
+*Interpretation:* exploratory, because the plan's primary F02 contrast was negative (P4.2); the p-value is not adjusted for the selection across 16 MoCo pipelines and earlier families. The signal needs the whole radiograph.
+*Proposed, pending the user:*
+* an age/sex/ICU-proxy audit of the MoCo score (uses clinical variables for audit only);
+* CAM maps of the MoCo probe (public images in the README, CDSL only locally).
+*Operational:* the forest plot now uses distinct colours per family and an x-axis up to 0.87.
