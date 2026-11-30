@@ -1,0 +1,278 @@
+{
+ "coverage": {
+  "age": 1112,
+  "male": 1112,
+  "icu_at_cxr": 1112,
+  "icu_any": 1112,
+  "spo2": 894
+ },
+ "covariates": {
+  "age_median_iqr": [
+   56.0,
+   66.0,
+   77.0
+  ],
+  "male_frac": 0.672,
+  "icu_at_cxr_n": "<5",
+  "icu_any_n": 63
+ },
+ "mortality_AUC_of_covariates": {
+  "age": {
+   "AUC": 0.74,
+   "n": 1112,
+   "events": 98
+  },
+  "male": {
+   "AUC": 0.579,
+   "n": 1112,
+   "events": 98
+  },
+  "icu_any": {
+   "AUC": 0.575,
+   "n": 1112,
+   "events": 98
+  },
+  "spo2": {
+   "AUC": 0.626,
+   "n": 894,
+   "events": 82
+  }
+ },
+ "scores": {
+  "MoCo PCA probe, full image": {
+   "AUC_all": 0.781,
+   "spearman_age": 0.469,
+   "AUC_score_to_male": 0.594,
+   "spearman_spo2": -0.301,
+   "AUC_within_age_bands": {
+    "<60": {
+     "AUC": 0.725,
+     "n": 355,
+     "events": 7
+    },
+    "60-69": {
+     "AUC": 0.637,
+     "n": 285,
+     "events": 17
+    },
+    "70-79": {
+     "AUC": 0.744,
+     "n": 246,
+     "events": 28
+    },
+    ">=80": {
+     "AUC": 0.721,
+     "n": 226,
+     "events": 46
+    }
+   },
+   "AUC_age_stratified_event_weighted": 0.713,
+   "adjusted_OR_per_SD_score": [
+    2.163,
+    1.647,
+    2.842
+   ],
+   "adjusted_OR_per_SD_age": 2.123,
+   "p_score_adjusted": 2.9279550390967072e-08,
+   "AUC_age_sex": 0.774,
+   "AUC_age_sex_plus_score": 0.812,
+   "AUC_not_in_ICU_at_CXR": 0.782
+  },
+  "MoCo direct probe, full image": {
+   "AUC_all": 0.793,
+   "spearman_age": 0.474,
+   "AUC_score_to_male": 0.623,
+   "spearman_spo2": -0.311,
+   "AUC_within_age_bands": {
+    "<60": {
+     "AUC": 0.717,
+     "n": 355,
+     "events": 7
+    },
+    "60-69": {
+     "AUC": 0.656,
+     "n": 285,
+     "events": 17
+    },
+    "70-79": {
+     "AUC": 0.773,
+     "n": 246,
+     "events": 28
+    },
+    ">=80": {
+     "AUC": 0.724,
+     "n": 226,
+     "events": 46
+    }
+   },
+   "AUC_age_stratified_event_weighted": 0.726,
+   "adjusted_OR_per_SD_score": [
+    2.296,
+    1.755,
+    3.004
+   ],
+   "adjusted_OR_per_SD_age": 1.999,
+   "p_score_adjusted": 1.3239040992861438e-09,
+   "AUC_age_sex": 0.774,
+   "AUC_age_sex_plus_score": 0.817,
+   "AUC_not_in_ICU_at_CXR": 0.793
+  },
+  "B2 retrain ens30 dev-Platt": {
+   "AUC_all": 0.739,
+   "spearman_age": 0.396,
+   "AUC_score_to_male": 0.478,
+   "spearman_spo2": -0.202,
+   "AUC_within_age_bands": {
+    "<60": {
+     "AUC": 0.562,
+     "n": 355,
+     "events": 7
+    },
+    "60-69": {
+     "AUC": 0.655,
+     "n": 285,
+     "events": 17
+    },
+    "70-79": {
+     "AUC": 0.709,
+     "n": 246,
+     "events": 28
+    },
+    ">=80": {
+     "AUC": 0.675,
+     "n": 226,
+     "events": 46
+    }
+   },
+   "AUC_age_stratified_event_weighted": 0.673,
+   "adjusted_OR_per_SD_score": [
+    1.618,
+    1.315,
+    1.99
+   ],
+   "adjusted_OR_per_SD_age": 2.479,
+   "p_score_adjusted": 5.248525118233951e-06,
+   "AUC_age_sex": 0.774,
+   "AUC_age_sex_plus_score": 0.803,
+   "AUC_not_in_ICU_at_CXR": 0.739
+  },
+  "XRV-18 full image (P4.2)": {
+   "AUC_all": 0.694,
+   "spearman_age": 0.359,
+   "AUC_score_to_male": 0.55,
+   "spearman_spo2": -0.357,
+   "AUC_within_age_bands": {
+    "<60": {
+     "AUC": 0.538,
+     "n": 355,
+     "events": 7
+    },
+    "60-69": {
+     "AUC": 0.618,
+     "n": 285,
+     "events": 17
+    },
+    "70-79": {
+     "AUC": 0.657,
+     "n": 246,
+     "events": 28
+    },
+    ">=80": {
+     "AUC": 0.641,
+     "n": 226,
+     "events": 46
+    }
+   },
+   "AUC_age_stratified_event_weighted": 0.634,
+   "adjusted_OR_per_SD_score": [
+    1.592,
+    1.174,
+    2.157
+   ],
+   "adjusted_OR_per_SD_age": 2.693,
+   "p_score_adjusted": 0.0027266055290553304,
+   "AUC_age_sex": 0.774,
+   "AUC_age_sex_plus_score": 0.788,
+   "AUC_not_in_ICU_at_CXR": 0.692
+  },
+  "B1 B_single s42": {
+   "AUC_all": 0.618,
+   "spearman_age": 0.204,
+   "AUC_score_to_male": 0.489,
+   "spearman_spo2": -0.155,
+   "AUC_within_age_bands": {
+    "<60": {
+     "AUC": 0.567,
+     "n": 355,
+     "events": 7
+    },
+    "60-69": {
+     "AUC": 0.571,
+     "n": 285,
+     "events": 17
+    },
+    "70-79": {
+     "AUC": 0.575,
+     "n": 246,
+     "events": 28
+    },
+    ">=80": {
+     "AUC": 0.597,
+     "n": 226,
+     "events": 46
+    }
+   },
+   "AUC_age_stratified_event_weighted": 0.584,
+   "adjusted_OR_per_SD_score": [
+    1.344,
+    1.097,
+    1.647
+   ],
+   "adjusted_OR_per_SD_age": 2.894,
+   "p_score_adjusted": 0.004353424038375896,
+   "AUC_age_sex": 0.774,
+   "AUC_age_sex_plus_score": 0.782,
+   "AUC_not_in_ICU_at_CXR": 0.617
+  },
+  "B4 metadata only": {
+   "AUC_all": 0.629,
+   "spearman_age": 0.091,
+   "AUC_score_to_male": 0.538,
+   "spearman_spo2": -0.23,
+   "AUC_within_age_bands": {
+    "<60": {
+     "AUC": 0.705,
+     "n": 355,
+     "events": 7
+    },
+    "60-69": {
+     "AUC": 0.65,
+     "n": 285,
+     "events": 17
+    },
+    "70-79": {
+     "AUC": 0.607,
+     "n": 246,
+     "events": 28
+    },
+    ">=80": {
+     "AUC": 0.594,
+     "n": 226,
+     "events": 46
+    }
+   },
+   "AUC_age_stratified_event_weighted": 0.615,
+   "adjusted_OR_per_SD_score": [
+    1.518,
+    1.161,
+    1.985
+   ],
+   "adjusted_OR_per_SD_age": 3.012,
+   "p_score_adjusted": 0.0023035756754039337,
+   "AUC_age_sex": 0.774,
+   "AUC_age_sex_plus_score": 0.786,
+   "AUC_not_in_ICU_at_CXR": 0.63
+  }
+ },
+ "_public_note": "Cells with fewer than 5 patients suppressed (ICU at CXR); audit only, covariates never used as model inputs."
+}

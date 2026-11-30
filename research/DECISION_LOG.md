@@ -274,3 +274,16 @@ No variant reaches B2. The full image with the official crop stays the best XRV 
 * an age/sex/ICU-proxy audit of the MoCo score (uses clinical variables for audit only);
 * CAM maps of the MoCo probe (public images in the README, CDSL only locally).
 *Operational:* the forest plot now uses distinct colours per family and an x-axis up to 0.87.
+
+**D41 — Proxy audit and MoCo attention maps (approved 2026-11-30).**
+*Audit:* covariates from the discharge files, audit only.
+* **Age alone gives AUC 0.740**, the same as B2.
+* MoCo correlates most with age (ρ = 0.47). It keeps prognostic value within age bands (age-stratified AUC 0.713, the best of all models, against B2 0.673) and after adjustment (OR 2.16 per SD [1.65, 2.84], age + sex + score).
+* Fewer than 5 patients were in ICU at the CXR, so devices are not the explanation.
+
+*CAM:* exact for MoCo. The evidence sits on the cardiomediastinal silhouette and the left hilum, plus perihilar opacities when present.
+*Implications:*
+* report every image model against an age-only reference;
+* an "age + image" model would be a separate clinical comparator, which is a group decision.
+
+The public README attention figure now shows XRV and MoCo maps on the two NIH images.
