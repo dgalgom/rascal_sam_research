@@ -8,7 +8,8 @@ Rule "1se" (locked): the most parsimonious (smallest k, then smallest C) within 
 Probe "direct" (plan §7.2 secondary): StandardScaler -> L2 logistic on all dimensions, C grid {1e-4 … 1}.
 Dev is used only for the threshold and the secondary calibration maps (ishift, platt); outer-test never for fitting.
 Encoders: moco (CovidPrognosis MoCo, 1,024-d pooled), chexfound (CLS, 1,024-d); chexfound_patch (mean patch tokens,
-registered ablation). Outputs: results/P4_4_{metrics,contrasts,fits}.csv/json; runs/P4_4/preds_test.csv.gz (restricted).
+registered ablation); glori (40 CheXFound-GLoRI pathology logits, sensitivity
+only, D39). Outputs: results/P4_4_{metrics,contrasts,fits}.csv/json; runs/P4_4/preds_test.csv.gz (restricted).
 Usage: python src/p4_4_embed.py --encoders moco chexfound chexfound_patch
 """
 import json
@@ -30,7 +31,8 @@ import evalkit as ek
 FF = ek.FF
 CONDS = ["I0_full", "I1_experts", "I2_sam_bbox", "I3_sam_mask"]
 ENC = {"moco": ("moco_P0_{c}.npz", "emb"), "chexfound": ("chexfound_P0_{c}.npz", "cls"),
-       "chexfound_patch": ("chexfound_P0_{c}.npz", "patch_mean")}
+       "chexfound_patch": ("chexfound_P0_{c}.npz", "patch_mean"),
+       "glori": ("glori_P0_{c}.npz", "logits")}  # D39 sensitivity: 40 GLoRI pathology logits (never in primary sets)
 KS, CS, CS_DIRECT = [4, 8, 16], [0.001, 0.01, 0.1, 1, 10], [0.0001, 0.001, 0.01, 0.1, 1]
 M = pd.read_csv(os.path.join(FF, "data", "manifest.csv.gz"))
 CTX = ek.context(M)

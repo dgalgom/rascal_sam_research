@@ -86,6 +86,22 @@
 | CheXFound patch-mean pca probe, SAM bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.751 [0.699, 0.798] | 0.727 | 0.019 | 0.98 | 0.79 / 0.53 | 0.71 |
 | CheXFound patch-mean pca probe, SAM mask | Phase 4 embedding probes (F04) | 0.629 [0.570, 0.687] | 0.568 | 0.015 | 1.00 | 0.36 / 0.80 | 0.64 |
 | CheXFound patch-mean pca probe, SAM mask (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.687 [0.631, 0.740] | 0.652 | 0.005 | 0.99 | 0.69 / 0.53 | 0.72 |
+| GLoRI 40 pathology scores pca probe, full image | Phase 4 GLoRI pathology scores (sensitivity) | 0.740 [0.690, 0.788] | 0.725 | 0.013 | 0.98 | 0.77 / 0.55 | 0.67 |
+| GLoRI 40 pathology scores pca probe, full image (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.739 [0.685, 0.789] | 0.731 | 0.016 | 1.00 | 0.69 / 0.74 | 0.66 |
+| GLoRI 40 pathology scores direct probe, full image | Phase 4 GLoRI pathology scores (sensitivity) | 0.726 [0.667, 0.778] | 0.696 | 0.022 | 0.99 | 0.68 / 0.65 | 0.69 |
+| GLoRI 40 pathology scores direct probe, full image (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.743 [0.689, 0.792] | 0.725 | 0.020 | 1.00 | 0.59 / 0.74 | 0.68 |
+| GLoRI 40 pathology scores pca probe, expert bbox | Phase 4 GLoRI pathology scores (sensitivity) | 0.750 [0.698, 0.799] | 0.739 | 0.024 | 0.98 | 0.72 / 0.68 | 0.64 |
+| GLoRI 40 pathology scores pca probe, expert bbox (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.737 [0.683, 0.786] | 0.723 | 0.014 | 0.99 | 0.72 / 0.67 | 0.65 |
+| GLoRI 40 pathology scores direct probe, expert bbox | Phase 4 GLoRI pathology scores (sensitivity) | 0.749 [0.697, 0.797] | 0.732 | 0.022 | 0.98 | 0.63 / 0.72 | 0.68 |
+| GLoRI 40 pathology scores direct probe, expert bbox (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.743 [0.688, 0.794] | 0.726 | 0.020 | 0.97 | 0.61 / 0.73 | 0.68 |
+| GLoRI 40 pathology scores pca probe, SAM bbox | Phase 4 GLoRI pathology scores (sensitivity) | 0.667 [0.609, 0.724] | 0.669 | 0.009 | 0.99 | 0.56 / 0.77 | 0.63 |
+| GLoRI 40 pathology scores pca probe, SAM bbox (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.730 [0.677, 0.778] | 0.725 | 0.012 | 0.99 | 0.63 / 0.72 | 0.65 |
+| GLoRI 40 pathology scores direct probe, SAM bbox | Phase 4 GLoRI pathology scores (sensitivity) | 0.704 [0.648, 0.755] | 0.699 | 0.014 | 0.99 | 0.48 / 0.78 | 0.62 |
+| GLoRI 40 pathology scores direct probe, SAM bbox (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.729 [0.673, 0.780] | 0.729 | 0.027 | 0.98 | 0.62 / 0.74 | 0.62 |
+| GLoRI 40 pathology scores pca probe, SAM mask | Phase 4 GLoRI pathology scores (sensitivity) | 0.624 [0.567, 0.678] | 0.610 | 0.001 | 1.01 | 0.68 / 0.49 | 0.63 |
+| GLoRI 40 pathology scores pca probe, SAM mask (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.640 [0.586, 0.695] | 0.632 | 0.007 | 1.00 | 0.61 / 0.60 | 0.63 |
+| GLoRI 40 pathology scores direct probe, SAM mask | Phase 4 GLoRI pathology scores (sensitivity) | 0.647 [0.591, 0.701] | 0.630 | 0.012 | 1.01 | 0.79 / 0.38 | 0.64 |
+| GLoRI 40 pathology scores direct probe, SAM mask (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.668 [0.614, 0.719] | 0.634 | 0.015 | 1.00 | 0.62 / 0.64 | 0.66 |
 | MoCo (CovidPrognosis) pca probe, full image | Phase 4 embedding probes (F04) | 0.781 [0.736, 0.822] | 0.748 | 0.015 | 0.98 | 0.64 / 0.71 | 0.74 |
 | MoCo (CovidPrognosis) pca probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.769 [0.724, 0.812] | 0.732 | 0.016 | 1.00 | 0.63 / 0.70 | 0.73 |
 | MoCo (CovidPrognosis) direct probe, full image | Phase 4 embedding probes (F04) | 0.793 [0.748, 0.834] | 0.763 | 0.017 | 0.97 | 0.74 / 0.70 | 0.72 |

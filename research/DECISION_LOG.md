@@ -299,3 +299,11 @@ The public README attention figure now shows XRV and MoCo maps on the two NIH im
 
 **CheXFound keeps its performance on segmented inputs (MoCo did not).** For both foundation models the direct (secondary) probe beats the PCA (primary) probe.
 *Next (agreed order):* GLoRI sensitivity pass, then P4.5 fusion, then the age + image comparator (D42).
+*GLoRI pass (D39 sensitivity) started 2026-12-01 07:50:*
+* head = the official notebook's selected classifier (`blocks=4, lr=0.0005`), 19 tensors, strict load;
+* input = the last 4 normalised blocks;
+* sanity on the official example images: own class 0.70–0.99, rank 1–2 of 40;
+* running detached, about 4 h.
+
+**D44 — P4.4, GLoRI pathology-score sensitivity (2026-12-01).** Extraction took 3.7 h and the probes 13 min. The 40 GLoRI logits with the F04 probes reach 0.740 (PCA, full image) and 0.750 (PCA, expert bbox, n = 1,101): equal to B2 (Δ +0.001 to +0.010, n.s.), above XRV-18 (+0.045, p ≈ 0.06), below CheXFound CLS (0.79–0.80). They are the least view-leaky image scores so far (view leak 0.51–0.58 vs B2 0.68) and calibrated (ECE ≤ 0.024). Top single classes: Edema 0.70, Pleural Effusion 0.67. ρ with CheXFound/MoCo scores = 0.57. Kept as a sensitivity block only (D39); not in the primary fusion sets. An earlier probe launch failed instantly because it used the system Python (no torch); relaunched with the project venv, no results lost.
+*Next (agreed order):* P4.5 fusion, then the age + image comparator (D42; design to be proposed before running).

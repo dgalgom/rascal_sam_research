@@ -64,7 +64,8 @@ for suf, fam in P4.items():
                      "ECE": r.ECE, "Brier": r.Brier, "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
 # Phase 4 embedding probes (P4.4, F04): one file per encoder group
 import glob  # noqa: E402
-ENC_NAME = {"moco": "MoCo (CovidPrognosis)", "chexfound": "CheXFound CLS", "chexfound_patch": "CheXFound patch-mean"}
+ENC_NAME = {"moco": "MoCo (CovidPrognosis)", "chexfound": "CheXFound CLS", "chexfound_patch": "CheXFound patch-mean",
+            "glori": "GLoRI 40 pathology scores"}
 for f in sorted(glob.glob(os.path.join(FFR, "P4_4_*_metrics.csv"))):
     if f.endswith("excl_conflicts.csv"):
         continue
@@ -74,18 +75,26 @@ for f in sorted(glob.glob(os.path.join(FFR, "P4_4_*_metrics.csv"))):
         enc, probe, cond, rule, _ = r.pipeline.split("|")
         nm = f"{ENC_NAME.get(enc, enc)} {probe} probe, {COND[cond]}" + ("" if rule == "1se" else " (best C)")
         pv = c[(c.pipeline == r.pipeline) & (c.reference == "B1 B_single s42")].p_DeLong
-        rows.append({"model": nm, "family": "Phase 4 embedding probes (F04)" + ("" if rule == "1se" else ", sensitivity A"),
+        fam = ("Phase 4 GLoRI pathology scores (sensitivity)" if enc == "glori" else
+               "Phase 4 embedding probes (F04)" + ("" if rule == "1se" else ", sensitivity A"))
+        rows.append({"model": nm, "family": fam,
                      "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi,
                      "p_vs_B_single": float(pv.iloc[0]) if len(pv) else np.nan, "AUC_within_AP": r.AUC_within_AP,
                      "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC, "ECE": r.ECE, "Brier": r.Brier,
                      "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
 S = pd.DataFrame(rows)
 S.to_csv(os.path.join(ROOT, "results", "all_models", "summary_all_models.csv"), index=False)
+with open(os.path.join(ROOT, "results", "all_models", "summary_all_models.md"), "w") as fh:  # same rows as the CSV
+    fh.write("| Model | Family | AUC [95% CI] | Within-AP AUC | ECE | E/O | Sens / Spec | NA-leak |\n|---|---|---|---|---|---|---|---|\n")
+    for _, r in S.iterrows():
+        fh.write(f"| {r.model} | {r.family} | {r.AUC:.3f} [{r.AUC_lo:.3f}, {r.AUC_hi:.3f}] | {r.AUC_within_AP:.3f} | "
+                 f"{r.ECE:.3f} | {r.E_O:.2f} | {r.Sens:.2f} / {r.Spec:.2f} | {r.NA_leak:.2f} |\n")
 
 # ---------------------------------------------------------------- forest figure
 order = ["Baselines (experts)", "WSP edits E1–E3 (experts)", "WSP Phase 3 (experts)", "Retrain, standardised input",
          "SAM bbox", "SAM mask", "Reference"] + list(P4.values()) + ["Phase 4 embedding probes (F04)",
-                                                                      "Phase 4 embedding probes (F04), sensitivity A"]
+                                                                      "Phase 4 embedding probes (F04), sensitivity A",
+                                                                      "Phase 4 GLoRI pathology scores (sensitivity)"]
 S["fo"] = S.family.map({f: i for i, f in enumerate(order)}).fillna(99)
 S = S.sort_values(["fo", "AUC"], ascending=[True, True]).reset_index(drop=True)
 # dark, well-separated colours (high contrast on white; extra entries reserved for later families)

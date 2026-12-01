@@ -1,0 +1,105 @@
+{
+ "model": "CheXFound backbone + official GLoRI head (40 source-task logits)",
+ "classifier": "linear:blocks=4:avgpool=False:lr=0_0005000000",
+ "n_head_tensors": 19,
+ "glori_sha256": "3af1aa155ce7a153f5384dc3358649588eaadabb6fc6ae35105df71101d0bc15",
+ "classes": [
+  "Adenopathy",
+  "Atelectasis",
+  "Azygos Lobe",
+  "Calcification of the Aorta",
+  "Cardiomegaly",
+  "Clavicle Fracture",
+  "Consolidation",
+  "Edema",
+  "Emphysema",
+  "Enlarged Cardiomediastinum",
+  "Fibrosis",
+  "Fissure",
+  "Fracture",
+  "Granuloma",
+  "Hernia",
+  "Hydropneumothorax",
+  "Infarction",
+  "Infiltration",
+  "Kyphosis",
+  "Lobar Atelectasis",
+  "Lung Lesion",
+  "Lung Opacity",
+  "Mass",
+  "Nodule",
+  "Normal",
+  "Pleural Effusion",
+  "Pleural Other",
+  "Pleural Thickening",
+  "Pneumomediastinum",
+  "Pneumonia",
+  "Pneumoperitoneum",
+  "Pneumothorax",
+  "Pulmonary Embolism",
+  "Pulmonary Hypertension",
+  "Rib Fracture",
+  "Round(ed) Atelectasis",
+  "Subcutaneous Emphysema",
+  "Support Devices",
+  "Tortuous Aorta",
+  "Tuberculosis"
+ ],
+ "sanity_notebook_images": {
+  "Atelectasis": {
+   "prob_own_class": 0.861,
+   "rank_own_class_of_40": 2
+  },
+  "Cardiomegaly": {
+   "prob_own_class": 0.93,
+   "rank_own_class_of_40": 1
+  },
+  "Consolidation": {
+   "prob_own_class": 0.698,
+   "rank_own_class_of_40": 2
+  },
+  "Edema": {
+   "prob_own_class": 0.905,
+   "rank_own_class_of_40": 2
+  },
+  "Pleural Effusion": {
+   "prob_own_class": 0.991,
+   "rank_own_class_of_40": 1
+  }
+ },
+ "conditions": {
+  "I0_full": {
+   "n": 1112,
+   "n_nonfinite_rows": 0,
+   "seconds_total": 3438.9,
+   "ms_per_image_inference": 3016.6,
+   "single_vs_batch_maxabs": 2.09808349609375e-05
+  },
+  "I1_experts": {
+   "n": 1112,
+   "n_nonfinite_rows": 11,
+   "seconds_total": 3220.1,
+   "ms_per_image_inference": 2844.8,
+   "single_vs_batch_maxabs": 2.09808349609375e-05
+  },
+  "I2_sam_bbox": {
+   "n": 1112,
+   "n_nonfinite_rows": 0,
+   "seconds_total": 3384.8,
+   "ms_per_image_inference": 2992.0,
+   "single_vs_batch_maxabs": 1.71661376953125e-05
+  },
+  "I3_sam_mask": {
+   "n": 1112,
+   "n_nonfinite_rows": 0,
+   "seconds_total": 3334.6,
+   "ms_per_image_inference": 2948.6,
+   "single_vs_batch_maxabs": 9.5367431640625e-06
+  }
+ },
+ "embed_dim": 1024,
+ "n_backbone_tensors": 344,
+ "ignored_head_tensors": 16,
+ "missing": 0,
+ "weights_unchanged": true
+}
