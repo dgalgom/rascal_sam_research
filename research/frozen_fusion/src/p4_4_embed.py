@@ -46,8 +46,8 @@ def make(probe, k, c, f):
     return Pipeline([("s1", StandardScaler()), lr])
 
 
-def tune(X, f, probe, rule):
-    tr = ROLES[f] == "train"
+def tune(X, f, probe, rule, ok):
+    tr = (ROLES[f] == "train") & ok
     Xtr, ytr = X[tr], Y[tr]
     grid = [(k, c) for k in KS for c in CS] if probe == "pca" else [(None, c) for c in CS_DIRECT]
     L = {g: [] for g in grid}
@@ -66,15 +66,16 @@ def tune(X, f, probe, rule):
     return make(probe, *chosen, f).fit(Xtr, ytr), {"best": list(best), "chosen": list(chosen)}
 
 
-def fit(X, name, rule):
+def fit(X, name, rule, ok):
+    """ok: rows with finite features. Per-image failures are excluded (no imputation; plan §6.2)."""
     probs = {v: np.full(N, np.nan) for v in ["raw", "ishift", "platt"]}
     thr = {v: {} for v in probs}
     reg, t0 = [], time.time()
     probe = name.split("|")[1]
     for f in range(4):
         tf = time.time()
-        pipe, info = tune(X, f, probe, rule)
-        dv, te = ROLES[f] == "dev", ROLES[f] == "test"
+        pipe, info = tune(X, f, probe, rule, ok)
+        dv, te = (ROLES[f] == "dev") & ok, (ROLES[f] == "test") & ok
         pdv, pt = pipe.predict_proba(X[dv])[:, 1], pipe.predict_proba(X[te])[:, 1]
         maps = {"raw": (0.0, 1.0), "ishift": ek.intercept_shift_fit(pdv, Y[dv]), "platt": ek.platt_fit(pdv, Y[dv])}
         for v, ab in maps.items():
@@ -84,7 +85,7 @@ def fit(X, name, rule):
         reg.append({"fold": f, **info, "dev_AUC": round(roc_auc_score(Y[dv], pdv), 4),
                     "fit_seconds": round(time.time() - tf, 2)})
     out = {v: {"name": f"{name}|{rule}|{v}", "group": f"P4.4 {name.split('|')[0]}", "prob": probs[v],
-               "thr_by_fold": thr[v], "ci": v == "raw"} for v in probs}
+               "thr_by_fold": thr[v], "ci": v == "raw", "ok": ok} for v in probs}
     return out, {"pipeline": f"{name}|{rule}", "seconds_total": round(time.time() - t0, 1), "folds": reg}
 
 
@@ -102,27 +103,35 @@ def main(encoders):
             z = np.load(fpath)
             assert (z["idx"] == M.idx.values).all()
             X = z[key].astype(np.float64)
-            assert np.isfinite(X).all(), f"non-finite features in {fpath}"
+            ok = np.isfinite(X).all(1)
+            X = np.where(ok[:, None], X, 0.0)  # placeholder rows never used: excluded from fit and evaluation
+            if (~ok).any():
+                print(f"{enc} {cond}: {(~ok).sum()} images with non-finite features excluded (complete-case)")
             for probe in (["pca", "direct"] if enc != "chexfound_patch" else ["pca"]):
                 for rule in ["1se", "best"]:
-                    p, r = fit(X, f"{enc}|{probe}|{cond}", rule)
+                    p, r = fit(X, f"{enc}|{probe}|{cond}", rule, ok)
+                    r["n_excluded_nonfinite"] = int((~ok).sum())
                     pipes += list(p.values()); regs.append(r)
                     print(r["pipeline"], r["seconds_total"], "s", [x["chosen"] for x in r["folds"]], flush=True)
     t_fit = time.time() - t0
-    met = pd.DataFrame([ek.evaluate(p, CTX) for p in list(comps.values()) + pipes])
+    met = pd.DataFrame([ek.evaluate(p, CTX) for p in comps.values()] +
+                       [ek.evaluate(p, CTX, subset=p["ok"]) for p in pipes])
     tag = "_".join(encoders)
     met.to_csv(os.path.join(FF, "results", f"P4_4_{tag}_metrics.csv"), index=False)
     keep = ~ek.conflict_mask(N)
     raw = [p for p in pipes if p["name"].endswith("|raw")]
-    pd.DataFrame([ek.evaluate(p, CTX, subset=keep) for p in raw + [comps["B2 std-input ens30 dev-platt"]]]).to_csv(
+    pd.DataFrame([ek.evaluate(p, CTX, subset=keep & p["ok"]) for p in raw] +
+                 [ek.evaluate(comps["B2 std-input ens30 dev-platt"], CTX, subset=keep)]).to_csv(
         os.path.join(FF, "results", f"P4_4_{tag}_metrics_excl_conflicts.csv"), index=False)
     best_xrv = pd.read_csv(os.path.join(FF, "runs", "P4_2", "preds_test.csv.gz"))["F01_xrv18_I0_full_raw"].values
     con = []
     for p in raw:
+        ok = p["ok"]  # paired contrasts on the same complete cases
         for rn in ["B2 std-input ens30 dev-platt", "B1 B_single s42"]:
-            con.append({"pipeline": p["name"], "reference": rn, **ek.paired_delta(Y, comps[rn]["prob"], p["prob"])})
-        con.append({"pipeline": p["name"], "reference": "P4.2 XRV-18 full image",
-                    **ek.paired_delta(Y, best_xrv, p["prob"])})
+            con.append({"pipeline": p["name"], "reference": rn, "n": int(ok.sum()),
+                        **ek.paired_delta(Y[ok], comps[rn]["prob"][ok], p["prob"][ok])})
+        con.append({"pipeline": p["name"], "reference": "P4.2 XRV-18 full image", "n": int(ok.sum()),
+                    **ek.paired_delta(Y[ok], best_xrv[ok], p["prob"][ok])})
     pd.DataFrame(con).to_csv(os.path.join(FF, "results", f"P4_4_{tag}_contrasts.csv"), index=False)
     json.dump({"fit_seconds": round(t_fit, 1), "pipelines": regs},
               open(os.path.join(FF, "results", f"P4_4_{tag}_fits.json"), "w"), indent=1)

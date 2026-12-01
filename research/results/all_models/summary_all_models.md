@@ -62,6 +62,30 @@
 | XRV-18 scores, SAM bbox (padded) | Phase 4 sensitivity B (pad to square) | 0.650 [0.597, 0.704] | 0.611 | 0.011 | 1.00 | 0.65 / 0.50 | 0.80 |
 | XRV-6 scores, SAM mask (padded) | Phase 4 sensitivity B (pad to square) | 0.601 [0.544, 0.660] | 0.529 | 0.006 | 1.00 | 0.68 / 0.48 | 0.86 |
 | XRV-18 scores, SAM mask (padded) | Phase 4 sensitivity B (pad to square) | 0.609 [0.546, 0.669] | 0.518 | 0.020 | 1.00 | 0.50 / 0.65 | 0.78 |
+| CheXFound CLS pca probe, full image | Phase 4 embedding probes (F04) | 0.756 [0.712, 0.797] | 0.724 | 0.014 | 0.99 | 0.67 / 0.70 | 0.73 |
+| CheXFound CLS pca probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.766 [0.720, 0.812] | 0.745 | 0.015 | 0.97 | 0.71 / 0.72 | 0.71 |
+| CheXFound CLS direct probe, full image | Phase 4 embedding probes (F04) | 0.799 [0.756, 0.840] | 0.781 | 0.024 | 0.96 | 0.72 / 0.72 | 0.76 |
+| CheXFound CLS direct probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.786 [0.740, 0.831] | 0.768 | 0.021 | 0.89 | 0.67 / 0.76 | 0.69 |
+| CheXFound CLS pca probe, expert bbox | Phase 4 embedding probes (F04) | 0.751 [0.701, 0.798] | 0.734 | 0.003 | 0.97 | 0.76 / 0.61 | 0.70 |
+| CheXFound CLS pca probe, expert bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.749 [0.701, 0.796] | 0.729 | 0.012 | 0.97 | 0.78 / 0.57 | 0.68 |
+| CheXFound CLS direct probe, expert bbox | Phase 4 embedding probes (F04) | 0.794 [0.748, 0.835] | 0.770 | 0.024 | 0.97 | 0.79 / 0.64 | 0.74 |
+| CheXFound CLS direct probe, expert bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.787 [0.737, 0.832] | 0.770 | 0.014 | 0.90 | 0.81 / 0.61 | 0.69 |
+| CheXFound CLS pca probe, SAM bbox | Phase 4 embedding probes (F04) | 0.731 [0.680, 0.779] | 0.697 | 0.011 | 0.96 | 0.77 / 0.55 | 0.71 |
+| CheXFound CLS pca probe, SAM bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.734 [0.682, 0.781] | 0.711 | 0.014 | 0.96 | 0.79 / 0.56 | 0.71 |
+| CheXFound CLS direct probe, SAM bbox | Phase 4 embedding probes (F04) | 0.792 [0.747, 0.835] | 0.771 | 0.031 | 0.98 | 0.70 / 0.76 | 0.74 |
+| CheXFound CLS direct probe, SAM bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.794 [0.744, 0.838] | 0.777 | 0.030 | 0.95 | 0.69 / 0.75 | 0.71 |
+| CheXFound CLS pca probe, SAM mask | Phase 4 embedding probes (F04) | 0.691 [0.632, 0.747] | 0.647 | 0.010 | 0.97 | 0.59 / 0.66 | 0.72 |
+| CheXFound CLS pca probe, SAM mask (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.730 [0.678, 0.778] | 0.699 | 0.008 | 0.96 | 0.70 / 0.62 | 0.73 |
+| CheXFound CLS direct probe, SAM mask | Phase 4 embedding probes (F04) | 0.751 [0.700, 0.797] | 0.725 | 0.018 | 0.98 | 0.70 / 0.64 | 0.74 |
+| CheXFound CLS direct probe, SAM mask (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.751 [0.700, 0.797] | 0.725 | 0.018 | 0.98 | 0.70 / 0.64 | 0.74 |
+| CheXFound patch-mean pca probe, full image | Phase 4 embedding probes (F04) | 0.771 [0.724, 0.815] | 0.764 | 0.023 | 0.98 | 0.71 / 0.71 | 0.79 |
+| CheXFound patch-mean pca probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.787 [0.741, 0.830] | 0.768 | 0.010 | 1.00 | 0.72 / 0.72 | 0.76 |
+| CheXFound patch-mean pca probe, expert bbox | Phase 4 embedding probes (F04) | 0.728 [0.680, 0.776] | 0.693 | 0.006 | 0.98 | 0.72 / 0.61 | 0.79 |
+| CheXFound patch-mean pca probe, expert bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.766 [0.719, 0.809] | 0.742 | 0.005 | 1.00 | 0.67 / 0.69 | 0.74 |
+| CheXFound patch-mean pca probe, SAM bbox | Phase 4 embedding probes (F04) | 0.748 [0.697, 0.793] | 0.724 | 0.027 | 0.98 | 0.80 / 0.54 | 0.70 |
+| CheXFound patch-mean pca probe, SAM bbox (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.751 [0.699, 0.798] | 0.727 | 0.019 | 0.98 | 0.79 / 0.53 | 0.71 |
+| CheXFound patch-mean pca probe, SAM mask | Phase 4 embedding probes (F04) | 0.629 [0.570, 0.687] | 0.568 | 0.015 | 1.00 | 0.36 / 0.80 | 0.64 |
+| CheXFound patch-mean pca probe, SAM mask (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.687 [0.631, 0.740] | 0.652 | 0.005 | 0.99 | 0.69 / 0.53 | 0.72 |
 | MoCo (CovidPrognosis) pca probe, full image | Phase 4 embedding probes (F04) | 0.781 [0.736, 0.822] | 0.748 | 0.015 | 0.98 | 0.64 / 0.71 | 0.74 |
 | MoCo (CovidPrognosis) pca probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.769 [0.724, 0.812] | 0.732 | 0.016 | 1.00 | 0.63 / 0.70 | 0.73 |
 | MoCo (CovidPrognosis) direct probe, full image | Phase 4 embedding probes (F04) | 0.793 [0.748, 0.834] | 0.763 | 0.017 | 0.97 | 0.74 / 0.70 | 0.72 |

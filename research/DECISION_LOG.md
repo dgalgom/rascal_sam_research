@@ -287,3 +287,15 @@ No variant reaches B2. The full image with the official crop stays the best XRV 
 * an "age + image" model would be a separate clinical comparator, which is a group decision.
 
 The public README attention figure now shows XRV and MoCo maps on the two NIH images.
+
+**D42 — Age + image comparator approved, scheduled last (2026-11-30).** The user approved an "age + image" model as a **separate clinical comparator**: it is not image-only and does not replace the image-only primary. **It runs only after** the CheXFound probes, the GLoRI sensitivity pass and the P4.5 fusion are complete. Its design (which image score, how age enters, same folds and dev rules, compared against age alone and against the image-only models) will be proposed to the user before it runs.
+
+**D43 — P4.4, CheXFound probes (2026-11-30, reported 2026-12-01).** Extraction took 4.2 h (CPU) and the probes 23 min. The 11 all-black expert exports give non-finite CheXFound features (official min–max rescale), as for CXR-3. They are excluded complete-case (n = 1,101), with comparators on the same patients; `p4_4_embed.py` now supports this.
+*Results:*
+* direct probe 0.799 on the full image (+0.060 vs B2, p = 0.011), 0.794 on the expert bbox (+0.054, p = 0.013), 0.792 on the SAM bbox (+0.053, p = 0.015), 0.751 on the SAM mask;
+* the locked PCA probe reaches 0.751–0.756 (n.s. vs B2);
+* without the 19 conflicts, 0.846 / 0.838;
+* correlation with MoCo, ρ 0.70–0.83.
+
+**CheXFound keeps its performance on segmented inputs (MoCo did not).** For both foundation models the direct (secondary) probe beats the PCA (primary) probe.
+*Next (agreed order):* GLoRI sensitivity pass, then P4.5 fusion, then the age + image comparator (D42).
