@@ -88,7 +88,10 @@ order = ["Baselines (experts)", "WSP edits E1–E3 (experts)", "WSP Phase 3 (exp
                                                                       "Phase 4 embedding probes (F04), sensitivity A"]
 S["fo"] = S.family.map({f: i for i, f in enumerate(order)}).fillna(99)
 S = S.sort_values(["fo", "AUC"], ascending=[True, True]).reset_index(drop=True)
-cols = dict(zip(order, [plt.cm.tab20(i / 20) for i in [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 1, 5, 9, 13]]))
+# dark, well-separated colours (high contrast on white; extra entries reserved for later families)
+DARK = ["#08306b", "#d35400", "#00441b", "#6a1b9a", "#806000", "#2f4f4f", "#000000", "#b8005c", "#1f5fa8",
+        "#2e7d32", "#8b0000", "#00838f", "#5c4033", "#3f007d"]
+cols = dict(zip(order, DARK))
 fig, ax = plt.subplots(figsize=(12.5, 0.24 * len(S) + 1.6))
 yy = np.arange(len(S))[::-1]
 for i, r in S.iterrows():
