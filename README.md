@@ -13,6 +13,8 @@ The study uses a DenseNet121 backbone pretrained on MIMIC-CXR and evaluates each
 
 ## Research extension in this fork (`research/`)
 
+**Prototype app (research use only):** a local browser app turns one chest radiograph into a 30-day mortality risk with a 95% interval, image checks, a heatmap and named findings. Showcase with example output on public images: <https://dgalgom.github.io/rascal_sam_research/>; code in [`research/frozen_fusion/app`](research/frozen_fusion/app).
+
 This fork adds a study of the RASCAL-SAM mortality model on the same CDSL cohort (1,112 frontal radiographs, 98 deaths within 30 days):
 1. reading and directly editing the model's weights ("weight-space programming", WSP);
 2. replacing the expert segmentation with SAM;

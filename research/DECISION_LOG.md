@@ -329,3 +329,16 @@ F08 (nonlinear/sparse, exploratory) and P1 robust preprocessing are not in this 
 
 **D47 — Age + image comparator (2026-12-02).** Image model: CheXFound direct, full image; age for 1,112/1,112. Age + image 0.795 vs image only 0.799 (Δ −0.004, p = 0.76) vs age only 0.736: age adds nothing to the image score (ρ = 0.47 with age). Age-stratified AUC: image 0.740, age + image 0.694. With dev-Platt, the image-only model is best calibrated (ECE 0.010, slope 1.03). Report `frozen_fusion/reports/P4.6_age_image.md`.
 *Next:* the user chooses the app model and the role of age, then the app is built.
+
+**D48 — Clinician app built (2026-12-02).** *User decisions:* model = CheXFound alone; age = option (a), context only; threshold = mean of the per-fold dev balanced-accuracy thresholds, adjustable by the user; show the original image, heatmap and named findings; internal use, short docs; used through the browser.
+*Implementation (`frozen_fusion/app/`; local Gradio 4.44 app in envs/chexfound):*
+* model: CheXFound CLS (full image) + ridge logistic (C = 0.001, 1-SE on all 1,112) + Platt on 5-fold cross-fitted logits;
+* uncertainty: 200 stratified bootstrap refits, with patient-grouped cross-fitting inside each resample. Without grouping, duplicates biased the bootstrap Platt slope (2.13 vs 1.50); with it, the main estimate lies inside its interval for 100% of the cohort, with median width 8.5 points;
+* default threshold 0.102; operating points from the evaluated OOF Platt predictions (AUC 0.794 [0.748, 0.837], ECE 0.010, slope 1.03);
+* image checks: resolution, blank, polarity, aspect ratio, and out-of-distribution distance (Mahalanobis, 32 PCs of the training CLS);
+* heatmap: gradient × activation at the last block (approximate). Findings: GLoRI head, ranked by probability, with the cohort percentile;
+* one-page PDF report.
+
+The app reproduces cached CheXFound and GLoRI features (≤ 6×10⁻⁶). Timing: analysis 3.5–4.5 s and heatmap 7–9 s per image.
+*Environment issues:* Gradio 4.44 needs huggingface_hub < 0.26, fastapi 0.112.2 / starlette 0.38, httpx < 0.28 and pydantic 2.10 (pinned in `app/requirements.txt`).
+*Privacy:* binds to localhost by default, telemetry off, uploads deleted at the next analysis and at start. The bundle is CDSL-derived and stays local (`app/.gitignore`).
