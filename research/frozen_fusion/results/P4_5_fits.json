@@ -1,0 +1,7886 @@
+{
+ "fit_seconds": 1185.4,
+ "eval_seconds": 1809.4,
+ "pipelines": [
+  {
+   "pipeline": "F01_cxr3|I0_full|1se",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.557,
+     "std_coefs": {
+      "cxr3:0": 0.0156
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5408,
+     "std_coefs": {
+      "cxr3:0": 0.0132
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5982,
+     "std_coefs": {
+      "cxr3:0": 0.0125
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.4868,
+     "std_coefs": {
+      "cxr3:0": 0.1131
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F01_cxr3|I0_full|best",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.557,
+     "std_coefs": {
+      "cxr3:0": 0.2691
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.5408,
+     "std_coefs": {
+      "cxr3:0": 0.0908
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.5982,
+     "std_coefs": {
+      "cxr3:0": 0.2179
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      1
+     ],
+     "dev_AUC": 0.4868,
+     "std_coefs": {
+      "cxr3:0": 0.3432
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I0_full|1se",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.6,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.5912,
+     "std_coefs": {
+      "xrv18:0": 0.0437,
+      "xrv18:1": 0.0877,
+      "xrv18:2": 0.059,
+      "xrv18:3": 0.0479,
+      "xrv18:4": 0.0895,
+      "xrv18:5": 0.0565,
+      "xrv18:6": 0.0205,
+      "xrv18:7": 0.0994,
+      "xrv18:8": 0.1116,
+      "xrv18:9": 0.0917,
+      "xrv18:10": -0.0078,
+      "xrv18:11": 0.015,
+      "xrv18:12": 0.0149,
+      "xrv18:13": 0.1237,
+      "xrv18:14": 0.0467,
+      "xrv18:15": 0.0213,
+      "xrv18:16": 0.0512,
+      "xrv18:17": 0.0518,
+      "cxr3:0": 0.0484
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.7294,
+     "std_coefs": {
+      "xrv18:0": 0.0119,
+      "xrv18:1": 0.0185,
+      "xrv18:2": 0.014,
+      "xrv18:3": 0.0199,
+      "xrv18:4": 0.0153,
+      "xrv18:5": 0.0138,
+      "xrv18:6": 0.0135,
+      "xrv18:7": 0.0223,
+      "xrv18:8": 0.0174,
+      "xrv18:9": 0.0243,
+      "xrv18:10": 0.006,
+      "xrv18:11": 0.0073,
+      "xrv18:12": 0.0147,
+      "xrv18:13": 0.0171,
+      "xrv18:14": 0.0112,
+      "xrv18:15": 0.0102,
+      "xrv18:16": 0.0177,
+      "xrv18:17": 0.0207,
+      "cxr3:0": 0.0104
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.7465,
+     "std_coefs": {
+      "xrv18:0": 0.0317,
+      "xrv18:1": 0.0507,
+      "xrv18:2": 0.0117,
+      "xrv18:3": 0.0317,
+      "xrv18:4": 0.0588,
+      "xrv18:5": 0.0296,
+      "xrv18:6": 0.0535,
+      "xrv18:7": 0.1194,
+      "xrv18:8": 0.0632,
+      "xrv18:9": 0.0974,
+      "xrv18:10": 0.0422,
+      "xrv18:11": -0.0348,
+      "xrv18:12": 0.0102,
+      "xrv18:13": 0.1243,
+      "xrv18:14": 0.0122,
+      "xrv18:15": 0.0252,
+      "xrv18:16": 0.0348,
+      "xrv18:17": 0.0685,
+      "cxr3:0": 0.0421
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6127,
+     "std_coefs": {
+      "xrv18:0": 0.0463,
+      "xrv18:1": 0.0458,
+      "xrv18:2": 0.0456,
+      "xrv18:3": 0.0562,
+      "xrv18:4": 0.0723,
+      "xrv18:5": 0.0725,
+      "xrv18:6": -0.0029,
+      "xrv18:7": 0.0763,
+      "xrv18:8": 0.0577,
+      "xrv18:9": 0.055,
+      "xrv18:10": -0.0215,
+      "xrv18:11": 0.0288,
+      "xrv18:12": 0.019,
+      "xrv18:13": 0.0874,
+      "xrv18:14": 0.054,
+      "xrv18:15": 0.0621,
+      "xrv18:16": 0.078,
+      "xrv18:17": 0.0619,
+      "cxr3:0": 0.0638
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I0_full|best",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.6,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.5912,
+     "std_coefs": {
+      "xrv18:0": 0.0437,
+      "xrv18:1": 0.0877,
+      "xrv18:2": 0.059,
+      "xrv18:3": 0.0479,
+      "xrv18:4": 0.0895,
+      "xrv18:5": 0.0565,
+      "xrv18:6": 0.0205,
+      "xrv18:7": 0.0994,
+      "xrv18:8": 0.1116,
+      "xrv18:9": 0.0917,
+      "xrv18:10": -0.0078,
+      "xrv18:11": 0.015,
+      "xrv18:12": 0.0149,
+      "xrv18:13": 0.1237,
+      "xrv18:14": 0.0467,
+      "xrv18:15": 0.0213,
+      "xrv18:16": 0.0512,
+      "xrv18:17": 0.0518,
+      "cxr3:0": 0.0484
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.7333,
+     "std_coefs": {
+      "xrv18:0": 0.002,
+      "xrv18:1": 0.0418,
+      "xrv18:2": 0.0157,
+      "xrv18:3": 0.0591,
+      "xrv18:4": 0.0407,
+      "xrv18:5": 0.0579,
+      "xrv18:6": 0.0427,
+      "xrv18:7": 0.077,
+      "xrv18:8": 0.0635,
+      "xrv18:9": 0.0987,
+      "xrv18:10": -0.0041,
+      "xrv18:11": -0.0005,
+      "xrv18:12": 0.0528,
+      "xrv18:13": 0.0997,
+      "xrv18:14": 0.008,
+      "xrv18:15": 0.0044,
+      "xrv18:16": 0.0519,
+      "xrv18:17": 0.0753,
+      "cxr3:0": 0.0468
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.7351,
+     "std_coefs": {
+      "xrv18:0": -0.243,
+      "xrv18:1": 0.0632,
+      "xrv18:2": -0.1297,
+      "xrv18:3": -0.1367,
+      "xrv18:4": 0.1489,
+      "xrv18:5": 0.0854,
+      "xrv18:6": 0.1728,
+      "xrv18:7": 0.4138,
+      "xrv18:8": 0.1234,
+      "xrv18:9": 0.2188,
+      "xrv18:10": 0.0328,
+      "xrv18:11": -0.111,
+      "xrv18:12": 0.0279,
+      "xrv18:13": 0.2989,
+      "xrv18:14": -0.0693,
+      "xrv18:15": -0.0316,
+      "xrv18:16": 0.0905,
+      "xrv18:17": 0.1827,
+      "cxr3:0": 0.0946
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6127,
+     "std_coefs": {
+      "xrv18:0": 0.0463,
+      "xrv18:1": 0.0458,
+      "xrv18:2": 0.0456,
+      "xrv18:3": 0.0562,
+      "xrv18:4": 0.0723,
+      "xrv18:5": 0.0725,
+      "xrv18:6": -0.0029,
+      "xrv18:7": 0.0763,
+      "xrv18:8": 0.0577,
+      "xrv18:9": 0.055,
+      "xrv18:10": -0.0215,
+      "xrv18:11": 0.0288,
+      "xrv18:12": 0.019,
+      "xrv18:13": 0.0874,
+      "xrv18:14": 0.054,
+      "xrv18:15": 0.0621,
+      "xrv18:16": 0.078,
+      "xrv18:17": 0.0619,
+      "cxr3:0": 0.0638
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I0_full|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 54.6,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7912,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6855,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.761,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7719,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I0_full|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 56.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7838,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.736,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.775,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7719,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I0_full|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.3,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7899,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      4,
+      1
+     ],
+     "dev_AUC": 0.6811,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      4,
+      1
+     ],
+     "dev_AUC": 0.7605,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7702,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I0_full|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.4,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7829,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.739,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7737,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7702,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I0_full|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7136,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1086,
+      "xrv6:Edema": 0.0945,
+      "xrv6:Infiltration": 0.0696,
+      "xrv6:Consolidation": 0.1067,
+      "xrv6:Lung Opacity": 0.0532,
+      "xrv6:Effusion": 0.1186
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7662,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0474,
+      "xrv6:Edema": 0.0329,
+      "xrv6:Infiltration": 0.0404,
+      "xrv6:Consolidation": 0.0636,
+      "xrv6:Lung Opacity": 0.0607,
+      "xrv6:Effusion": 0.1059
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7798,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0274,
+      "xrv6:Edema": -0.0279,
+      "xrv6:Infiltration": -0.124,
+      "xrv6:Consolidation": 0.0622,
+      "xrv6:Lung Opacity": -0.0269,
+      "xrv6:Effusion": 0.304
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7364,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.047,
+      "xrv6:Edema": 0.0743,
+      "xrv6:Infiltration": 0.0532,
+      "xrv6:Consolidation": 0.063,
+      "xrv6:Lung Opacity": 0.0844,
+      "xrv6:Effusion": 0.0983
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I0_full|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7482,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2378,
+      "xrv6:Edema": 0.0931,
+      "xrv6:Infiltration": 0.0951,
+      "xrv6:Consolidation": 0.1828,
+      "xrv6:Lung Opacity": -0.0759,
+      "xrv6:Effusion": 0.2005
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.7746,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0526,
+      "xrv6:Edema": 0.0332,
+      "xrv6:Infiltration": 0.0345,
+      "xrv6:Consolidation": 0.0571,
+      "xrv6:Lung Opacity": 0.0583,
+      "xrv6:Effusion": 0.091
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7829,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0487,
+      "xrv6:Edema": -0.0379,
+      "xrv6:Infiltration": -0.0592,
+      "xrv6:Consolidation": 0.0079,
+      "xrv6:Lung Opacity": -0.046,
+      "xrv6:Effusion": 0.3512
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7544,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0124,
+      "xrv6:Edema": 0.1284,
+      "xrv6:Infiltration": -0.0236,
+      "xrv6:Consolidation": -0.0419,
+      "xrv6:Lung Opacity": 0.165,
+      "xrv6:Effusion": 0.1852
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I0_full|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7096,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7175,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7816,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      4,
+      1
+     ],
+     "dev_AUC": 0.7404,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I0_full|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.6,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7096,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.7531,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7838,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7518,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I0_full|1se",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.7,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6294,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2642,
+      "xrv6:Edema": 0.1089,
+      "xrv6:Infiltration": 0.0806,
+      "xrv6:Consolidation": 0.1885,
+      "xrv6:Lung Opacity": -0.0429,
+      "xrv6:Effusion": 0.3963
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.7333,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0761,
+      "xrv6:Edema": 0.0566,
+      "xrv6:Infiltration": 0.0457,
+      "xrv6:Consolidation": 0.0824,
+      "xrv6:Lung Opacity": 0.0756,
+      "xrv6:Effusion": 0.1298
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7478,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0967,
+      "xrv6:Edema": 0.0987,
+      "xrv6:Infiltration": -0.1028,
+      "xrv6:Consolidation": 0.0886,
+      "xrv6:Lung Opacity": 0.0274,
+      "xrv6:Effusion": 0.5222
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6965,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0382,
+      "xrv6:Edema": 0.1612,
+      "xrv6:Infiltration": -0.0139,
+      "xrv6:Consolidation": 0.0252,
+      "xrv6:Lung Opacity": 0.291,
+      "xrv6:Effusion": 0.2361
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I0_full|best",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7219,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2673,
+      "xrv6:Edema": 0.0972,
+      "xrv6:Infiltration": 0.0699,
+      "xrv6:Consolidation": 0.2501,
+      "xrv6:Lung Opacity": 0.0261,
+      "xrv6:Effusion": 0.246
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7943,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0999,
+      "xrv6:Edema": -0.0945,
+      "xrv6:Infiltration": -0.0651,
+      "xrv6:Consolidation": 0.0718,
+      "xrv6:Lung Opacity": 0.1246,
+      "xrv6:Effusion": 0.2255
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7311,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0593,
+      "xrv6:Edema": 0.0486,
+      "xrv6:Infiltration": -0.1334,
+      "xrv6:Consolidation": 0.0214,
+      "xrv6:Lung Opacity": 0.0153,
+      "xrv6:Effusion": 0.3656
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7412,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.071,
+      "xrv6:Edema": 0.1162,
+      "xrv6:Infiltration": -0.0462,
+      "xrv6:Consolidation": 0.0148,
+      "xrv6:Lung Opacity": 0.2942,
+      "xrv6:Effusion": 0.1273
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I0_full|1se",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6649,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1101,
+      "xrv6:Edema": 0.1004,
+      "xrv6:Infiltration": 0.0724,
+      "xrv6:Consolidation": 0.1081,
+      "xrv6:Lung Opacity": 0.0521,
+      "xrv6:Effusion": 0.1319
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7763,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0697,
+      "xrv6:Edema": -0.1302,
+      "xrv6:Infiltration": 0.0135,
+      "xrv6:Consolidation": 0.0129,
+      "xrv6:Lung Opacity": 0.0163,
+      "xrv6:Effusion": 0.3034
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7868,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0044,
+      "xrv6:Edema": -0.0358,
+      "xrv6:Infiltration": -0.031,
+      "xrv6:Consolidation": -0.0064,
+      "xrv6:Lung Opacity": -0.0582,
+      "xrv6:Effusion": 0.3674
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7162,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0542,
+      "xrv6:Edema": 0.0812,
+      "xrv6:Infiltration": 0.0587,
+      "xrv6:Consolidation": 0.0654,
+      "xrv6:Lung Opacity": 0.0837,
+      "xrv6:Effusion": 0.1061
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I0_full|best",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7193,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1406,
+      "xrv6:Edema": 0.0927,
+      "xrv6:Infiltration": 0.1038,
+      "xrv6:Consolidation": 0.1986,
+      "xrv6:Lung Opacity": -0.0733,
+      "xrv6:Effusion": 0.2264
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7145,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0609,
+      "xrv6:Edema": -0.0878,
+      "xrv6:Infiltration": 0.0423,
+      "xrv6:Consolidation": -0.0037,
+      "xrv6:Lung Opacity": 0.0445,
+      "xrv6:Effusion": 0.2456
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7868,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0044,
+      "xrv6:Edema": -0.0358,
+      "xrv6:Infiltration": -0.031,
+      "xrv6:Consolidation": -0.0064,
+      "xrv6:Lung Opacity": -0.0582,
+      "xrv6:Effusion": 0.3674
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.757,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0433,
+      "xrv6:Edema": 0.1066,
+      "xrv6:Infiltration": 0.0205,
+      "xrv6:Consolidation": -0.0482,
+      "xrv6:Lung Opacity": 0.152,
+      "xrv6:Effusion": 0.1961
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I0_full|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 38.7,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7364,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1016,
+      "xrv6:Edema": 0.0855,
+      "xrv6:Infiltration": 0.0605,
+      "xrv6:Consolidation": 0.0953,
+      "xrv6:Lung Opacity": 0.0434,
+      "xrv6:Effusion": 0.1045
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.732,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0552,
+      "xrv6:Edema": 0.0313,
+      "xrv6:Infiltration": 0.0301,
+      "xrv6:Consolidation": 0.06,
+      "xrv6:Lung Opacity": 0.0576,
+      "xrv6:Effusion": 0.0986
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7263,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0721,
+      "xrv6:Edema": -0.0535,
+      "xrv6:Infiltration": -0.0886,
+      "xrv6:Consolidation": -0.0005,
+      "xrv6:Lung Opacity": -0.0569,
+      "xrv6:Effusion": 0.1972
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7246,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0661,
+      "xrv6:Edema": 0.0932,
+      "xrv6:Infiltration": -0.0765,
+      "xrv6:Consolidation": -0.0429,
+      "xrv6:Lung Opacity": 0.1914,
+      "xrv6:Effusion": 0.1053
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I0_full|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 38.9,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7364,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1016,
+      "xrv6:Edema": 0.0855,
+      "xrv6:Infiltration": 0.0605,
+      "xrv6:Consolidation": 0.0953,
+      "xrv6:Lung Opacity": 0.0434,
+      "xrv6:Effusion": 0.1045
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7789,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0589,
+      "xrv6:Edema": -0.1628,
+      "xrv6:Infiltration": -0.0298,
+      "xrv6:Consolidation": 0.0078,
+      "xrv6:Lung Opacity": 0.0222,
+      "xrv6:Effusion": 0.1728
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7263,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0721,
+      "xrv6:Edema": -0.0535,
+      "xrv6:Infiltration": -0.0886,
+      "xrv6:Consolidation": -0.0005,
+      "xrv6:Lung Opacity": -0.0569,
+      "xrv6:Effusion": 0.1972
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7246,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0619,
+      "xrv6:Edema": 0.0826,
+      "xrv6:Infiltration": -0.0349,
+      "xrv6:Consolidation": -0.0913,
+      "xrv6:Lung Opacity": 0.0895,
+      "xrv6:Effusion": 0.1748
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F09|I0_full|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 202.7,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.7409,
+      "moco": 0.6568,
+      "chexfound": 0.1881
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.725,
+      "moco": 0.7704,
+      "chexfound": 0.7239
+     },
+     "dev_AUC": 0.7298
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.4019,
+      "moco": 0.5885,
+      "chexfound": 0.4438
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6622,
+      "moco": 0.7531,
+      "chexfound": 0.715
+     },
+     "dev_AUC": 0.7316
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0534,
+      "moco": 0.7311,
+      "chexfound": 0.4243
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6553,
+      "moco": 0.7485,
+      "chexfound": 0.7324
+     },
+     "dev_AUC": 0.7636
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       16,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.3963,
+      "moco": 0.6292,
+      "chexfound": 0.4377
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6811,
+      "moco": 0.7625,
+      "chexfound": 0.7262
+     },
+     "dev_AUC": 0.7825
+    }
+   ]
+  },
+  {
+   "pipeline": "F09_direct|I0_full|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "direct",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 42.6,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.6575,
+      "moco": 0.5764,
+      "chexfound": 0.2784
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.725,
+      "moco": 0.7648,
+      "chexfound": 0.7639
+     },
+     "dev_AUC": 0.7526
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0564,
+      "moco": 0.6211,
+      "chexfound": 0.8953
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6622,
+      "moco": 0.7625,
+      "chexfound": 0.7772
+     },
+     "dev_AUC": 0.7636
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.0529,
+      "moco": 0.7974,
+      "chexfound": 0.2154
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6553,
+      "moco": 0.7736,
+      "chexfound": 0.7439
+     },
+     "dev_AUC": 0.8009
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2862,
+      "moco": 0.6641,
+      "chexfound": 0.4276
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6811,
+      "moco": 0.7598,
+      "chexfound": 0.7492
+     },
+     "dev_AUC": 0.7706
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F09_glori|I0_full|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 218.9,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.7263,
+      "moco": 0.6517,
+      "chexfound": 0.1853,
+      "glori": 0.0283
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.725,
+      "moco": 0.7704,
+      "chexfound": 0.7239,
+      "glori": 0.6877
+     },
+     "dev_AUC": 0.7311
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.1093,
+      "moco": 0.5347,
+      "chexfound": 0.4078,
+      "glori": 0.364
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6622,
+      "moco": 0.7531,
+      "chexfound": 0.715,
+      "glori": 0.6951
+     },
+     "dev_AUC": 0.7645
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       16,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.1887,
+      "moco": 0.6232,
+      "chexfound": 0.2448,
+      "glori": 0.5324
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6553,
+      "moco": 0.7485,
+      "chexfound": 0.7324,
+      "glori": 0.7611
+     },
+     "dev_AUC": 0.7531
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       8,
+       0.1
+      ],
+      "chexfound": [
+       16,
+       0.1
+      ],
+      "glori": [
+       16,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0916,
+      "moco": 0.5309,
+      "chexfound": 0.4135,
+      "glori": 0.4845
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6811,
+      "moco": 0.7625,
+      "chexfound": 0.7262,
+      "glori": 0.7337
+     },
+     "dev_AUC": 0.8026
+    }
+   ]
+  },
+  {
+   "pipeline": "F01_cxr3|I1_experts|1se",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 11.8,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5364,
+     "std_coefs": {
+      "cxr3:0": 0.0138
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.5611,
+     "std_coefs": {
+      "cxr3:0": 0.1472
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.4609,
+     "std_coefs": {
+      "cxr3:0": 0.0087
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.657,
+     "std_coefs": {
+      "cxr3:0": 0.0112
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F01_cxr3|I1_experts|best",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 12.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.5364,
+     "std_coefs": {
+      "cxr3:0": 0.2422
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      1
+     ],
+     "dev_AUC": 0.5611,
+     "std_coefs": {
+      "cxr3:0": 0.1739
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.4609,
+     "std_coefs": {
+      "cxr3:0": 0.1478
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.657,
+     "std_coefs": {
+      "cxr3:0": 0.0784
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I1_experts|1se",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 12.3,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.4877,
+     "std_coefs": {
+      "xrv18:0": 0.0239,
+      "xrv18:1": 0.0664,
+      "xrv18:2": 0.0673,
+      "xrv18:3": 0.0502,
+      "xrv18:4": 0.0869,
+      "xrv18:5": 0.0962,
+      "xrv18:6": -0.0013,
+      "xrv18:7": 0.0751,
+      "xrv18:8": 0.0948,
+      "xrv18:9": 0.0309,
+      "xrv18:10": -0.0841,
+      "xrv18:11": 0.0127,
+      "xrv18:12": 0.0337,
+      "xrv18:13": 0.0424,
+      "xrv18:14": -0.0413,
+      "xrv18:15": -0.0542,
+      "xrv18:16": 0.1089,
+      "xrv18:17": 0.0061,
+      "cxr3:0": 0.0573
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.7077,
+     "std_coefs": {
+      "xrv18:0": -0.015,
+      "xrv18:1": 0.0283,
+      "xrv18:2": 0.0624,
+      "xrv18:3": 0.0562,
+      "xrv18:4": 0.0306,
+      "xrv18:5": 0.067,
+      "xrv18:6": 0.0214,
+      "xrv18:7": 0.027,
+      "xrv18:8": 0.0689,
+      "xrv18:9": 0.0307,
+      "xrv18:10": -0.0777,
+      "xrv18:11": 0.0427,
+      "xrv18:12": 0.0883,
+      "xrv18:13": 0.0321,
+      "xrv18:14": -0.0551,
+      "xrv18:15": -0.0186,
+      "xrv18:16": 0.0998,
+      "xrv18:17": 0.0316,
+      "cxr3:0": 0.0495
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6729,
+     "std_coefs": {
+      "xrv18:0": 0.0567,
+      "xrv18:1": 0.0504,
+      "xrv18:2": 0.0637,
+      "xrv18:3": 0.0529,
+      "xrv18:4": 0.0519,
+      "xrv18:5": 0.0504,
+      "xrv18:6": 0.0142,
+      "xrv18:7": 0.0838,
+      "xrv18:8": 0.0605,
+      "xrv18:9": 0.0218,
+      "xrv18:10": -0.0522,
+      "xrv18:11": -0.0267,
+      "xrv18:12": 0.0265,
+      "xrv18:13": 0.0356,
+      "xrv18:14": -0.0463,
+      "xrv18:15": 0.0023,
+      "xrv18:16": 0.0846,
+      "xrv18:17": 0.0192,
+      "cxr3:0": 0.0335
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6212,
+     "std_coefs": {
+      "xrv18:0": 0.0143,
+      "xrv18:1": 0.0139,
+      "xrv18:2": 0.0226,
+      "xrv18:3": 0.0116,
+      "xrv18:4": 0.0173,
+      "xrv18:5": 0.0118,
+      "xrv18:6": 0.0045,
+      "xrv18:7": 0.0166,
+      "xrv18:8": 0.0162,
+      "xrv18:9": 0.0091,
+      "xrv18:10": -0.0047,
+      "xrv18:11": 0.0102,
+      "xrv18:12": 0.0085,
+      "xrv18:13": 0.0095,
+      "xrv18:14": 0.0069,
+      "xrv18:15": 0.0055,
+      "xrv18:16": 0.022,
+      "xrv18:17": 0.0065,
+      "cxr3:0": 0.0099
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I1_experts|best",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 12.3,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.4877,
+     "std_coefs": {
+      "xrv18:0": 0.0239,
+      "xrv18:1": 0.0664,
+      "xrv18:2": 0.0673,
+      "xrv18:3": 0.0502,
+      "xrv18:4": 0.0869,
+      "xrv18:5": 0.0962,
+      "xrv18:6": -0.0013,
+      "xrv18:7": 0.0751,
+      "xrv18:8": 0.0948,
+      "xrv18:9": 0.0309,
+      "xrv18:10": -0.0841,
+      "xrv18:11": 0.0127,
+      "xrv18:12": 0.0337,
+      "xrv18:13": 0.0424,
+      "xrv18:14": -0.0413,
+      "xrv18:15": -0.0542,
+      "xrv18:16": 0.1089,
+      "xrv18:17": 0.0061,
+      "cxr3:0": 0.0573
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.7077,
+     "std_coefs": {
+      "xrv18:0": -0.015,
+      "xrv18:1": 0.0283,
+      "xrv18:2": 0.0624,
+      "xrv18:3": 0.0562,
+      "xrv18:4": 0.0306,
+      "xrv18:5": 0.067,
+      "xrv18:6": 0.0214,
+      "xrv18:7": 0.027,
+      "xrv18:8": 0.0689,
+      "xrv18:9": 0.0307,
+      "xrv18:10": -0.0777,
+      "xrv18:11": 0.0427,
+      "xrv18:12": 0.0883,
+      "xrv18:13": 0.0321,
+      "xrv18:14": -0.0551,
+      "xrv18:15": -0.0186,
+      "xrv18:16": 0.0998,
+      "xrv18:17": 0.0316,
+      "cxr3:0": 0.0495
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6729,
+     "std_coefs": {
+      "xrv18:0": 0.0567,
+      "xrv18:1": 0.0504,
+      "xrv18:2": 0.0637,
+      "xrv18:3": 0.0529,
+      "xrv18:4": 0.0519,
+      "xrv18:5": 0.0504,
+      "xrv18:6": 0.0142,
+      "xrv18:7": 0.0838,
+      "xrv18:8": 0.0605,
+      "xrv18:9": 0.0218,
+      "xrv18:10": -0.0522,
+      "xrv18:11": -0.0267,
+      "xrv18:12": 0.0265,
+      "xrv18:13": 0.0356,
+      "xrv18:14": -0.0463,
+      "xrv18:15": 0.0023,
+      "xrv18:16": 0.0846,
+      "xrv18:17": 0.0192,
+      "cxr3:0": 0.0335
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6459,
+     "std_coefs": {
+      "xrv18:0": 0.057,
+      "xrv18:1": 0.024,
+      "xrv18:2": 0.1037,
+      "xrv18:3": 0.0155,
+      "xrv18:4": 0.0625,
+      "xrv18:5": 0.0448,
+      "xrv18:6": -0.0086,
+      "xrv18:7": 0.0453,
+      "xrv18:8": 0.0516,
+      "xrv18:9": 0.0102,
+      "xrv18:10": -0.0364,
+      "xrv18:11": 0.0319,
+      "xrv18:12": 0.0239,
+      "xrv18:13": 0.0429,
+      "xrv18:14": -0.0119,
+      "xrv18:15": 0.0081,
+      "xrv18:16": 0.1017,
+      "xrv18:17": 0.0091,
+      "cxr3:0": 0.0482
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I1_experts|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 53.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7417,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7907,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7427,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.728,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I1_experts|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 55.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7517,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7907,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7427,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7426,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I1_experts|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 54.4,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7417,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7965,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7444,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7188,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I1_experts|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 54.8,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7417,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7872,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7444,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7369,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I1_experts|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 53.9,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6495,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0908,
+      "xrv6:Edema": 0.0534,
+      "xrv6:Infiltration": 0.0574,
+      "xrv6:Consolidation": 0.0511,
+      "xrv6:Lung Opacity": 0.0979,
+      "xrv6:Effusion": 0.0518
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7969,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0499,
+      "xrv6:Edema": -0.0073,
+      "xrv6:Infiltration": 0.0641,
+      "xrv6:Consolidation": 0.0359,
+      "xrv6:Lung Opacity": 0.0996,
+      "xrv6:Effusion": 0.0138
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7489,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0362,
+      "xrv6:Edema": 0.0173,
+      "xrv6:Infiltration": 0.0424,
+      "xrv6:Consolidation": 0.047,
+      "xrv6:Lung Opacity": 0.0694,
+      "xrv6:Effusion": 0.0671
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.687,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.049,
+      "xrv6:Edema": 0.0411,
+      "xrv6:Infiltration": 0.0974,
+      "xrv6:Consolidation": 0.0179,
+      "xrv6:Lung Opacity": 0.092,
+      "xrv6:Effusion": 0.0377
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I1_experts|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 54.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6495,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0908,
+      "xrv6:Edema": 0.0534,
+      "xrv6:Infiltration": 0.0574,
+      "xrv6:Consolidation": 0.0511,
+      "xrv6:Lung Opacity": 0.0979,
+      "xrv6:Effusion": 0.0518
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7806,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1049,
+      "xrv6:Edema": -0.2575,
+      "xrv6:Infiltration": 0.0547,
+      "xrv6:Consolidation": 0.0052,
+      "xrv6:Lung Opacity": 0.2741,
+      "xrv6:Effusion": -0.0598
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7382,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0303,
+      "xrv6:Edema": -0.1929,
+      "xrv6:Infiltration": -0.0722,
+      "xrv6:Consolidation": 0.0965,
+      "xrv6:Lung Opacity": 0.181,
+      "xrv6:Effusion": 0.0701
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7342,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0109,
+      "xrv6:Edema": -0.0405,
+      "xrv6:Infiltration": 0.2292,
+      "xrv6:Consolidation": -0.2037,
+      "xrv6:Lung Opacity": 0.1327,
+      "xrv6:Effusion": -0.0883
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I1_experts|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 54.7,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6452,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7982,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7484,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6918,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I1_experts|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 55.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6452,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7726,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.7578,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7294,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I1_experts|1se",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 33.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.5856,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0997,
+      "xrv6:Edema": 0.0713,
+      "xrv6:Infiltration": 0.069,
+      "xrv6:Consolidation": 0.0656,
+      "xrv6:Lung Opacity": 0.1071,
+      "xrv6:Effusion": 0.073
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7598,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0868,
+      "xrv6:Edema": -0.2289,
+      "xrv6:Infiltration": 0.0738,
+      "xrv6:Consolidation": 0.0615,
+      "xrv6:Lung Opacity": 0.2768,
+      "xrv6:Effusion": -0.0376
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6933,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0035,
+      "xrv6:Edema": -0.1404,
+      "xrv6:Infiltration": -0.052,
+      "xrv6:Consolidation": 0.1325,
+      "xrv6:Lung Opacity": 0.2246,
+      "xrv6:Effusion": 0.1444
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6848,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.048,
+      "xrv6:Edema": 0.058,
+      "xrv6:Infiltration": 0.0996,
+      "xrv6:Consolidation": 0.0238,
+      "xrv6:Lung Opacity": 0.0911,
+      "xrv6:Effusion": 0.0487
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I1_experts|best",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 34.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.6457,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2366,
+      "xrv6:Edema": 0.0365,
+      "xrv6:Infiltration": -0.0202,
+      "xrv6:Consolidation": -0.0637,
+      "xrv6:Lung Opacity": 0.1945,
+      "xrv6:Effusion": 0.1348
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7598,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0868,
+      "xrv6:Edema": -0.2289,
+      "xrv6:Infiltration": 0.0738,
+      "xrv6:Consolidation": 0.0615,
+      "xrv6:Lung Opacity": 0.2768,
+      "xrv6:Effusion": -0.0376
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7289,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1069,
+      "xrv6:Edema": -0.1266,
+      "xrv6:Infiltration": -0.0807,
+      "xrv6:Consolidation": 0.0026,
+      "xrv6:Lung Opacity": 0.1195,
+      "xrv6:Effusion": 0.1655
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6596,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0021,
+      "xrv6:Edema": 0.0512,
+      "xrv6:Infiltration": 0.258,
+      "xrv6:Consolidation": -0.1456,
+      "xrv6:Lung Opacity": 0.1882,
+      "xrv6:Effusion": -0.0145
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I1_experts|1se",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.5721,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1057,
+      "xrv6:Edema": 0.0686,
+      "xrv6:Infiltration": 0.0693,
+      "xrv6:Consolidation": 0.0673,
+      "xrv6:Lung Opacity": 0.1082,
+      "xrv6:Effusion": 0.0808
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7469,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0649,
+      "xrv6:Edema": 0.0102,
+      "xrv6:Infiltration": 0.0711,
+      "xrv6:Consolidation": 0.0327,
+      "xrv6:Lung Opacity": 0.1085,
+      "xrv6:Effusion": 0.0387
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.7693,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0467,
+      "xrv6:Edema": 0.0272,
+      "xrv6:Infiltration": 0.0476,
+      "xrv6:Consolidation": 0.0412,
+      "xrv6:Lung Opacity": 0.0649,
+      "xrv6:Effusion": 0.0809
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6539,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0524,
+      "xrv6:Edema": 0.0515,
+      "xrv6:Infiltration": 0.1031,
+      "xrv6:Consolidation": 0.0136,
+      "xrv6:Lung Opacity": 0.093,
+      "xrv6:Effusion": 0.0535
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I1_experts|best",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6857,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1952,
+      "xrv6:Edema": -0.0462,
+      "xrv6:Infiltration": -0.0403,
+      "xrv6:Consolidation": -0.029,
+      "xrv6:Lung Opacity": 0.2833,
+      "xrv6:Effusion": 0.0748
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7627,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1736,
+      "xrv6:Edema": -0.2599,
+      "xrv6:Infiltration": 0.1141,
+      "xrv6:Consolidation": -0.1111,
+      "xrv6:Lung Opacity": 0.2948,
+      "xrv6:Effusion": 0.0129
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7662,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0707,
+      "xrv6:Edema": -0.2057,
+      "xrv6:Infiltration": -0.0328,
+      "xrv6:Consolidation": -0.0219,
+      "xrv6:Lung Opacity": 0.1118,
+      "xrv6:Effusion": 0.1476
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7724,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0057,
+      "xrv6:Edema": -0.0535,
+      "xrv6:Infiltration": 0.2602,
+      "xrv6:Consolidation": -0.2438,
+      "xrv6:Lung Opacity": 0.171,
+      "xrv6:Effusion": -0.0379
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I1_experts|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 38.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6542,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0991,
+      "xrv6:Edema": 0.0554,
+      "xrv6:Infiltration": 0.0605,
+      "xrv6:Consolidation": 0.0567,
+      "xrv6:Lung Opacity": 0.098,
+      "xrv6:Effusion": 0.0519
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7687,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0835,
+      "xrv6:Edema": -0.2848,
+      "xrv6:Infiltration": 0.0722,
+      "xrv6:Consolidation": -0.0228,
+      "xrv6:Lung Opacity": 0.2057,
+      "xrv6:Effusion": -0.1597
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7236,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0879,
+      "xrv6:Edema": -0.2067,
+      "xrv6:Infiltration": -0.0256,
+      "xrv6:Consolidation": 0.0701,
+      "xrv6:Lung Opacity": 0.1629,
+      "xrv6:Effusion": -0.1234
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.001
+     ],
+     "dev_AUC": 0.7289,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0158,
+      "xrv6:Edema": 0.0169,
+      "xrv6:Infiltration": 0.023,
+      "xrv6:Consolidation": 0.0143,
+      "xrv6:Lung Opacity": 0.022,
+      "xrv6:Effusion": 0.0171
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I1_experts|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 38.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6977,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0836,
+      "xrv6:Edema": 0.0451,
+      "xrv6:Infiltration": 0.0488,
+      "xrv6:Consolidation": 0.0405,
+      "xrv6:Lung Opacity": 0.0878,
+      "xrv6:Effusion": 0.0374
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7687,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0835,
+      "xrv6:Edema": -0.2848,
+      "xrv6:Infiltration": 0.0722,
+      "xrv6:Consolidation": -0.0228,
+      "xrv6:Lung Opacity": 0.2057,
+      "xrv6:Effusion": -0.1597
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7622,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0046,
+      "xrv6:Edema": -0.2019,
+      "xrv6:Infiltration": -0.0541,
+      "xrv6:Consolidation": 0.0372,
+      "xrv6:Lung Opacity": 0.1194,
+      "xrv6:Effusion": -0.0993
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7664,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.001,
+      "xrv6:Edema": -0.0753,
+      "xrv6:Infiltration": 0.2061,
+      "xrv6:Consolidation": -0.2288,
+      "xrv6:Lung Opacity": 0.0836,
+      "xrv6:Effusion": -0.1351
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F09|I1_experts|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 199.8,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       16,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 1.0185,
+      "moco": 0.173,
+      "chexfound": 0.6751
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6857,
+      "moco": 0.6539,
+      "chexfound": 0.7582
+     },
+     "dev_AUC": 0.6107
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0105,
+      "moco": 0.403,
+      "chexfound": 0.7796
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6396,
+      "moco": 0.6703,
+      "chexfound": 0.7334
+     },
+     "dev_AUC": 0.7422
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.2022,
+      "moco": 0.443,
+      "chexfound": 0.7418
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6179,
+      "moco": 0.7002,
+      "chexfound": 0.7453
+     },
+     "dev_AUC": 0.7191
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.4919,
+      "moco": 0.2871,
+      "chexfound": 0.297
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6316,
+      "moco": 0.7342,
+      "chexfound": 0.7606
+     },
+     "dev_AUC": 0.7143
+    }
+   ]
+  },
+  {
+   "pipeline": "F09_direct|I1_experts|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "direct",
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 42.2,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.0001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.7415,
+      "moco": 0.2672,
+      "chexfound": 1.076
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6857,
+      "moco": 0.7364,
+      "chexfound": 0.7844
+     },
+     "dev_AUC": 0.7242
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2509,
+      "moco": 0.896,
+      "chexfound": 0.641
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6396,
+      "moco": 0.6855,
+      "chexfound": 0.7245
+     },
+     "dev_AUC": 0.8159
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.4869,
+      "moco": 0.7766,
+      "chexfound": 0.4887
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6179,
+      "moco": 0.7572,
+      "chexfound": 0.7538
+     },
+     "dev_AUC": 0.7782
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.5696,
+      "moco": 0.559,
+      "chexfound": 0.7279
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6316,
+      "moco": 0.706,
+      "chexfound": 0.7667
+     },
+     "dev_AUC": 0.7806
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F09_glori|I1_experts|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 11,
+   "seconds_total": 216.5,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       16,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.8942,
+      "moco": 0.1727,
+      "chexfound": 0.5598,
+      "glori": 0.4817
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6857,
+      "moco": 0.6539,
+      "chexfound": 0.7582,
+      "glori": 0.7471
+     },
+     "dev_AUC": 0.6793
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.2752,
+      "moco": 0.3341,
+      "chexfound": 0.6611,
+      "glori": 0.5792
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6396,
+      "moco": 0.6703,
+      "chexfound": 0.7334,
+      "glori": 0.7079
+     },
+     "dev_AUC": 0.7797
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.6186,
+      "moco": 0.3281,
+      "chexfound": 0.5173,
+      "glori": 0.8783
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6179,
+      "moco": 0.7002,
+      "chexfound": 0.7453,
+      "glori": 0.8004
+     },
+     "dev_AUC": 0.712
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.4085,
+      "moco": 0.2595,
+      "chexfound": 0.2694,
+      "glori": 0.2629
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6316,
+      "moco": 0.7342,
+      "chexfound": 0.7606,
+      "glori": 0.7384
+     },
+     "dev_AUC": 0.766
+    }
+   ]
+  },
+  {
+   "pipeline": "F01_cxr3|I2_sam_bbox|1se",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5346,
+     "std_coefs": {
+      "cxr3:0": 0.0091
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5149,
+     "std_coefs": {
+      "cxr3:0": 0.0046
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.4825,
+     "std_coefs": {
+      "cxr3:0": 0.0052
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6237,
+     "std_coefs": {
+      "cxr3:0": 0.0104
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F01_cxr3|I2_sam_bbox|best",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.5346,
+     "std_coefs": {
+      "cxr3:0": 0.0626
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.5149,
+     "std_coefs": {
+      "cxr3:0": 0.0317
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.4825,
+     "std_coefs": {
+      "cxr3:0": 0.0052
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.6237,
+     "std_coefs": {
+      "cxr3:0": 0.1774
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I2_sam_bbox|1se",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.5969,
+     "std_coefs": {
+      "xrv18:0": 0.0027,
+      "xrv18:1": -0.0079,
+      "xrv18:2": 0.1078,
+      "xrv18:3": -0.0033,
+      "xrv18:4": 0.0453,
+      "xrv18:5": 0.0471,
+      "xrv18:6": -0.0157,
+      "xrv18:7": 0.0499,
+      "xrv18:8": 0.0949,
+      "xrv18:9": -0.0098,
+      "xrv18:10": -0.1319,
+      "xrv18:11": 0.0036,
+      "xrv18:12": -0.0169,
+      "xrv18:13": 0.0216,
+      "xrv18:14": -0.0179,
+      "xrv18:15": -0.0493,
+      "xrv18:16": 0.1138,
+      "xrv18:17": -0.045,
+      "cxr3:0": 0.0335
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.7368,
+     "std_coefs": {
+      "xrv18:0": -0.0178,
+      "xrv18:1": -0.0169,
+      "xrv18:2": 0.1222,
+      "xrv18:3": 0.0274,
+      "xrv18:4": 0.0239,
+      "xrv18:5": 0.0166,
+      "xrv18:6": -0.018,
+      "xrv18:7": 0.0525,
+      "xrv18:8": 0.0859,
+      "xrv18:9": -0.0257,
+      "xrv18:10": -0.1611,
+      "xrv18:11": -0.0015,
+      "xrv18:12": -0.0113,
+      "xrv18:13": -0.0094,
+      "xrv18:14": -0.0142,
+      "xrv18:15": -0.0457,
+      "xrv18:16": 0.0984,
+      "xrv18:17": -0.0473,
+      "cxr3:0": 0.0112
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.7044,
+     "std_coefs": {
+      "xrv18:0": 0.0348,
+      "xrv18:1": 0.0164,
+      "xrv18:2": 0.1045,
+      "xrv18:3": 0.0175,
+      "xrv18:4": 0.0332,
+      "xrv18:5": 0.0301,
+      "xrv18:6": -0.0181,
+      "xrv18:7": 0.0684,
+      "xrv18:8": 0.0978,
+      "xrv18:9": 0.0004,
+      "xrv18:10": -0.1542,
+      "xrv18:11": -0.0133,
+      "xrv18:12": -0.0491,
+      "xrv18:13": -0.0079,
+      "xrv18:14": -0.0448,
+      "xrv18:15": -0.0337,
+      "xrv18:16": 0.0961,
+      "xrv18:17": -0.0776,
+      "cxr3:0": 0.0029
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6395,
+     "std_coefs": {
+      "xrv18:0": 0.0048,
+      "xrv18:1": -0.0245,
+      "xrv18:2": 0.1294,
+      "xrv18:3": 0.0001,
+      "xrv18:4": 0.0328,
+      "xrv18:5": 0.001,
+      "xrv18:6": -0.031,
+      "xrv18:7": 0.0499,
+      "xrv18:8": 0.0807,
+      "xrv18:9": -0.0321,
+      "xrv18:10": -0.1322,
+      "xrv18:11": 0.0272,
+      "xrv18:12": -0.0023,
+      "xrv18:13": -0.0112,
+      "xrv18:14": 0.0181,
+      "xrv18:15": -0.0417,
+      "xrv18:16": 0.11,
+      "xrv18:17": -0.0339,
+      "cxr3:0": 0.0481
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I2_sam_bbox|best",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.7,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.5969,
+     "std_coefs": {
+      "xrv18:0": 0.0027,
+      "xrv18:1": -0.0079,
+      "xrv18:2": 0.1078,
+      "xrv18:3": -0.0033,
+      "xrv18:4": 0.0453,
+      "xrv18:5": 0.0471,
+      "xrv18:6": -0.0157,
+      "xrv18:7": 0.0499,
+      "xrv18:8": 0.0949,
+      "xrv18:9": -0.0098,
+      "xrv18:10": -0.1319,
+      "xrv18:11": 0.0036,
+      "xrv18:12": -0.0169,
+      "xrv18:13": 0.0216,
+      "xrv18:14": -0.0179,
+      "xrv18:15": -0.0493,
+      "xrv18:16": 0.1138,
+      "xrv18:17": -0.045,
+      "cxr3:0": 0.0335
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.7368,
+     "std_coefs": {
+      "xrv18:0": -0.0178,
+      "xrv18:1": -0.0169,
+      "xrv18:2": 0.1222,
+      "xrv18:3": 0.0274,
+      "xrv18:4": 0.0239,
+      "xrv18:5": 0.0166,
+      "xrv18:6": -0.018,
+      "xrv18:7": 0.0525,
+      "xrv18:8": 0.0859,
+      "xrv18:9": -0.0257,
+      "xrv18:10": -0.1611,
+      "xrv18:11": -0.0015,
+      "xrv18:12": -0.0113,
+      "xrv18:13": -0.0094,
+      "xrv18:14": -0.0142,
+      "xrv18:15": -0.0457,
+      "xrv18:16": 0.0984,
+      "xrv18:17": -0.0473,
+      "cxr3:0": 0.0112
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.6886,
+     "std_coefs": {
+      "xrv18:0": 0.1615,
+      "xrv18:1": -0.0622,
+      "xrv18:2": 0.2417,
+      "xrv18:3": -0.0217,
+      "xrv18:4": -0.0242,
+      "xrv18:5": 0.1341,
+      "xrv18:6": 0.1277,
+      "xrv18:7": 0.1569,
+      "xrv18:8": 0.0824,
+      "xrv18:9": 0.0563,
+      "xrv18:10": -0.4613,
+      "xrv18:11": -0.0488,
+      "xrv18:12": -0.1989,
+      "xrv18:13": 0.0841,
+      "xrv18:14": -0.2286,
+      "xrv18:15": 0.0531,
+      "xrv18:16": 0.2641,
+      "xrv18:17": -0.1015,
+      "cxr3:0": -0.0621
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      1
+     ],
+     "dev_AUC": 0.6614,
+     "std_coefs": {
+      "xrv18:0": 0.0134,
+      "xrv18:1": -0.7734,
+      "xrv18:2": 0.3485,
+      "xrv18:3": -0.3101,
+      "xrv18:4": -0.2851,
+      "xrv18:5": -0.0695,
+      "xrv18:6": 0.3741,
+      "xrv18:7": 0.5311,
+      "xrv18:8": -0.4286,
+      "xrv18:9": -0.2375,
+      "xrv18:10": -0.8432,
+      "xrv18:11": 0.2849,
+      "xrv18:12": -0.3722,
+      "xrv18:13": 0.4531,
+      "xrv18:14": 0.2292,
+      "xrv18:15": -0.0072,
+      "xrv18:16": 0.9971,
+      "xrv18:17": 0.2755,
+      "cxr3:0": 0.0075
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I2_sam_bbox|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 54.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7496,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6101,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7904,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I2_sam_bbox|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.3,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.757,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7496,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7969,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I2_sam_bbox|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7487,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6066,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7917,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.6987,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I2_sam_bbox|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7583,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.7601,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.7982,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.6987,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I2_sam_bbox|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 54.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.5855,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1234,
+      "xrv6:Edema": 0.0189,
+      "xrv6:Infiltration": 0.1182,
+      "xrv6:Consolidation": -0.0172,
+      "xrv6:Lung Opacity": 0.1227,
+      "xrv6:Effusion": 0.0227
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6732,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.111,
+      "xrv6:Edema": -0.016,
+      "xrv6:Infiltration": 0.1286,
+      "xrv6:Consolidation": -0.0202,
+      "xrv6:Lung Opacity": 0.1076,
+      "xrv6:Effusion": 0.0072
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      1
+     ],
+     "dev_AUC": 0.7557,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2822,
+      "xrv6:Edema": -0.8131,
+      "xrv6:Infiltration": 0.2415,
+      "xrv6:Consolidation": -0.1481,
+      "xrv6:Lung Opacity": 0.3914,
+      "xrv6:Effusion": 0.3615
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7197,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0942,
+      "xrv6:Edema": -0.2929,
+      "xrv6:Infiltration": 0.3253,
+      "xrv6:Consolidation": -0.2196,
+      "xrv6:Lung Opacity": 0.2574,
+      "xrv6:Effusion": -0.1271
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I2_sam_bbox|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 54.8,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7482,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1328,
+      "xrv6:Edema": -0.1763,
+      "xrv6:Infiltration": 0.2391,
+      "xrv6:Consolidation": -0.0957,
+      "xrv6:Lung Opacity": 0.2225,
+      "xrv6:Effusion": -0.0317
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.775,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0981,
+      "xrv6:Edema": -0.0271,
+      "xrv6:Infiltration": 0.1112,
+      "xrv6:Consolidation": -0.0145,
+      "xrv6:Lung Opacity": 0.0927,
+      "xrv6:Effusion": -0.0005
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.8189,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.3156,
+      "xrv6:Edema": -0.3087,
+      "xrv6:Infiltration": 0.069,
+      "xrv6:Consolidation": -0.0156,
+      "xrv6:Lung Opacity": 0.1907,
+      "xrv6:Effusion": 0.0143
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7197,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0942,
+      "xrv6:Edema": -0.2929,
+      "xrv6:Infiltration": 0.3253,
+      "xrv6:Consolidation": -0.2196,
+      "xrv6:Lung Opacity": 0.2574,
+      "xrv6:Effusion": -0.1271
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I2_sam_bbox|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.7,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7039,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6728,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.8329,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.689,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I2_sam_bbox|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7039,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.7425,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.8228,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7184,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I2_sam_bbox|1se",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 33.9,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7342,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1266,
+      "xrv6:Edema": -0.1777,
+      "xrv6:Infiltration": 0.2454,
+      "xrv6:Consolidation": -0.147,
+      "xrv6:Lung Opacity": 0.2612,
+      "xrv6:Effusion": -0.0106
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6583,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2351,
+      "xrv6:Edema": -0.3259,
+      "xrv6:Infiltration": 0.4062,
+      "xrv6:Consolidation": -0.2467,
+      "xrv6:Lung Opacity": 0.2895,
+      "xrv6:Effusion": 0.0499
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.818,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.246,
+      "xrv6:Edema": -0.2806,
+      "xrv6:Infiltration": 0.0773,
+      "xrv6:Consolidation": -0.0628,
+      "xrv6:Lung Opacity": 0.1889,
+      "xrv6:Effusion": 0.033
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7127,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1196,
+      "xrv6:Edema": -0.2985,
+      "xrv6:Infiltration": 0.3276,
+      "xrv6:Consolidation": -0.2143,
+      "xrv6:Lung Opacity": 0.3012,
+      "xrv6:Effusion": -0.1193
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I2_sam_bbox|best",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7412,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1379,
+      "xrv6:Edema": -0.141,
+      "xrv6:Infiltration": 0.2112,
+      "xrv6:Consolidation": -0.1659,
+      "xrv6:Lung Opacity": 0.1463,
+      "xrv6:Effusion": 0.0432
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.775,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1527,
+      "xrv6:Edema": -0.4175,
+      "xrv6:Infiltration": 0.3219,
+      "xrv6:Consolidation": -0.1097,
+      "xrv6:Lung Opacity": 0.268,
+      "xrv6:Effusion": -0.0648
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.818,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.246,
+      "xrv6:Edema": -0.2806,
+      "xrv6:Infiltration": 0.0773,
+      "xrv6:Consolidation": -0.0628,
+      "xrv6:Lung Opacity": 0.1889,
+      "xrv6:Effusion": 0.033
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7127,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1196,
+      "xrv6:Edema": -0.2985,
+      "xrv6:Infiltration": 0.3276,
+      "xrv6:Consolidation": -0.2143,
+      "xrv6:Lung Opacity": 0.3012,
+      "xrv6:Effusion": -0.1193
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I2_sam_bbox|1se",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.6,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.5588,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1269,
+      "xrv6:Edema": 0.0243,
+      "xrv6:Infiltration": 0.1165,
+      "xrv6:Consolidation": -0.0198,
+      "xrv6:Lung Opacity": 0.1201,
+      "xrv6:Effusion": 0.0285
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6833,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1163,
+      "xrv6:Edema": -0.0071,
+      "xrv6:Infiltration": 0.1281,
+      "xrv6:Consolidation": -0.0291,
+      "xrv6:Lung Opacity": 0.1052,
+      "xrv6:Effusion": 0.0144
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7899,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.3366,
+      "xrv6:Edema": -0.2715,
+      "xrv6:Infiltration": 0.2191,
+      "xrv6:Consolidation": -0.1288,
+      "xrv6:Lung Opacity": 0.2025,
+      "xrv6:Effusion": 0.1417
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5768,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1523,
+      "xrv6:Edema": -0.1941,
+      "xrv6:Infiltration": 0.4044,
+      "xrv6:Consolidation": -0.3186,
+      "xrv6:Lung Opacity": 0.2859,
+      "xrv6:Effusion": 0.0823
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I2_sam_bbox|best",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.4,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6013,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1222,
+      "xrv6:Edema": 0.0215,
+      "xrv6:Infiltration": 0.1091,
+      "xrv6:Consolidation": -0.0232,
+      "xrv6:Lung Opacity": 0.1112,
+      "xrv6:Effusion": 0.0238
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.6899,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2801,
+      "xrv6:Edema": -0.3346,
+      "xrv6:Infiltration": 0.3277,
+      "xrv6:Consolidation": -0.147,
+      "xrv6:Lung Opacity": 0.1932,
+      "xrv6:Effusion": 0.1126
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.836,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.3531,
+      "xrv6:Edema": -0.2817,
+      "xrv6:Infiltration": 0.1896,
+      "xrv6:Consolidation": -0.1226,
+      "xrv6:Lung Opacity": 0.1609,
+      "xrv6:Effusion": 0.1076
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5768,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1523,
+      "xrv6:Edema": -0.1941,
+      "xrv6:Infiltration": 0.4044,
+      "xrv6:Consolidation": -0.3186,
+      "xrv6:Lung Opacity": 0.2859,
+      "xrv6:Effusion": 0.0823
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I2_sam_bbox|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 38.8,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.001
+     ],
+     "dev_AUC": 0.6162,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0247,
+      "xrv6:Edema": 0.0111,
+      "xrv6:Infiltration": 0.0235,
+      "xrv6:Consolidation": 0.0035,
+      "xrv6:Lung Opacity": 0.024,
+      "xrv6:Effusion": 0.0093
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.7088,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1026,
+      "xrv6:Edema": -0.0263,
+      "xrv6:Infiltration": 0.121,
+      "xrv6:Consolidation": -0.0227,
+      "xrv6:Lung Opacity": 0.1007,
+      "xrv6:Effusion": -0.0059
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.707,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.246,
+      "xrv6:Edema": -0.3489,
+      "xrv6:Infiltration": 0.2189,
+      "xrv6:Consolidation": -0.0359,
+      "xrv6:Lung Opacity": 0.1893,
+      "xrv6:Effusion": -0.047
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7202,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0759,
+      "xrv6:Edema": -0.0194,
+      "xrv6:Infiltration": 0.1017,
+      "xrv6:Consolidation": -0.0381,
+      "xrv6:Lung Opacity": 0.0874,
+      "xrv6:Effusion": -0.009
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I2_sam_bbox|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 38.8,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.757,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.1057,
+      "xrv6:Edema": -0.1783,
+      "xrv6:Infiltration": 0.1943,
+      "xrv6:Consolidation": -0.1261,
+      "xrv6:Lung Opacity": 0.1452,
+      "xrv6:Effusion": -0.0552
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6873,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.2223,
+      "xrv6:Edema": -0.3745,
+      "xrv6:Infiltration": 0.3587,
+      "xrv6:Consolidation": -0.1938,
+      "xrv6:Lung Opacity": 0.2546,
+      "xrv6:Effusion": -0.0514
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.8004,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.206,
+      "xrv6:Edema": -0.3665,
+      "xrv6:Infiltration": 0.0933,
+      "xrv6:Consolidation": 0.0375,
+      "xrv6:Lung Opacity": 0.181,
+      "xrv6:Effusion": -0.1342
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.739,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0578,
+      "xrv6:Edema": -0.3083,
+      "xrv6:Infiltration": 0.2678,
+      "xrv6:Consolidation": -0.1975,
+      "xrv6:Lung Opacity": 0.1785,
+      "xrv6:Effusion": -0.1229
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F09|I2_sam_bbox|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 202.0,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.4729,
+      "moco": -0.7729,
+      "chexfound": 0.7115
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.639,
+      "moco": 0.5224,
+      "chexfound": 0.7259
+     },
+     "dev_AUC": 0.6904
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.01
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2497,
+      "moco": 0.281,
+      "chexfound": 0.3198
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.658,
+      "moco": 0.6354,
+      "chexfound": 0.7169
+     },
+     "dev_AUC": 0.7224
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       16,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.1636,
+      "moco": -0.043,
+      "chexfound": 0.9982
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6324,
+      "moco": 0.594,
+      "chexfound": 0.7585
+     },
+     "dev_AUC": 0.7728
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.1
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2883,
+      "moco": 0.038,
+      "chexfound": 0.9133
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6249,
+      "moco": 0.6354,
+      "chexfound": 0.757
+     },
+     "dev_AUC": 0.7061
+    }
+   ]
+  },
+  {
+   "pipeline": "F09_direct|I2_sam_bbox|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "direct",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 43.7,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.0001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2164,
+      "moco": 0.2436,
+      "chexfound": 1.0823
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.639,
+      "moco": 0.6093,
+      "chexfound": 0.7508
+     },
+     "dev_AUC": 0.807
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2313,
+      "moco": 0.2694,
+      "chexfound": 0.4235
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.658,
+      "moco": 0.6567,
+      "chexfound": 0.7215
+     },
+     "dev_AUC": 0.7781
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.0001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.3074,
+      "moco": 0.0163,
+      "chexfound": 1.4
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6324,
+      "moco": 0.6223,
+      "chexfound": 0.7641
+     },
+     "dev_AUC": 0.8127
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.1
+      ],
+      "moco": [
+       null,
+       0.0001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.168,
+      "moco": 0.2826,
+      "chexfound": 1.2319
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6249,
+      "moco": 0.6361,
+      "chexfound": 0.7732
+     },
+     "dev_AUC": 0.7303
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F09_glori|I2_sam_bbox|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 218.5,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.3922,
+      "moco": -0.7483,
+      "chexfound": 0.6594,
+      "glori": 0.2124
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.639,
+      "moco": 0.5224,
+      "chexfound": 0.7259,
+      "glori": 0.6416
+     },
+     "dev_AUC": 0.7145
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.01
+      ],
+      "glori": [
+       4,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2436,
+      "moco": 0.2783,
+      "chexfound": 0.3139,
+      "glori": 0.0729
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.658,
+      "moco": 0.6354,
+      "chexfound": 0.7169,
+      "glori": 0.5874
+     },
+     "dev_AUC": 0.7224
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       16,
+       0.1
+      ],
+      "glori": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.2508,
+      "moco": -0.1252,
+      "chexfound": 0.8745,
+      "glori": 0.4537
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6324,
+      "moco": 0.594,
+      "chexfound": 0.7585,
+      "glori": 0.6982
+     },
+     "dev_AUC": 0.7491
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.1
+      ],
+      "moco": [
+       4,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.1979,
+      "moco": -0.0092,
+      "chexfound": 0.863,
+      "glori": 0.4009
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.6249,
+      "moco": 0.6354,
+      "chexfound": 0.757,
+      "glori": 0.6551
+     },
+     "dev_AUC": 0.7263
+    }
+   ]
+  },
+  {
+   "pipeline": "F01_cxr3|I3_sam_mask|1se",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 11.9,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5061,
+     "std_coefs": {
+      "cxr3:0": -0.004
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.518,
+     "std_coefs": {
+      "cxr3:0": -0.0027
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6004,
+     "std_coefs": {
+      "cxr3:0": -0.0029
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.3768,
+     "std_coefs": {
+      "cxr3:0": -0.0043
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F01_cxr3|I3_sam_mask|best",
+   "blocks": [
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 11.9,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.5061,
+     "std_coefs": {
+      "cxr3:0": -0.004
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.518,
+     "std_coefs": {
+      "cxr3:0": -0.0027
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6004,
+     "std_coefs": {
+      "cxr3:0": -0.0029
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.001
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.3768,
+     "std_coefs": {
+      "cxr3:0": -0.0043
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I3_sam_mask|1se",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.3,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6175,
+     "std_coefs": {
+      "xrv18:0": 0.0356,
+      "xrv18:1": -0.0904,
+      "xrv18:2": 0.0534,
+      "xrv18:3": -0.0377,
+      "xrv18:4": 0.0782,
+      "xrv18:5": 0.0505,
+      "xrv18:6": -0.0323,
+      "xrv18:7": 0.0018,
+      "xrv18:8": 0.0611,
+      "xrv18:9": -0.0329,
+      "xrv18:10": -0.053,
+      "xrv18:11": 0.0461,
+      "xrv18:12": 0.008,
+      "xrv18:13": 0.0211,
+      "xrv18:14": 0.0162,
+      "xrv18:15": 0.0225,
+      "xrv18:16": 0.0897,
+      "xrv18:17": -0.0064,
+      "cxr3:0": -0.0636
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6662,
+     "std_coefs": {
+      "xrv18:0": 0.0061,
+      "xrv18:1": -0.018,
+      "xrv18:2": 0.0092,
+      "xrv18:3": -0.0048,
+      "xrv18:4": 0.0108,
+      "xrv18:5": 0.0048,
+      "xrv18:6": -0.0066,
+      "xrv18:7": 0.004,
+      "xrv18:8": 0.0136,
+      "xrv18:9": -0.0065,
+      "xrv18:10": -0.0086,
+      "xrv18:11": -0.0012,
+      "xrv18:12": -0.0027,
+      "xrv18:13": 0.006,
+      "xrv18:14": 0.0027,
+      "xrv18:15": 0.0039,
+      "xrv18:16": 0.0013,
+      "xrv18:17": -0.0106,
+      "cxr3:0": -0.004
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.636,
+     "std_coefs": {
+      "xrv18:0": 0.0098,
+      "xrv18:1": -0.0139,
+      "xrv18:2": 0.0041,
+      "xrv18:3": -0.0036,
+      "xrv18:4": 0.0098,
+      "xrv18:5": 0.0084,
+      "xrv18:6": -0.0059,
+      "xrv18:7": 0.0033,
+      "xrv18:8": 0.013,
+      "xrv18:9": -0.0039,
+      "xrv18:10": -0.0058,
+      "xrv18:11": 0.0029,
+      "xrv18:12": -0.0049,
+      "xrv18:13": 0.0048,
+      "xrv18:14": 0.0038,
+      "xrv18:15": 0.0026,
+      "xrv18:16": 0.0087,
+      "xrv18:17": -0.0033,
+      "cxr3:0": -0.004
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.001
+     ],
+     "dev_AUC": 0.6855,
+     "std_coefs": {
+      "xrv18:0": 0.0061,
+      "xrv18:1": -0.013,
+      "xrv18:2": 0.0112,
+      "xrv18:3": -0.0018,
+      "xrv18:4": 0.0098,
+      "xrv18:5": 0.0054,
+      "xrv18:6": -0.0029,
+      "xrv18:7": 0.0048,
+      "xrv18:8": 0.0125,
+      "xrv18:9": -0.0032,
+      "xrv18:10": -0.0076,
+      "xrv18:11": 0.0008,
+      "xrv18:12": -0.0004,
+      "xrv18:13": 0.0057,
+      "xrv18:14": 0.0022,
+      "xrv18:15": 0.0037,
+      "xrv18:16": 0.0064,
+      "xrv18:17": -0.0077,
+      "cxr3:0": -0.0055
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F03|I3_sam_mask|best",
+   "blocks": [
+    "xrv18",
+    "cxr3"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 12.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.6057,
+     "std_coefs": {
+      "xrv18:0": 0.1304,
+      "xrv18:1": -0.3441,
+      "xrv18:2": 0.1165,
+      "xrv18:3": -0.1957,
+      "xrv18:4": 0.2364,
+      "xrv18:5": 0.2206,
+      "xrv18:6": -0.0683,
+      "xrv18:7": -0.1228,
+      "xrv18:8": -0.0169,
+      "xrv18:9": -0.1099,
+      "xrv18:10": -0.2718,
+      "xrv18:11": 0.1468,
+      "xrv18:12": 0.0677,
+      "xrv18:13": 0.0878,
+      "xrv18:14": 0.0584,
+      "xrv18:15": 0.1647,
+      "xrv18:16": 0.454,
+      "xrv18:17": 0.0169,
+      "cxr3:0": -0.2542
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      null,
+      0.01
+     ],
+     "chosen": [
+      null,
+      0.01
+     ],
+     "dev_AUC": 0.6899,
+     "std_coefs": {
+      "xrv18:0": 0.0228,
+      "xrv18:1": -0.12,
+      "xrv18:2": 0.0604,
+      "xrv18:3": -0.0238,
+      "xrv18:4": 0.0544,
+      "xrv18:5": 0.0498,
+      "xrv18:6": -0.0188,
+      "xrv18:7": 0.0009,
+      "xrv18:8": 0.0684,
+      "xrv18:9": -0.0244,
+      "xrv18:10": -0.0538,
+      "xrv18:11": 0.0108,
+      "xrv18:12": -0.0071,
+      "xrv18:13": 0.0275,
+      "xrv18:14": 0.0074,
+      "xrv18:15": 0.027,
+      "xrv18:16": 0.0192,
+      "xrv18:17": -0.0477,
+      "cxr3:0": -0.0627
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      null,
+      1
+     ],
+     "chosen": [
+      null,
+      1
+     ],
+     "dev_AUC": 0.639,
+     "std_coefs": {
+      "xrv18:0": 0.8333,
+      "xrv18:1": -1.0016,
+      "xrv18:2": -0.5132,
+      "xrv18:3": -0.0371,
+      "xrv18:4": -0.2228,
+      "xrv18:5": 0.2325,
+      "xrv18:6": 0.9403,
+      "xrv18:7": -0.2501,
+      "xrv18:8": 0.2612,
+      "xrv18:9": -0.1672,
+      "xrv18:10": -0.7288,
+      "xrv18:11": -0.1233,
+      "xrv18:12": -0.3092,
+      "xrv18:13": 0.1549,
+      "xrv18:14": 0.3993,
+      "xrv18:15": 0.1086,
+      "xrv18:16": 1.3278,
+      "xrv18:17": 0.1187,
+      "cxr3:0": -0.2861
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      null,
+      0.1
+     ],
+     "chosen": [
+      null,
+      0.1
+     ],
+     "dev_AUC": 0.6662,
+     "std_coefs": {
+      "xrv18:0": 0.0671,
+      "xrv18:1": -0.3862,
+      "xrv18:2": 0.2391,
+      "xrv18:3": -0.0928,
+      "xrv18:4": 0.0753,
+      "xrv18:5": 0.2238,
+      "xrv18:6": 0.0877,
+      "xrv18:7": -0.1124,
+      "xrv18:8": 0.1306,
+      "xrv18:9": 0.044,
+      "xrv18:10": -0.1789,
+      "xrv18:11": -0.0409,
+      "xrv18:12": -0.027,
+      "xrv18:13": 0.0947,
+      "xrv18:14": -0.0261,
+      "xrv18:15": 0.184,
+      "xrv18:16": 0.2616,
+      "xrv18:17": -0.0522,
+      "cxr3:0": -0.2746
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I3_sam_mask|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 54.2,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.6289,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5272,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6557,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7846,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05|I3_sam_mask|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.6991,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.6952,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6557,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7846,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I3_sam_mask|1se",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.4,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      4,
+      0.001
+     ],
+     "dev_AUC": 0.5904,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5171,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.6548,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7825,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F05w|I3_sam_mask|best",
+   "blocks": [
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.7,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.7101,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.6114,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.6548,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7825,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I3_sam_mask|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 54.9,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.5711,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0569,
+      "xrv6:Edema": 0.0688,
+      "xrv6:Infiltration": 0.0389,
+      "xrv6:Consolidation": -0.0773,
+      "xrv6:Lung Opacity": 0.0976,
+      "xrv6:Effusion": -0.0101
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.586,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0724,
+      "xrv6:Edema": 0.0366,
+      "xrv6:Infiltration": 0.0473,
+      "xrv6:Consolidation": -0.1122,
+      "xrv6:Lung Opacity": 0.0258,
+      "xrv6:Effusion": -0.0162
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6816,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0515,
+      "xrv6:Edema": 0.0634,
+      "xrv6:Infiltration": -0.1416,
+      "xrv6:Consolidation": -0.1382,
+      "xrv6:Lung Opacity": 0.4176,
+      "xrv6:Effusion": -0.1383
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7557,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0302,
+      "xrv6:Edema": -0.0117,
+      "xrv6:Infiltration": 0.1348,
+      "xrv6:Consolidation": -0.1343,
+      "xrv6:Lung Opacity": 0.2246,
+      "xrv6:Effusion": -0.095
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06|I3_sam_mask|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 54.8,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.7018,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0419,
+      "xrv6:Edema": 0.0611,
+      "xrv6:Infiltration": 0.0305,
+      "xrv6:Consolidation": -0.0621,
+      "xrv6:Lung Opacity": 0.0778,
+      "xrv6:Effusion": -0.0083
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.7,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0567,
+      "xrv6:Edema": 0.0362,
+      "xrv6:Infiltration": 0.0393,
+      "xrv6:Consolidation": -0.0874,
+      "xrv6:Lung Opacity": 0.0153,
+      "xrv6:Effusion": -0.0081
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6816,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0515,
+      "xrv6:Edema": 0.0634,
+      "xrv6:Infiltration": -0.1416,
+      "xrv6:Consolidation": -0.1382,
+      "xrv6:Lung Opacity": 0.4176,
+      "xrv6:Effusion": -0.1383
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7557,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0302,
+      "xrv6:Edema": -0.0117,
+      "xrv6:Infiltration": 0.1348,
+      "xrv6:Consolidation": -0.1343,
+      "xrv6:Lung Opacity": 0.2246,
+      "xrv6:Effusion": -0.095
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I3_sam_mask|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.4,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.593,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5728,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.6781,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7561,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F06w|I3_sam_mask|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "weighted": true,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 55.4,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.6978,
+     "std_coefs": {}
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.6947,
+     "std_coefs": {}
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      1
+     ],
+     "chosen": [
+      16,
+      1
+     ],
+     "dev_AUC": 0.7246,
+     "std_coefs": {}
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7561,
+     "std_coefs": {}
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I3_sam_mask|1se",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 33.6,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5868,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0471,
+      "xrv6:Edema": 0.2576,
+      "xrv6:Infiltration": -0.0049,
+      "xrv6:Consolidation": -0.3015,
+      "xrv6:Lung Opacity": 0.4827,
+      "xrv6:Effusion": -0.1406
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6461,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0737,
+      "xrv6:Edema": 0.0413,
+      "xrv6:Infiltration": 0.0438,
+      "xrv6:Consolidation": -0.1139,
+      "xrv6:Lung Opacity": 0.0198,
+      "xrv6:Effusion": -0.0103
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.6737,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0479,
+      "xrv6:Edema": 0.0699,
+      "xrv6:Infiltration": -0.1689,
+      "xrv6:Consolidation": -0.1235,
+      "xrv6:Lung Opacity": 0.4413,
+      "xrv6:Effusion": -0.1383
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7342,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0424,
+      "xrv6:Edema": -0.0244,
+      "xrv6:Infiltration": 0.0789,
+      "xrv6:Consolidation": -0.1038,
+      "xrv6:Lung Opacity": 0.2196,
+      "xrv6:Effusion": -0.0691
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_moco|I3_sam_mask|best",
+   "blocks": [
+    "xrv6",
+    "chexfound"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.0,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7303,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0958,
+      "xrv6:Edema": 0.215,
+      "xrv6:Infiltration": 0.0243,
+      "xrv6:Consolidation": -0.169,
+      "xrv6:Lung Opacity": 0.3388,
+      "xrv6:Effusion": -0.11
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      16,
+      0.01
+     ],
+     "chosen": [
+      16,
+      0.01
+     ],
+     "dev_AUC": 0.7057,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0611,
+      "xrv6:Edema": 0.0433,
+      "xrv6:Infiltration": 0.0405,
+      "xrv6:Consolidation": -0.0957,
+      "xrv6:Lung Opacity": 0.0129,
+      "xrv6:Effusion": -0.004
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7105,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0091,
+      "xrv6:Edema": 0.0689,
+      "xrv6:Infiltration": -0.1896,
+      "xrv6:Consolidation": -0.1275,
+      "xrv6:Lung Opacity": 0.3581,
+      "xrv6:Effusion": -0.1054
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.7982,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0205,
+      "xrv6:Edema": 0.0314,
+      "xrv6:Infiltration": 0.0733,
+      "xrv6:Consolidation": -0.1547,
+      "xrv6:Lung Opacity": 0.1818,
+      "xrv6:Effusion": -0.089
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I3_sam_mask|1se",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      4,
+      1
+     ],
+     "chosen": [
+      4,
+      0.001
+     ],
+     "dev_AUC": 0.514,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0138,
+      "xrv6:Edema": 0.0139,
+      "xrv6:Infiltration": 0.01,
+      "xrv6:Consolidation": -0.0121,
+      "xrv6:Lung Opacity": 0.0118,
+      "xrv6:Effusion": 0.0049
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5316,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0625,
+      "xrv6:Edema": 0.1763,
+      "xrv6:Infiltration": 0.2258,
+      "xrv6:Consolidation": -0.3918,
+      "xrv6:Lung Opacity": 0.1799,
+      "xrv6:Effusion": -0.1623
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.6241,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.3585,
+      "xrv6:Edema": 0.2931,
+      "xrv6:Infiltration": -0.1367,
+      "xrv6:Consolidation": -0.7981,
+      "xrv6:Lung Opacity": 1.1762,
+      "xrv6:Effusion": -0.125
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.7294,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0322,
+      "xrv6:Edema": 0.1732,
+      "xrv6:Infiltration": 0.234,
+      "xrv6:Consolidation": -0.3567,
+      "xrv6:Lung Opacity": 0.27,
+      "xrv6:Effusion": -0.1065
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F07_minus_chexfound|I3_sam_mask|best",
+   "blocks": [
+    "xrv6",
+    "moco"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 34.1,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      4,
+      1
+     ],
+     "chosen": [
+      4,
+      1
+     ],
+     "dev_AUC": 0.5474,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.4252,
+      "xrv6:Edema": 0.5778,
+      "xrv6:Infiltration": 0.0095,
+      "xrv6:Consolidation": -0.8106,
+      "xrv6:Lung Opacity": 1.1377,
+      "xrv6:Effusion": -0.193
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      4,
+      0.1
+     ],
+     "chosen": [
+      4,
+      0.1
+     ],
+     "dev_AUC": 0.5316,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0625,
+      "xrv6:Edema": 0.1763,
+      "xrv6:Infiltration": 0.2258,
+      "xrv6:Consolidation": -0.3918,
+      "xrv6:Lung Opacity": 0.1799,
+      "xrv6:Effusion": -0.1623
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      16,
+      0.1
+     ],
+     "chosen": [
+      16,
+      0.1
+     ],
+     "dev_AUC": 0.6746,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0214,
+      "xrv6:Edema": 0.1693,
+      "xrv6:Infiltration": -0.0897,
+      "xrv6:Consolidation": -0.3008,
+      "xrv6:Lung Opacity": 0.459,
+      "xrv6:Effusion": -0.1034
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      1
+     ],
+     "chosen": [
+      8,
+      1
+     ],
+     "dev_AUC": 0.7105,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.37,
+      "xrv6:Edema": 0.3764,
+      "xrv6:Infiltration": 0.4308,
+      "xrv6:Consolidation": -0.656,
+      "xrv6:Lung Opacity": 0.5981,
+      "xrv6:Effusion": -0.2963
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I3_sam_mask|1se",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 38.4,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6044,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.046,
+      "xrv6:Edema": 0.0671,
+      "xrv6:Infiltration": 0.035,
+      "xrv6:Consolidation": -0.0706,
+      "xrv6:Lung Opacity": 0.0885,
+      "xrv6:Effusion": -0.0084
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      4,
+      0.01
+     ],
+     "dev_AUC": 0.6136,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.066,
+      "xrv6:Edema": 0.0361,
+      "xrv6:Infiltration": 0.0445,
+      "xrv6:Consolidation": -0.1081,
+      "xrv6:Lung Opacity": 0.0213,
+      "xrv6:Effusion": -0.0156
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7083,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0856,
+      "xrv6:Edema": 0.0722,
+      "xrv6:Infiltration": -0.1354,
+      "xrv6:Consolidation": -0.1374,
+      "xrv6:Lung Opacity": 0.3608,
+      "xrv6:Effusion": -0.128
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7254,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0355,
+      "xrv6:Edema": 0.016,
+      "xrv6:Infiltration": 0.0471,
+      "xrv6:Consolidation": -0.0613,
+      "xrv6:Lung Opacity": 0.0414,
+      "xrv6:Effusion": -0.0122
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F06_glori|I3_sam_mask|best",
+   "blocks": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "weighted": false,
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 38.5,
+   "folds": [
+    {
+     "fold": 0,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7009,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0375,
+      "xrv6:Edema": 0.0607,
+      "xrv6:Infiltration": 0.0317,
+      "xrv6:Consolidation": -0.0572,
+      "xrv6:Lung Opacity": 0.0793,
+      "xrv6:Effusion": -0.0065
+     }
+    },
+    {
+     "fold": 1,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.6811,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.05,
+      "xrv6:Edema": 0.0306,
+      "xrv6:Infiltration": 0.0398,
+      "xrv6:Consolidation": -0.0896,
+      "xrv6:Lung Opacity": 0.0099,
+      "xrv6:Effusion": -0.0116
+     }
+    },
+    {
+     "fold": 2,
+     "best": [
+      8,
+      0.1
+     ],
+     "chosen": [
+      8,
+      0.1
+     ],
+     "dev_AUC": 0.7083,
+     "std_coefs": {
+      "xrv6:Pneumonia": -0.0856,
+      "xrv6:Edema": 0.0722,
+      "xrv6:Infiltration": -0.1354,
+      "xrv6:Consolidation": -0.1374,
+      "xrv6:Lung Opacity": 0.3608,
+      "xrv6:Effusion": -0.128
+     }
+    },
+    {
+     "fold": 3,
+     "best": [
+      8,
+      0.01
+     ],
+     "chosen": [
+      8,
+      0.01
+     ],
+     "dev_AUC": 0.7254,
+     "std_coefs": {
+      "xrv6:Pneumonia": 0.0355,
+      "xrv6:Edema": 0.016,
+      "xrv6:Infiltration": 0.0471,
+      "xrv6:Consolidation": -0.0613,
+      "xrv6:Lung Opacity": 0.0414,
+      "xrv6:Effusion": -0.0122
+     }
+    }
+   ]
+  },
+  {
+   "pipeline": "F09|I3_sam_mask|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 201.6,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.001,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.001
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0975,
+      "moco": -0.0161,
+      "chexfound": 0.0222
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5747,
+      "moco": 0.4901,
+      "chexfound": 0.6144
+     },
+     "dev_AUC": 0.6579
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.001,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       4,
+       0.01
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.065,
+      "moco": 0.0643,
+      "chexfound": 0.0557
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5914,
+      "moco": 0.6023,
+      "chexfound": 0.6401
+     },
+     "dev_AUC": 0.5768
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       16,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2112,
+      "moco": 0.1868,
+      "chexfound": 0.3351
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5648,
+      "moco": 0.5816,
+      "chexfound": 0.712
+     },
+     "dev_AUC": 0.6785
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.001
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0593,
+      "moco": 0.6584,
+      "chexfound": 0.2678
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5511,
+      "moco": 0.5276,
+      "chexfound": 0.6755
+     },
+     "dev_AUC": 0.7627
+    }
+   ]
+  },
+  {
+   "pipeline": "F09_direct|I3_sam_mask|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound"
+   ],
+   "probe": "direct",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 42.7,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       null,
+       0.0001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.1088,
+      "moco": -0.6505,
+      "chexfound": 0.8398
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5747,
+      "moco": 0.5406,
+      "chexfound": 0.6845
+     },
+     "dev_AUC": 0.7715
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       null,
+       0.0001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.3538,
+      "moco": 0.1837,
+      "chexfound": 0.3597
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5914,
+      "moco": 0.6232,
+      "chexfound": 0.7014
+     },
+     "dev_AUC": 0.7202
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       null,
+       0.001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -1.1923,
+      "moco": 0.4161,
+      "chexfound": 0.977
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5648,
+      "moco": 0.6391,
+      "chexfound": 0.7306
+     },
+     "dev_AUC": 0.7325
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.1,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       null,
+       0.0001
+      ],
+      "chexfound": [
+       null,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": -0.3521,
+      "moco": -0.4294,
+      "chexfound": 1.1737
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5511,
+      "moco": 0.5733,
+      "chexfound": 0.7333
+     },
+     "dev_AUC": 0.7355
+    }
+   ]
+  },
+  {
+   "pipeline": "S_F09_glori|I3_sam_mask|1se",
+   "members": [
+    "xrv6",
+    "moco",
+    "chexfound",
+    "glori"
+   ],
+   "probe": "pca",
+   "n_excluded_nonfinite": 0,
+   "seconds_total": 218.1,
+   "folds": [
+    {
+     "fold": 0,
+     "stacker_C": 0.001,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.001
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0967,
+      "moco": -0.0165,
+      "chexfound": 0.022,
+      "glori": 0.0144
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5747,
+      "moco": 0.4901,
+      "chexfound": 0.6144,
+      "glori": 0.6055
+     },
+     "dev_AUC": 0.6518
+    },
+    {
+     "fold": 1,
+     "stacker_C": 0.001,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.01
+      ],
+      "moco": [
+       4,
+       0.01
+      ],
+      "chexfound": [
+       4,
+       0.01
+      ],
+      "glori": [
+       4,
+       0.001
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0646,
+      "moco": 0.064,
+      "chexfound": 0.0552,
+      "glori": 0.1158
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5914,
+      "moco": 0.6023,
+      "chexfound": 0.6401,
+      "glori": 0.5869
+     },
+     "dev_AUC": 0.5886
+    },
+    {
+     "fold": 2,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       16,
+       0.1
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.01
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.2062,
+      "moco": 0.1711,
+      "chexfound": 0.3261,
+      "glori": 0.1482
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5648,
+      "moco": 0.5816,
+      "chexfound": 0.712,
+      "glori": 0.5893
+     },
+     "dev_AUC": 0.6798
+    },
+    {
+     "fold": 3,
+     "stacker_C": 0.01,
+     "base_choices": {
+      "xrv6": [
+       null,
+       0.001
+      ],
+      "moco": [
+       4,
+       0.001
+      ],
+      "chexfound": [
+       8,
+       0.1
+      ],
+      "glori": [
+       4,
+       0.1
+      ]
+     },
+     "stacker_weight_per_logit": {
+      "xrv6": 0.0437,
+      "moco": 0.5822,
+      "chexfound": 0.2519,
+      "glori": 0.2324
+     },
+     "crossfit_base_AUC": {
+      "xrv6": 0.5511,
+      "moco": 0.5276,
+      "chexfound": 0.6755,
+      "glori": 0.6212
+     },
+     "dev_AUC": 0.7583
+    }
+   ]
+  }
+ ]
+}

@@ -307,3 +307,25 @@ The public README attention figure now shows XRV and MoCo maps on the two NIH im
 
 **D44 — P4.4, GLoRI pathology-score sensitivity (2026-12-01).** Extraction took 3.7 h and the probes 13 min. The 40 GLoRI logits with the F04 probes reach 0.740 (PCA, full image) and 0.750 (PCA, expert bbox, n = 1,101): equal to B2 (Δ +0.001 to +0.010, n.s.), above XRV-18 (+0.045, p ≈ 0.06), below CheXFound CLS (0.79–0.80). They are the least view-leaky image scores so far (view leak 0.51–0.58 vs B2 0.68) and calibrated (ECE ≤ 0.024). Top single classes: Edema 0.70, Pleural Effusion 0.67. ρ with CheXFound/MoCo scores = 0.57. Kept as a sensitivity block only (D39); not in the primary fusion sets. An earlier probe launch failed instantly because it used the system Python (no torch); relaunched with the project venv, no results lost.
 *Next (agreed order):* P4.5 fusion, then the age + image comparator (D42; design to be proposed before running).
+
+**D45 — P4.5 fusion launched (2026-12-01).** *User decisions (1 Dec):* run P4.5 fusion, then the secondary late fusion (F09); add a GLoRI-augmented fusion, reported as a sensitivity result.
+*Implementation (`frozen_fusion/src/p4_5_fusion.py`; plan §7.1–7.3, recovered verbatim to `notes/RASCAL_SAM_pretrained_ensemble_plan.md`, local only):*
+* blocks: xrv6 (locked F02 fallback), xrv18, cxr3 (logit of COVIDNet-CXR-3 P(positive)), moco, chexfound CLS, glori (sensitivity only);
+* sets: F01_cxr3; F03 = xrv18 + cxr3 (GEO/OPC unavailable); F05 = moco + chexfound; F06 = xrv6 + moco + chexfound; F07 = F06 minus one family; F05w/F06w = 1/sqrt(width) block weighting (plan §7.2 comparison); S_F06_glori = F06 + glori;
+* head: unweighted ridge logistic; per-block PCA k ∈ {4, 8, 16} with total latent ≤ 32 (so {4, 8} with 3 embedding blocks), C ∈ {0.001 … 10}, joint inner-CV log-loss tuning, locked 1-SE plus best-C sensitivity;
+* F09: base heads [xrv6 ridge, moco, chexfound probes] cross-fitted inside outer-train (each tuned within its own cross-fit training part), ridge stacker on the base logits; base heads refitted on outer-train for dev/test. Variants: F09 (PCA probes = registered F04), F09_direct (direct probes, §7.2 secondary; implementation choice, the plan does not fix the base-head probe), S_F09_glori;
+* complete-case per pipeline; contrasts vs B2 dev-Platt, F02 and the CheXFound probes (ΔAUC DeLong + bootstrap; ΔAP, ΔBrier bootstrap); key-secondary family with Holm (9 contrasts); F07 ablation table; Spearman diversity matrix.
+
+F08 (nonlinear/sparse, exploratory) and P1 robust preprocessing are not in this run.
+
+**D46 — P4.5 fusion results (2026-12-02).** Fitting took 19.8 min (84 pipelines) and evaluation 30 min; report `frozen_fusion/reports/P4.5_fusion.md`. The first run crashed after fitting: single-encoder comparators are NaN on the 11 black exports. Fixed by pairing comparisons on common rows, persisting predictions right after fitting and parallelising evaluation; validated by a dry run with one-point grids.
+*Results (full image unless stated):*
+* F06 combined fusion 0.749 (expert bbox 0.744), +0.010 vs B2 (n.s.); beats F02 by +0.071 (full image) and +0.089 (expert bbox), Holm p = 0.002 and < 0.001.
+* F06 is below the CheXFound direct probe (−0.050, p = 0.002), because blockwise PCA loses signal.
+* F09_direct late fusion 0.800 (expert bbox 0.788): +0.062 vs B2 (p = 0.004), better within AP (0.780), Brier 0.071, E/O 1.03; equal to CheXFound direct alone (+0.001, p = 0.92). F09 with PCA heads 0.790.
+* CXR-3 0.55 (uninformative); F03 = XRV-18. XRV adds nothing once embeddings are present (ablation Δ ≈ 0).
+* GLoRI sensitivity: S_F09_glori 0.797, S_F06_glori 0.752.
+* Success criterion: F06 is only partially met (AUC marginal; slope 1.34; view leak 0.71 vs 0.68). F09_direct meets it on AUC, Brier and within-AP but has higher view leak (0.72).
+
+**D47 — Age + image comparator (2026-12-02).** Image model: CheXFound direct, full image; age for 1,112/1,112. Age + image 0.795 vs image only 0.799 (Δ −0.004, p = 0.76) vs age only 0.736: age adds nothing to the image score (ρ = 0.47 with age). Age-stratified AUC: image 0.740, age + image 0.694. With dev-Platt, the image-only model is best calibrated (ECE 0.010, slope 1.03). Report `frozen_fusion/reports/P4.6_age_image.md`.
+*Next:* the user chooses the app model and the role of age, then the app is built.

@@ -1,0 +1,70 @@
+{
+ "image_spec": "probe:chexfound:direct:I0_full",
+ "n": 1112,
+ "events": 98,
+ "age_stratified_AUC_event_weighted": {
+  "image": 0.74,
+  "age": 0.55,
+  "age_image": 0.694,
+  "B2": 0.673
+ },
+ "seconds_total": 185.6,
+ "folds": [
+  {
+   "fold": 0,
+   "image_choice": [
+    null,
+    0.001
+   ],
+   "head_C": 0.01,
+   "age_only_C": 0.1,
+   "OR_per_SD_age": 1.277,
+   "OR_per_SD_image_logit": 1.279,
+   "age_SD_years": 15.16,
+   "crossfit_image_AUC_train": 0.7543,
+   "seconds": 3.2
+  },
+  {
+   "fold": 1,
+   "image_choice": [
+    null,
+    0.001
+   ],
+   "head_C": 0.1,
+   "age_only_C": 0.1,
+   "OR_per_SD_age": 1.585,
+   "OR_per_SD_image_logit": 1.892,
+   "age_SD_years": 15.18,
+   "crossfit_image_AUC_train": 0.7388,
+   "seconds": 3.0
+  },
+  {
+   "fold": 2,
+   "image_choice": [
+    null,
+    0.001
+   ],
+   "head_C": 0.1,
+   "age_only_C": 0.1,
+   "OR_per_SD_age": 2.163,
+   "OR_per_SD_image_logit": 1.636,
+   "age_SD_years": 15.03,
+   "crossfit_image_AUC_train": 0.7283,
+   "seconds": 3.0
+  },
+  {
+   "fold": 3,
+   "image_choice": [
+    null,
+    0.001
+   ],
+   "head_C": 0.1,
+   "age_only_C": 0.1,
+   "OR_per_SD_age": 1.614,
+   "OR_per_SD_image_logit": 2.084,
+   "age_SD_years": 14.58,
+   "crossfit_image_AUC_train": 0.7719,
+   "seconds": 3.1
+  }
+ ]
+}

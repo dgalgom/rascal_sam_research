@@ -80,7 +80,8 @@ def auc(y, s):
     return float(roc_auc_score(y, s)) if 0 < y.sum() < len(y) else np.nan
 
 
-def main():
+def covariates():
+    """Audit covariates in dataset_experts.csv row order (idx); same matching rule as the dataset builder (s00)."""
     df = pd.read_csv(os.path.join(DATA, "dataset_experts.csv"))
     df["idx"] = np.arange(len(df))
     cl = clinical()
@@ -98,6 +99,11 @@ def main():
                              np.where(cv.FI.notna(), 0.0, np.nan))
     cv["spo2"] = pd.to_numeric(cv.spo2.astype(str).str.replace(",", "."), errors="coerce")
     cv.loc[(cv.spo2 < 40) | (cv.spo2 > 100), "spo2"] = np.nan
+    return df, cv
+
+
+def main():
+    df, cv = covariates()
     y = df.label.values.astype(int)
 
     P2 = pd.read_csv(os.path.join(FF, "runs", "P4_2", "preds_test.csv.gz")).sort_values("idx")

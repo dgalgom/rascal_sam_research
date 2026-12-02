@@ -82,6 +82,37 @@ for f in sorted(glob.glob(os.path.join(FFR, "P4_4_*_metrics.csv"))):
                      "p_vs_B_single": float(pv.iloc[0]) if len(pv) else np.nan, "AUC_within_AP": r.AUC_within_AP,
                      "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC, "ECE": r.ECE, "Brier": r.Brier,
                      "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
+# Phase 4 fusion (P4.5): feature fusion F03/F05/F06/F07, late fusion F09; GLoRI-augmented = sensitivity
+SETN = {"F01_cxr3": "CXR-3 score alone (F01)", "F03": "XRV-18 + CXR-3 (F03)", "F05": "MoCo + CheXFound PCA fusion (F05)",
+        "F05w": "F05, block-weighted", "F06": "XRV-6 + MoCo + CheXFound PCA fusion (F06)", "F06w": "F06, block-weighted",
+        "F07_minus_moco": "F06 without MoCo (F07)", "F07_minus_chexfound": "F06 without CheXFound (F07)",
+        "S_F06_glori": "F06 + GLoRI scores", "F09": "Late fusion, PCA heads (F09)",
+        "F09_direct": "Late fusion, direct heads (F09)", "S_F09_glori": "Late fusion + GLoRI head"}
+f5 = os.path.join(FFR, "P4_5_metrics.csv")
+if os.path.exists(f5):
+    m = pd.read_csv(f5)
+    c = pd.read_csv(os.path.join(FFR, "P4_5_contrasts.csv"))
+    for _, r in m[m.pipeline.str.endswith("|raw") & ~m.pipeline.str.startswith("B")].iterrows():
+        st, cond, rule, _ = r.pipeline.split("|")
+        nm = f"{SETN.get(st, st)}, {COND[cond]}" + ("" if rule == "1se" else " (best C)")
+        fam = ("Phase 4 fusion, GLoRI sensitivity" if st.startswith("S_") else
+               "Phase 4 late fusion (F09)" if st.startswith("F09") else
+               "Phase 4 feature fusion (F01/F03/F05–F07)")
+        rows.append({"model": nm, "family": fam, "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi,
+                     "p_vs_B_single": np.nan, "AUC_within_AP": r.AUC_within_AP,
+                     "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC, "ECE": r.ECE, "Brier": r.Brier,
+                     "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
+# Age + image comparator (P4.6, D42 design): clinical input, NOT an image-only model
+f6 = os.path.join(FFR, "P4_6_age_image_metrics.csv")
+if os.path.exists(f6):
+    m = pd.read_csv(f6)
+    for _, r in m[m.pipeline.str.endswith("|raw")].iterrows():
+        nm = r.pipeline.replace("|raw", "").replace("P4.6 ", "").replace("[probe:chexfound:direct:I0_full]",
+                                                                         "(CheXFound direct, full image)")
+        rows.append({"model": nm, "family": "Age + image comparator (clinical input)", "AUC": r.AUC,
+                     "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi, "p_vs_B_single": np.nan,
+                     "AUC_within_AP": r.AUC_within_AP, "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC,
+                     "ECE": r.ECE, "Brier": r.Brier, "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
 S = pd.DataFrame(rows)
 S.to_csv(os.path.join(ROOT, "results", "all_models", "summary_all_models.csv"), index=False)
 with open(os.path.join(ROOT, "results", "all_models", "summary_all_models.md"), "w") as fh:  # same rows as the CSV
@@ -94,12 +125,15 @@ with open(os.path.join(ROOT, "results", "all_models", "summary_all_models.md"), 
 order = ["Baselines (experts)", "WSP edits E1–E3 (experts)", "WSP Phase 3 (experts)", "Retrain, standardised input",
          "SAM bbox", "SAM mask", "Reference"] + list(P4.values()) + ["Phase 4 embedding probes (F04)",
                                                                       "Phase 4 embedding probes (F04), sensitivity A",
-                                                                      "Phase 4 GLoRI pathology scores (sensitivity)"]
+                                                                      "Phase 4 GLoRI pathology scores (sensitivity)",
+                                                                      "Phase 4 feature fusion (F01/F03/F05–F07)",
+                                                                      "Phase 4 late fusion (F09)", "Phase 4 fusion, GLoRI sensitivity",
+                                                                      "Age + image comparator (clinical input)"]
 S["fo"] = S.family.map({f: i for i, f in enumerate(order)}).fillna(99)
 S = S.sort_values(["fo", "AUC"], ascending=[True, True]).reset_index(drop=True)
 # dark, well-separated colours (high contrast on white; extra entries reserved for later families)
 DARK = ["#08306b", "#d35400", "#00441b", "#6a1b9a", "#806000", "#2f4f4f", "#000000", "#b8005c", "#1f5fa8",
-        "#2e7d32", "#8b0000", "#00838f", "#5c4033", "#3f007d"]
+        "#2e7d32", "#8b0000", "#00838f", "#5c4033", "#3f007d", "#d62728", "#bf00bf", "#e69f00"]
 cols = dict(zip(order, DARK))
 fig, ax = plt.subplots(figsize=(12.5, 0.24 * len(S) + 1.6))
 yy = np.arange(len(S))[::-1]

@@ -1,0 +1,204 @@
+{
+ "I0_full": {
+  "B2": {
+   "B2": 1.0,
+   "F02 XRV-6": 0.437,
+   "F01 CXR-3": 0.181,
+   "F04 MoCo PCA": 0.589,
+   "F04 CheXFound PCA": 0.423,
+   "F04 CheXFound direct": 0.502,
+   "GLoRI PCA": 0.399,
+   "F06": 0.562,
+   "F09": 0.585
+  },
+  "F02 XRV-6": {
+   "B2": 0.437,
+   "F02 XRV-6": 1.0,
+   "F01 CXR-3": 0.235,
+   "F04 MoCo PCA": 0.55,
+   "F04 CheXFound PCA": 0.421,
+   "F04 CheXFound direct": 0.5,
+   "GLoRI PCA": 0.584,
+   "F06": 0.738,
+   "F09": 0.672
+  },
+  "F01 CXR-3": {
+   "B2": 0.181,
+   "F02 XRV-6": 0.235,
+   "F01 CXR-3": 1.0,
+   "F04 MoCo PCA": 0.288,
+   "F04 CheXFound PCA": 0.274,
+   "F04 CheXFound direct": 0.288,
+   "GLoRI PCA": 0.161,
+   "F06": 0.315,
+   "F09": 0.309
+  },
+  "F04 MoCo PCA": {
+   "B2": 0.589,
+   "F02 XRV-6": 0.55,
+   "F01 CXR-3": 0.288,
+   "F04 MoCo PCA": 1.0,
+   "F04 CheXFound PCA": 0.704,
+   "F04 CheXFound direct": 0.788,
+   "GLoRI PCA": 0.572,
+   "F06": 0.862,
+   "F09": 0.948
+  },
+  "F04 CheXFound PCA": {
+   "B2": 0.423,
+   "F02 XRV-6": 0.421,
+   "F01 CXR-3": 0.274,
+   "F04 MoCo PCA": 0.704,
+   "F04 CheXFound PCA": 1.0,
+   "F04 CheXFound direct": 0.832,
+   "GLoRI PCA": 0.474,
+   "F06": 0.763,
+   "F09": 0.825
+  },
+  "F04 CheXFound direct": {
+   "B2": 0.502,
+   "F02 XRV-6": 0.5,
+   "F01 CXR-3": 0.288,
+   "F04 MoCo PCA": 0.788,
+   "F04 CheXFound PCA": 0.832,
+   "F04 CheXFound direct": 1.0,
+   "GLoRI PCA": 0.574,
+   "F06": 0.814,
+   "F09": 0.849
+  },
+  "GLoRI PCA": {
+   "B2": 0.399,
+   "F02 XRV-6": 0.584,
+   "F01 CXR-3": 0.161,
+   "F04 MoCo PCA": 0.572,
+   "F04 CheXFound PCA": 0.474,
+   "F04 CheXFound direct": 0.574,
+   "GLoRI PCA": 1.0,
+   "F06": 0.633,
+   "F09": 0.625
+  },
+  "F06": {
+   "B2": 0.562,
+   "F02 XRV-6": 0.738,
+   "F01 CXR-3": 0.315,
+   "F04 MoCo PCA": 0.862,
+   "F04 CheXFound PCA": 0.763,
+   "F04 CheXFound direct": 0.814,
+   "GLoRI PCA": 0.633,
+   "F06": 1.0,
+   "F09": 0.927
+  },
+  "F09": {
+   "B2": 0.585,
+   "F02 XRV-6": 0.672,
+   "F01 CXR-3": 0.309,
+   "F04 MoCo PCA": 0.948,
+   "F04 CheXFound PCA": 0.825,
+   "F04 CheXFound direct": 0.849,
+   "GLoRI PCA": 0.625,
+   "F06": 0.927,
+   "F09": 1.0
+  }
+ },
+ "I1_experts": {
+  "B2": {
+   "B2": 1.0,
+   "F02 XRV-6": 0.428,
+   "F01 CXR-3": 0.112,
+   "F04 MoCo PCA": 0.575,
+   "F04 CheXFound PCA": 0.525,
+   "F04 CheXFound direct": 0.561,
+   "GLoRI PCA": 0.392,
+   "F06": 0.613,
+   "F09": 0.578
+  },
+  "F02 XRV-6": {
+   "B2": 0.428,
+   "F02 XRV-6": 1.0,
+   "F01 CXR-3": 0.072,
+   "F04 MoCo PCA": 0.46,
+   "F04 CheXFound PCA": 0.441,
+   "F04 CheXFound direct": 0.455,
+   "GLoRI PCA": 0.461,
+   "F06": 0.76,
+   "F09": 0.592
+  },
+  "F01 CXR-3": {
+   "B2": 0.112,
+   "F02 XRV-6": 0.072,
+   "F01 CXR-3": 1.0,
+   "F04 MoCo PCA": 0.001,
+   "F04 CheXFound PCA": 0.129,
+   "F04 CheXFound direct": 0.142,
+   "GLoRI PCA": -0.001,
+   "F06": 0.111,
+   "F09": 0.055
+  },
+  "F04 MoCo PCA": {
+   "B2": 0.575,
+   "F02 XRV-6": 0.46,
+   "F01 CXR-3": 0.001,
+   "F04 MoCo PCA": 1.0,
+   "F04 CheXFound PCA": 0.54,
+   "F04 CheXFound direct": 0.534,
+   "GLoRI PCA": 0.4,
+   "F06": 0.708,
+   "F09": 0.672
+  },
+  "F04 CheXFound PCA": {
+   "B2": 0.525,
+   "F02 XRV-6": 0.441,
+   "F01 CXR-3": 0.129,
+   "F04 MoCo PCA": 0.54,
+   "F04 CheXFound PCA": 1.0,
+   "F04 CheXFound direct": 0.893,
+   "GLoRI PCA": 0.536,
+   "F06": 0.789,
+   "F09": 0.913
+  },
+  "F04 CheXFound direct": {
+   "B2": 0.561,
+   "F02 XRV-6": 0.455,
+   "F01 CXR-3": 0.142,
+   "F04 MoCo PCA": 0.534,
+   "F04 CheXFound PCA": 0.893,
+   "F04 CheXFound direct": 1.0,
+   "GLoRI PCA": 0.575,
+   "F06": 0.779,
+   "F09": 0.833
+  },
+  "GLoRI PCA": {
+   "B2": 0.392,
+   "F02 XRV-6": 0.461,
+   "F01 CXR-3": -0.001,
+   "F04 MoCo PCA": 0.4,
+   "F04 CheXFound PCA": 0.536,
+   "F04 CheXFound direct": 0.575,
+   "GLoRI PCA": 1.0,
+   "F06": 0.546,
+   "F09": 0.559
+  },
+  "F06": {
+   "B2": 0.613,
+   "F02 XRV-6": 0.76,
+   "F01 CXR-3": 0.111,
+   "F04 MoCo PCA": 0.708,
+   "F04 CheXFound PCA": 0.789,
+   "F04 CheXFound direct": 0.779,
+   "GLoRI PCA": 0.546,
+   "F06": 1.0,
+   "F09": 0.878
+  },
+  "F09": {
+   "B2": 0.578,
+   "F02 XRV-6": 0.592,
+   "F01 CXR-3": 0.055,
+   "F04 MoCo PCA": 0.672,
+   "F04 CheXFound PCA": 0.913,
+   "F04 CheXFound direct": 0.833,
+   "GLoRI PCA": 0.559,
+   "F06": 0.878,
+   "F09": 1.0
+  }
+ }
+}
