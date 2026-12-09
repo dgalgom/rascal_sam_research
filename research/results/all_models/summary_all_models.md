@@ -102,6 +102,10 @@
 | GLoRI 40 pathology scores pca probe, SAM mask (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.640 [0.586, 0.695] | 0.632 | 0.007 | 1.00 | 0.61 / 0.60 | 0.63 |
 | GLoRI 40 pathology scores direct probe, SAM mask | Phase 4 GLoRI pathology scores (sensitivity) | 0.647 [0.591, 0.701] | 0.630 | 0.012 | 1.01 | 0.79 / 0.38 | 0.64 |
 | GLoRI 40 pathology scores direct probe, SAM mask (best C) | Phase 4 GLoRI pathology scores (sensitivity) | 0.668 [0.614, 0.719] | 0.634 | 0.015 | 1.00 | 0.62 / 0.64 | 0.66 |
+| MedSigLIP-448 pca probe, full image | Phase 4 MedSigLIP probes (D49) | 0.766 [0.713, 0.814] | 0.727 | 0.022 | 0.99 | 0.69 / 0.68 | 0.67 |
+| MedSigLIP-448 pca probe, full image (best C) | Phase 4 MedSigLIP probes (D49), best C | 0.773 [0.724, 0.819] | 0.740 | 0.010 | 0.99 | 0.68 / 0.70 | 0.69 |
+| MedSigLIP-448 direct probe, full image | Phase 4 MedSigLIP probes (D49) | 0.779 [0.732, 0.823] | 0.752 | 0.013 | 0.99 | 0.67 / 0.70 | 0.66 |
+| MedSigLIP-448 direct probe, full image (best C) | Phase 4 MedSigLIP probes (D49), best C | 0.779 [0.732, 0.823] | 0.752 | 0.013 | 0.99 | 0.67 / 0.70 | 0.66 |
 | MoCo (CovidPrognosis) pca probe, full image | Phase 4 embedding probes (F04) | 0.781 [0.736, 0.822] | 0.748 | 0.015 | 0.98 | 0.64 / 0.71 | 0.74 |
 | MoCo (CovidPrognosis) pca probe, full image (best C) | Phase 4 embedding probes (F04), sensitivity A | 0.769 [0.724, 0.812] | 0.732 | 0.016 | 1.00 | 0.63 / 0.70 | 0.73 |
 | MoCo (CovidPrognosis) direct probe, full image | Phase 4 embedding probes (F04) | 0.793 [0.748, 0.834] | 0.763 | 0.017 | 0.97 | 0.74 / 0.70 | 0.72 |

@@ -65,7 +65,7 @@ for suf, fam in P4.items():
 # Phase 4 embedding probes (P4.4, F04): one file per encoder group
 import glob  # noqa: E402
 ENC_NAME = {"moco": "MoCo (CovidPrognosis)", "chexfound": "CheXFound CLS", "chexfound_patch": "CheXFound patch-mean",
-            "glori": "GLoRI 40 pathology scores"}
+            "glori": "GLoRI 40 pathology scores", "medsiglip": "MedSigLIP-448"}
 for f in sorted(glob.glob(os.path.join(FFR, "P4_4_*_metrics.csv"))):
     if f.endswith("excl_conflicts.csv"):
         continue
@@ -76,6 +76,7 @@ for f in sorted(glob.glob(os.path.join(FFR, "P4_4_*_metrics.csv"))):
         nm = f"{ENC_NAME.get(enc, enc)} {probe} probe, {COND[cond]}" + ("" if rule == "1se" else " (best C)")
         pv = c[(c.pipeline == r.pipeline) & (c.reference == "B1 B_single s42")].p_DeLong
         fam = ("Phase 4 GLoRI pathology scores (sensitivity)" if enc == "glori" else
+               "Phase 4 MedSigLIP probes (D49)" + ("" if rule == "1se" else ", best C") if enc == "medsiglip" else
                "Phase 4 embedding probes (F04)" + ("" if rule == "1se" else ", sensitivity A"))
         rows.append({"model": nm, "family": fam,
                      "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi,
@@ -126,6 +127,8 @@ order = ["Baselines (experts)", "WSP edits E1–E3 (experts)", "WSP Phase 3 (exp
          "SAM bbox", "SAM mask", "Reference"] + list(P4.values()) + ["Phase 4 embedding probes (F04)",
                                                                       "Phase 4 embedding probes (F04), sensitivity A",
                                                                       "Phase 4 GLoRI pathology scores (sensitivity)",
+                                                                      "Phase 4 MedSigLIP probes (D49)",
+                                                                      "Phase 4 MedSigLIP probes (D49), best C",
                                                                       "Phase 4 feature fusion (F01/F03/F05–F07)",
                                                                       "Phase 4 late fusion (F09)", "Phase 4 fusion, GLoRI sensitivity",
                                                                       "Age + image comparator (clinical input)"]
@@ -133,7 +136,7 @@ S["fo"] = S.family.map({f: i for i, f in enumerate(order)}).fillna(99)
 S = S.sort_values(["fo", "AUC"], ascending=[True, True]).reset_index(drop=True)
 # dark, well-separated colours (high contrast on white; extra entries reserved for later families)
 DARK = ["#08306b", "#d35400", "#00441b", "#6a1b9a", "#806000", "#2f4f4f", "#000000", "#b8005c", "#1f5fa8",
-        "#2e7d32", "#8b0000", "#00838f", "#5c4033", "#3f007d", "#d62728", "#bf00bf", "#e69f00"]
+        "#2e7d32", "#8b0000", "#00838f", "#5c4033", "#3f007d", "#d62728", "#bf00bf", "#e69f00", "#004d40", "#7f3b08", "#4a148c"]
 cols = dict(zip(order, DARK))
 fig, ax = plt.subplots(figsize=(12.5, 0.24 * len(S) + 1.6))
 yy = np.arange(len(S))[::-1]

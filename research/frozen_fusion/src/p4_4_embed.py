@@ -32,6 +32,7 @@ FF = ek.FF
 CONDS = ["I0_full", "I1_experts", "I2_sam_bbox", "I3_sam_mask"]
 ENC = {"moco": ("moco_P0_{c}.npz", "emb"), "chexfound": ("chexfound_P0_{c}.npz", "cls"),
        "chexfound_patch": ("chexfound_P0_{c}.npz", "patch_mean"),
+       "medsiglip": ("medsiglip_P0_{c}.npz", "emb"),  # D49 companion encoder (MedSigLIP-448 pooled)
        "glori": ("glori_P0_{c}.npz", "logits")}  # D39 sensitivity: 40 GLoRI pathology logits (never in primary sets)
 KS, CS, CS_DIRECT = [4, 8, 16], [0.001, 0.01, 0.1, 1, 10], [0.0001, 0.001, 0.01, 0.1, 1]
 M = pd.read_csv(os.path.join(FF, "data", "manifest.csv.gz"))

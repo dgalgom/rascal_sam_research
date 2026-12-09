@@ -342,3 +342,19 @@ F08 (nonlinear/sparse, exploratory) and P1 robust preprocessing are not in this 
 The app reproduces cached CheXFound and GLoRI features (≤ 6×10⁻⁶). Timing: analysis 3.5–4.5 s and heatmap 7–9 s per image.
 *Environment issues:* Gradio 4.44 needs huggingface_hub < 0.26, fastapi 0.112.2 / starlette 0.38, httpx < 0.28 and pydantic 2.10 (pinned in `app/requirements.txt`).
 *Privacy:* binds to localhost by default, telemetry off, uploads deleted at the next analysis and at start. The bundle is CDSL-derived and stays local (`app/.gitignore`).
+
+**D49 — MedGemma 2 evaluation plan (2026-12-04).** *User decisions:* test only `medgemma-2-E4B-it` (26B-A4B is not tested: about 52 GB bf16, more than the free RAM). Use all three readouts: embeddings, yes/no question scores and the zero-shot 30-day-death question. Add a Brixia-based severity score as a sensitivity substitute for GEO/OPC in F02; the locked F02 is unchanged. Companion encoder at my discretion: MedSigLIP-448 is added, since the model card recommends it for classification. Full image first; expert bbox only if MedGemma is competitive on I0. No need to notify other server users.
+*Protocol:* locked in `frozen_fusion/configs/experiment.json` → `medgemma2` before any label use. It fixes the system prompt and context, 14 yes/no questions (6 Brixia zones, consolidation, GGO, effusion, edema, cardiomegaly, devices, severe, zero-shot 30-day death), the logit-difference score, deterministic decoding with thinking off, and embedding pooling (image-token mean + final token, middle and last layer). It also fixes the analysis: the same folds, probes, rules and statistics as P4.4/P4.5. `max_soft_tokens` (280 vs 1,120) and dtype are chosen in a label-free pilot, by latency and answer sanity only.
+*Steps:* M0 access + environment; M1 label-free pilot (2 NIH + 20 local images); M2 extraction (detached, resumable); M3 analysis; M4 report, README, push.
+*Update 2026-12-04, user go-ahead for an unattended run:* "chain the full extraction after the pilot". The pilot and I0 extraction run detached on the server (`frozen_fusion/src/run_medgemma_pilot.sh`, then `run_full_extraction.sh`); the user's PC may be off. Settings are chosen automatically by `src/medgemma_decide.py`, using only the locked label-free rules:
+* *gate:* all 22 pilot images scored, scores finite, and cached vs full-forward |Δscore| < 0.05 on both NIH images. If the gate fails, MedGemma is not run;
+* `max_soft_tokens`: 1,120 if the projected full I0 time is ≤ 24 h, else 280;
+* *dtype:* bf16 unless fp32 ran, was faster and ≥ 40 GB RAM is free.
+MedSigLIP I0 runs first. Every choice is written to `logs/medgemma2_pilot/decision.json`.
+*Download:* the single-stream HF download collapsed to 1 MB/s, so it was replaced by an 8-connection range download with SHA-256 verification (`src/dl_parallel.py`). Weights are in `frozen_fusion/models/medgemma2/` (gitignored).
+
+**D50 — MedSigLIP results; MedGemma pilot fix (2026-12-09).** Report: `frozen_fusion/reports/P4.7_medgemma_medsiglip.md`.
+* *MedSigLIP-448, I0:* direct probe 0.779 [0.732, 0.823]; PCA probe 0.766. Compared with B2: +0.040, p = 0.095. Compared with CheXFound direct: −0.020, p = 0.28 (ρ 0.73). NA leak 0.66 is the lowest so far; without the conflicts, 0.821. Second-best single encoder, with little complementarity to CheXFound.
+* *MedGemma pilot:* the 4 Dec chain crashed at load because the SDPA attention argument is rejected by the audio sub-model; the gate held. Fixed by removing the argument.
+* *dtype:* bf16 fails the cached-vs-full gate (|Δ| 0.09–0.14) and takes 155 s per image. fp32 passes (|Δ| < 1e-5) at 54 s per image and 33 GB, so fp32 is chosen under the dtype rule.
+* *Status:* pilot rerun and full I0 extraction relaunched detached (`logs/medgemma2_pilot/status.txt`). The failed run is archived in `logs/medgemma2_pilot/failed_run_20261204/`.

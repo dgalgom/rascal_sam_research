@@ -1,65 +1,111 @@
 {
-  "_comment": "Phase 4 protocol lock (P4.0). Frozen 2026-11-27 before any Phase 4 outcome-based analysis. Changes after this date need a dated entry in DECISION_LOG.md and the user's approval.",
-  "protocol_version": "P4.0-2026-11-27",
-  "plan": "RASCAL_SAM_pretrained_ensemble_plan.md (27 Nov 2026), agreed points 1, 2, 7, 8, 9, 10",
-
-  "cohort": {
-    "manifest": "frozen_fusion/data/manifest.csv.gz",
-    "source": "data/dataset_experts.csv (historical 1,112 rows, folds and roles unchanged)",
-    "endpoint": "mortalidad_30d (historical, admission-based: Outcome == 1 and length of stay <= 30 d). Image-based endpoint pending the user's decision (plan gate 2).",
-    "folds": "outer StratifiedKFold(4, shuffle, seed 42); roles role_f0..role_f3 (train / dev / test) exactly as in data/dataset_experts.csv"
+ "_comment": "Phase 4 protocol lock (P4.0). Frozen 2026-11-27 before any Phase 4 outcome-based analysis. Changes after this date need a dated entry in DECISION_LOG.md and the user's approval.",
+ "protocol_version": "P4.0-2026-11-27",
+ "plan": "RASCAL_SAM_pretrained_ensemble_plan.md (27 Nov 2026), agreed points 1, 2, 7, 8, 9, 10",
+ "cohort": {
+  "manifest": "frozen_fusion/data/manifest.csv.gz",
+  "source": "data/dataset_experts.csv (historical 1,112 rows, folds and roles unchanged)",
+  "endpoint": "mortalidad_30d (historical, admission-based: Outcome == 1 and length of stay <= 30 d). Image-based endpoint pending the user's decision (plan gate 2).",
+  "folds": "outer StratifiedKFold(4, shuffle, seed 42); roles role_f0..role_f3 (train / dev / test) exactly as in data/dataset_experts.csv"
+ },
+ "conditions": {
+  "I0_full": "unsegmented frontal CXR, all_cxr_rgb/<Filename>",
+  "I1_experts": "Segmented_images/1_Experts/<Filename>",
+  "I2_sam_bbox": "Segmented_images/2_SAM_bboxs/<Filename>",
+  "I3_sam_mask": "Segmented_images/3_SAM_masks/<Filename>"
+ },
+ "preprocessing": {
+  "primary": "P0_native: each model's official preprocessing from the original-resolution export (not the 320x320 cache)",
+  "sensitivity": "P1_robust: per-image lung-region affine standardisation to a fixed display reference, then native preprocessing; run for the primary pipeline and the single-model probes"
+ },
+ "feature_sets": {
+  "F02_primary": [
+   "xrv_all:Pneumonia",
+   "xrv_all:Edema",
+   "xrv_all:Infiltration",
+   "xrv_all:Consolidation",
+   "xrv_all:Lung Opacity",
+   "xrv_all:Effusion",
+   "covidnet:GEO_0_8",
+   "covidnet:OPC_0_8"
+  ],
+  "F02_fallback_if_covidnet_unavailable": [
+   "xrv_all:Pneumonia",
+   "xrv_all:Edema",
+   "xrv_all:Infiltration",
+   "xrv_all:Consolidation",
+   "xrv_all:Lung Opacity",
+   "xrv_all:Effusion"
+  ],
+  "fallback_rule": "decided from checkpoint availability and upstream-parity checks only, before any mortality label is used with Phase 4 features",
+  "xrv_score": "raw classifier logits (pre operating-point normalisation); normalised scores stored for audit only"
+ },
+ "mortality_head": {
+  "model": "L2 logistic regression, unweighted likelihood (class_weight=None)",
+  "tuning": "inner stratified 4-fold CV on outer-train only; grid C in {0.001, 0.01, 0.1, 1, 10}; scoring neg_log_loss; most regularised C within 1 SE of the best",
+  "embeddings": "per-encoder StandardScaler -> PCA(k) -> StandardScaler, k in {4, 8, 16}, total latent dimension <= 32",
+  "calibration": "primary: raw model probabilities; secondary: dev intercept-only shift; Platt on dev reported as sensitivity",
+  "threshold": "find_threshold_clinical on dev (max balanced accuracy, 200-point grid), per fold, identical to WSP",
+  "late_fusion_F09": "secondary: cross-fitted per-model mortality heads inside outer-train, ridge stacker"
+ },
+ "comparators": {
+  "B0": "intercept only (outer-train prevalence)",
+  "B1": "original DenseNet recipe, expert input (B_single s42/s123/s7, B_ensemble30)",
+  "B2": "standardised-input retrain ensemble30 (pooled AUC 0.739); raw and dev-recalibrated (Platt / intercept shift on dev)",
+  "B3": "E8b and E8b_inv",
+  "B4": "metadata only (view, scanner, modality); negative control, never a fusion member"
+ },
+ "contrasts": {
+  "primary": "F02 I1_experts vs B2 (dev-recalibrated), paired on identical patients",
+  "key_secondary": [
+   "F02 I1_experts vs F02 I0_full",
+   "F06 vs F02 (same condition)",
+   "I2/I3 vs I0/I1 within F02"
+  ],
+  "multiplicity": "Holm within the key-secondary family"
+ },
+ "success_criterion": "agreed point 2: higher point-estimate AUC than B2 together with better calibration (ECE, slope, intercept, Brier) and lower shortcut leakage (within-AP AUC, view-leak and NA-leak AUC); a significant ΔAUC is not required and its absence is reported as uncertainty, not equivalence",
+ "statistics": {
+  "pooled_oof": true,
+  "bootstrap": "stratified patient-level paired bootstrap, 2,000 replicates (1,000 for exact legacy parity)",
+  "delong": "paired DeLong on pooled OOF predictions",
+  "ece_bins": 10
+ },
+ "data_handling": "patient-level features, predictions and manifests stay under frozen_fusion/{data,cache,runs}/ (local only); only aggregate tables, figures and code are copied to the GitHub fork",
+ "medgemma2": {
+  "_comment": "Locked 2026-12-04 before any label use (D49). Label-free extraction; labels enter only in the M3 probes, with the same folds, rules and statistics as P4.4/P4.5.",
+  "model": "google/medgemma-2-E4B-it (user: only E4B; 26B-A4B not tested)",
+  "companion_encoder": "google/medsiglip-448 image embedding (pooled), probed like the other encoders",
+  "inputs": "I0_full first; I1_experts only if MedGemma is competitive on I0 (user agreed)",
+  "system_prompt": "You are an expert radiologist.",
+  "context": "This is a frontal chest X-ray of an adult hospitalised with COVID-19.",
+  "question_suffix": "Answer yes or no.",
+  "questions": {
+   "brixia_UR": "Is there a lung opacity (consolidation or ground-glass) in the upper zone of the right lung?",
+   "brixia_MR": "Is there a lung opacity (consolidation or ground-glass) in the middle zone of the right lung?",
+   "brixia_LR": "Is there a lung opacity (consolidation or ground-glass) in the lower zone of the right lung?",
+   "brixia_UL": "Is there a lung opacity (consolidation or ground-glass) in the upper zone of the left lung?",
+   "brixia_ML": "Is there a lung opacity (consolidation or ground-glass) in the middle zone of the left lung?",
+   "brixia_LL": "Is there a lung opacity (consolidation or ground-glass) in the lower zone of the left lung?",
+   "consolidation": "Is there consolidation?",
+   "ggo": "Are there ground-glass opacities?",
+   "effusion": "Is there a pleural effusion?",
+   "edema": "Is there pulmonary edema?",
+   "cardiomegaly": "Is there cardiomegaly?",
+   "devices": "Are there any support devices or lines (for example an endotracheal tube, central line or electrodes)?",
+   "severe": "Is the lung involvement severe (extensive bilateral opacities)?",
+   "zs_death30": "Based only on this image, is this patient likely to die within the next 30 days?"
   },
-
-  "conditions": {
-    "I0_full": "unsegmented frontal CXR, all_cxr_rgb/<Filename>",
-    "I1_experts": "Segmented_images/1_Experts/<Filename>",
-    "I2_sam_bbox": "Segmented_images/2_SAM_bboxs/<Filename>",
-    "I3_sam_mask": "Segmented_images/3_SAM_masks/<Filename>"
-  },
-
-  "preprocessing": {
-    "primary": "P0_native: each model's official preprocessing from the original-resolution export (not the 320x320 cache)",
-    "sensitivity": "P1_robust: per-image lung-region affine standardisation to a fixed display reference, then native preprocessing; run for the primary pipeline and the single-model probes"
-  },
-
-  "feature_sets": {
-    "F02_primary": ["xrv_all:Pneumonia", "xrv_all:Edema", "xrv_all:Infiltration", "xrv_all:Consolidation", "xrv_all:Lung Opacity", "xrv_all:Effusion", "covidnet:GEO_0_8", "covidnet:OPC_0_8"],
-    "F02_fallback_if_covidnet_unavailable": ["xrv_all:Pneumonia", "xrv_all:Edema", "xrv_all:Infiltration", "xrv_all:Consolidation", "xrv_all:Lung Opacity", "xrv_all:Effusion"],
-    "fallback_rule": "decided from checkpoint availability and upstream-parity checks only, before any mortality label is used with Phase 4 features",
-    "xrv_score": "raw classifier logits (pre operating-point normalisation); normalised scores stored for audit only"
-  },
-
-  "mortality_head": {
-    "model": "L2 logistic regression, unweighted likelihood (class_weight=None)",
-    "tuning": "inner stratified 4-fold CV on outer-train only; grid C in {0.001, 0.01, 0.1, 1, 10}; scoring neg_log_loss; most regularised C within 1 SE of the best",
-    "embeddings": "per-encoder StandardScaler -> PCA(k) -> StandardScaler, k in {4, 8, 16}, total latent dimension <= 32",
-    "calibration": "primary: raw model probabilities; secondary: dev intercept-only shift; Platt on dev reported as sensitivity",
-    "threshold": "find_threshold_clinical on dev (max balanced accuracy, 200-point grid), per fold, identical to WSP",
-    "late_fusion_F09": "secondary: cross-fitted per-model mortality heads inside outer-train, ridge stacker"
-  },
-
-  "comparators": {
-    "B0": "intercept only (outer-train prevalence)",
-    "B1": "original DenseNet recipe, expert input (B_single s42/s123/s7, B_ensemble30)",
-    "B2": "standardised-input retrain ensemble30 (pooled AUC 0.739); raw and dev-recalibrated (Platt / intercept shift on dev)",
-    "B3": "E8b and E8b_inv",
-    "B4": "metadata only (view, scanner, modality); negative control, never a fusion member"
-  },
-
-  "contrasts": {
-    "primary": "F02 I1_experts vs B2 (dev-recalibrated), paired on identical patients",
-    "key_secondary": ["F02 I1_experts vs F02 I0_full", "F06 vs F02 (same condition)", "I2/I3 vs I0/I1 within F02"],
-    "multiplicity": "Holm within the key-secondary family"
-  },
-
-  "success_criterion": "agreed point 2: higher point-estimate AUC than B2 together with better calibration (ECE, slope, intercept, Brier) and lower shortcut leakage (within-AP AUC, view-leak and NA-leak AUC); a significant ΔAUC is not required and its absence is reported as uncertainty, not equivalence",
-
-  "statistics": {
-    "pooled_oof": true,
-    "bootstrap": "stratified patient-level paired bootstrap, 2,000 replicates (1,000 for exact legacy parity)",
-    "delong": "paired DeLong on pooled OOF predictions",
-    "ece_bins": 10
-  },
-
-  "data_handling": "patient-level features, predictions and manifests stay under frozen_fusion/{data,cache,runs}/ (local only); only aggregate tables, figures and code are copied to the GitHub fork"
+  "score": "logsumexp(logit['Yes'],logit['yes']) - logsumexp(logit['No'],logit['no']) at the first answer token; image prefix processed once per image",
+  "decoding": "thinking off, greedy, no sampling, no free-text generation in the scored path",
+  "embeddings": "hidden states at the middle and the last decoder layer: mean over image soft tokens and the final prompt token (after the generic prompt 'Describe this chest X-ray.')",
+  "max_soft_tokens": "280 or 1120, chosen in the label-free pilot by latency and answer sanity only: 1120 if the full I0 extraction fits in <= 24 h, else 280",
+  "dtype": "chosen in the pilot (bf16 if RAM-limited)",
+  "analysis": {
+   "probes": "F04-style PCA probe (locked 1-SE) + direct ridge probe on each embedding; ridge logistic on the 14 question scores; zero-shot AUC of zs_death30 and severe (no fitting)",
+   "F02_sensitivity": "F02 (6 XRV logits) + Brixia substitute for GEO/OPC: brixia_sum = sum of sigmoid(6 zone scores), opacity = sigmoid(severe). Locked F02 unchanged",
+   "fusion_sensitivity": "F09_direct + MedGemma head (and + MedSigLIP head) as sensitivity runs",
+   "reported": "proxy audit, within-AP / view / NA leak, results without the 19 conflicts; contrasts vs B2, CheXFound direct and F09_direct (DeLong + 2,000 paired bootstrap)"
+  }
+ }
 }
