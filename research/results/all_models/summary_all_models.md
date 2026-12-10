@@ -206,6 +206,29 @@
 | Late fusion, PCA heads (F09), SAM mask | Phase 4 late fusion (F09) | 0.655 [0.594, 0.714] | 0.608 | 0.015 | 0.99 | 0.62 / 0.54 | 0.71 |
 | Late fusion, direct heads (F09), SAM mask | Phase 4 late fusion (F09) | 0.731 [0.675, 0.780] | 0.699 | 0.025 | 0.99 | 0.74 / 0.63 | 0.74 |
 | Late fusion + GLoRI head, SAM mask | Phase 4 fusion, GLoRI sensitivity | 0.661 [0.601, 0.718] | 0.621 | 0.014 | 0.99 | 0.83 / 0.33 | 0.71 |
+| MedGemma image tokens, mid layer pca probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.737 [0.684, 0.784] | 0.713 | 0.009 | 0.98 | 0.61 / 0.72 | 0.71 |
+| MedGemma image tokens, mid layer pca probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.737 [0.684, 0.784] | 0.713 | 0.009 | 0.98 | 0.61 / 0.72 | 0.71 |
+| MedGemma image tokens, mid layer direct probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.746 [0.693, 0.792] | 0.718 | 0.018 | 1.00 | 0.61 / 0.76 | 0.70 |
+| MedGemma image tokens, mid layer direct probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.752 [0.699, 0.798] | 0.729 | 0.008 | 0.99 | 0.65 / 0.72 | 0.71 |
+| MedGemma image tokens, last layer pca probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.692 [0.633, 0.744] | 0.651 | 0.018 | 0.97 | 0.54 / 0.73 | 0.71 |
+| MedGemma image tokens, last layer pca probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.715 [0.658, 0.766] | 0.675 | 0.005 | 0.98 | 0.63 / 0.63 | 0.68 |
+| MedGemma image tokens, last layer direct probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.723 [0.666, 0.776] | 0.691 | 0.020 | 0.96 | 0.51 / 0.74 | 0.72 |
+| MedGemma image tokens, last layer direct probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.724 [0.668, 0.779] | 0.689 | 0.006 | 0.97 | 0.60 / 0.69 | 0.72 |
+| MedGemma final token, mid layer pca probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.696 [0.642, 0.747] | 0.667 | 0.002 | 1.00 | 0.73 / 0.48 | 0.63 |
+| MedGemma final token, mid layer pca probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.708 [0.657, 0.757] | 0.671 | 0.010 | 1.01 | 0.57 / 0.67 | 0.66 |
+| MedGemma final token, mid layer direct probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.739 [0.688, 0.786] | 0.708 | 0.019 | 1.00 | 0.55 / 0.77 | 0.66 |
+| MedGemma final token, mid layer direct probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.739 [0.686, 0.789] | 0.705 | 0.016 | 0.97 | 0.53 / 0.80 | 0.68 |
+| MedGemma final token, last layer pca probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.670 [0.616, 0.723] | 0.638 | 0.004 | 1.00 | 0.61 / 0.62 | 0.58 |
+| MedGemma final token, last layer pca probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.683 [0.629, 0.733] | 0.662 | 0.014 | 1.00 | 0.61 / 0.61 | 0.57 |
+| MedGemma final token, last layer direct probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.697 [0.646, 0.747] | 0.675 | 0.005 | 1.00 | 0.52 / 0.71 | 0.58 |
+| MedGemma final token, last layer direct probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.713 [0.661, 0.762] | 0.687 | 0.013 | 1.00 | 0.60 / 0.69 | 0.63 |
+| MedGemma 14 question scores direct probe, full image | Phase 4 MedGemma 2 E4B (D51) | 0.666 [0.610, 0.721] | 0.669 | 0.022 | 0.99 | 0.46 / 0.72 | 0.45 |
+| MedGemma 14 question scores direct probe, full image (best C) | Phase 4 MedGemma 2 E4B (D51) | 0.678 [0.622, 0.734] | 0.667 | 0.011 | 0.99 | 0.41 / 0.77 | 0.48 |
+| XRV-6 + MedGemma Brixia substitute (F02 sens.), full image | Phase 4 fusion + MedGemma/MedSigLIP (sensitivity) | 0.701 [0.646, 0.751] | 0.705 | 0.011 | 1.00 | 0.64 / 0.60 | 0.65 |
+| XRV-6 + MedGemma Brixia substitute (F02 sens.), full image (best C) | Phase 4 fusion + MedGemma/MedSigLIP (sensitivity) | 0.700 [0.646, 0.753] | 0.701 | 0.013 | 1.00 | 0.73 / 0.51 | 0.67 |
+| Late fusion + MedGemma head, full image | Phase 4 fusion + MedGemma/MedSigLIP (sensitivity) | 0.793 [0.748, 0.834] | 0.769 | 0.018 | 1.03 | 0.56 / 0.79 | 0.74 |
+| Late fusion + MedSigLIP head, full image | Phase 4 fusion + MedGemma/MedSigLIP (sensitivity) | 0.802 [0.756, 0.843] | 0.779 | 0.015 | 1.00 | 0.76 / 0.65 | 0.72 |
+| Late fusion + MedGemma + MedSigLIP heads, full image | Phase 4 fusion + MedGemma/MedSigLIP (sensitivity) | 0.800 [0.753, 0.843] | 0.778 | 0.019 | 1.00 | 0.69 / 0.71 | 0.72 |
 | image only (CheXFound direct, full image) | Age + image comparator (clinical input) | 0.799 [0.756, 0.840] | 0.781 | 0.024 | 0.96 | 0.72 / 0.72 | 0.76 |
 | age only | Age + image comparator (clinical input) | 0.736 [0.687, 0.785] | 0.701 | 0.017 | 1.01 | 0.54 / 0.76 | 0.57 |
 | age + image (CheXFound direct, full image) | Age + image comparator (clinical input) | 0.795 [0.749, 0.837] | 0.770 | 0.019 | 1.03 | 0.70 / 0.75 | 0.68 |

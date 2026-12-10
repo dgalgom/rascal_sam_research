@@ -358,3 +358,12 @@ MedSigLIP I0 runs first. Every choice is written to `logs/medgemma2_pilot/decisi
 * *MedGemma pilot:* the 4 Dec chain crashed at load because the SDPA attention argument is rejected by the audio sub-model; the gate held. Fixed by removing the argument.
 * *dtype:* bf16 fails the cached-vs-full gate (|Δ| 0.09–0.14) and takes 155 s per image. fp32 passes (|Δ| < 1e-5) at 54 s per image and 33 GB, so fp32 is chosen under the dtype rule.
 * *Status:* pilot rerun and full I0 extraction relaunched detached (`logs/medgemma2_pilot/status.txt`). The failed run is archived in `logs/medgemma2_pilot/failed_run_20261204/`.
+
+**D51 — MedGemma 2 results (2026-12-10).** Full I0 extraction: 1,112 images in 15.1 h (fp32, 280 soft tokens, 45.6 s/img), no failures. Analysis: `src/p4_7_medgemma.py`, report `frozen_fusion/reports/P4.7_medgemma_medsiglip.md`.
+*Results:*
+* best MedGemma readout (image-token mean, middle layer, direct probe): 0.746. Equal to B2 (+0.008, p = 0.79), below CheXFound (−0.053, p = 0.018); highest view leak of any encoder (0.79);
+* other readouts: last layer and final token 0.67–0.74; 14 question scores 0.666 (NA leak 0.45, the lowest);
+* zero-shot death logit 0.698 without fitting; in free text the model refuses to answer;
+* Brixia substitute in F02: +0.022 (p = 0.085);
+* F09_direct + MedGemma 0.793, + MedSigLIP 0.802, + both 0.800, all equal to F09_direct (p ≥ 0.17). Without the 19 conflicting labels, F09 + MedSigLIP reaches 0.848.
+*Decisions:* per the locked rule, I1 is not run for MedGemma (not competitive on I0). The app is unchanged (CheXFound), pending the user's decision.

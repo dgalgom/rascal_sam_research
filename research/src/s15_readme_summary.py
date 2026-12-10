@@ -103,6 +103,25 @@ if os.path.exists(f5):
                      "p_vs_B_single": np.nan, "AUC_within_AP": r.AUC_within_AP,
                      "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC, "ECE": r.ECE, "Brier": r.Brier,
                      "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
+# MedGemma 2 E4B (P4.7, D49–D51): embedding/question probes, Brixia F02 substitute, fusion + MedGemma/MedSigLIP (sensitivity)
+MGN = {"mg_img_mean_mid": "MedGemma image tokens, mid layer", "mg_img_mean_last": "MedGemma image tokens, last layer",
+       "mg_final_mid": "MedGemma final token, mid layer", "mg_final_last": "MedGemma final token, last layer",
+       "mg_questions": "MedGemma 14 question scores", "S_F02_brixia": "XRV-6 + MedGemma Brixia substitute (F02 sens.)",
+       "S_F09_medgemma": "Late fusion + MedGemma head", "S_F09_medsiglip": "Late fusion + MedSigLIP head",
+       "S_F09_both": "Late fusion + MedGemma + MedSigLIP heads"}
+f7 = os.path.join(FFR, "P4_7_metrics.csv")
+if os.path.exists(f7):
+    m = pd.read_csv(f7)
+    for _, r in m[m.pipeline.str.endswith("|raw") & ~m.pipeline.str.startswith("B")].iterrows():
+        parts = r.pipeline.split("|")
+        st, rule = parts[0], parts[-2]
+        probe = f" {parts[1]} probe" if len(parts) == 5 else ""
+        nm = f"{MGN.get(st, st)}{probe}, full image" + ("" if rule == "1se" else " (best C)")
+        fam = ("Phase 4 MedGemma 2 E4B (D51)" if st.startswith("mg_") else "Phase 4 fusion + MedGemma/MedSigLIP (sensitivity)")
+        rows.append({"model": nm, "family": fam, "AUC": r.AUC, "AUC_lo": r.AUC_lo, "AUC_hi": r.AUC_hi,
+                     "p_vs_B_single": np.nan, "AUC_within_AP": r.AUC_within_AP,
+                     "view_leak": r.view_leak_AUC_AP_vs_PA, "NA_leak": r.NA_leak_AUC, "ECE": r.ECE, "Brier": r.Brier,
+                     "E_O": r.E_O, "Sens": r.Sens, "Spec": r.Spec, "BalAcc": r.BalAcc})
 # Age + image comparator (P4.6, D42 design): clinical input, NOT an image-only model
 f6 = os.path.join(FFR, "P4_6_age_image_metrics.csv")
 if os.path.exists(f6):
@@ -131,12 +150,14 @@ order = ["Baselines (experts)", "WSP edits E1–E3 (experts)", "WSP Phase 3 (exp
                                                                       "Phase 4 MedSigLIP probes (D49), best C",
                                                                       "Phase 4 feature fusion (F01/F03/F05–F07)",
                                                                       "Phase 4 late fusion (F09)", "Phase 4 fusion, GLoRI sensitivity",
+                                                                      "Phase 4 MedGemma 2 E4B (D51)",
+                                                                      "Phase 4 fusion + MedGemma/MedSigLIP (sensitivity)",
                                                                       "Age + image comparator (clinical input)"]
 S["fo"] = S.family.map({f: i for i, f in enumerate(order)}).fillna(99)
 S = S.sort_values(["fo", "AUC"], ascending=[True, True]).reset_index(drop=True)
 # dark, well-separated colours (high contrast on white; extra entries reserved for later families)
 DARK = ["#08306b", "#d35400", "#00441b", "#6a1b9a", "#806000", "#2f4f4f", "#000000", "#b8005c", "#1f5fa8",
-        "#2e7d32", "#8b0000", "#00838f", "#5c4033", "#3f007d", "#d62728", "#bf00bf", "#e69f00", "#004d40", "#7f3b08", "#4a148c"]
+        "#2e7d32", "#8b0000", "#00838f", "#5c4033", "#3f007d", "#d62728", "#bf00bf", "#e69f00", "#004d40", "#7f3b08", "#4a148c", "#9e0142", "#1b7837"]
 cols = dict(zip(order, DARK))
 fig, ax = plt.subplots(figsize=(12.5, 0.24 * len(S) + 1.6))
 yy = np.arange(len(S))[::-1]

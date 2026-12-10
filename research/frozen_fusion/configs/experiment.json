@@ -105,7 +105,8 @@
    "probes": "F04-style PCA probe (locked 1-SE) + direct ridge probe on each embedding; ridge logistic on the 14 question scores; zero-shot AUC of zs_death30 and severe (no fitting)",
    "F02_sensitivity": "F02 (6 XRV logits) + Brixia substitute for GEO/OPC: brixia_sum = sum of sigmoid(6 zone scores), opacity = sigmoid(severe). Locked F02 unchanged",
    "fusion_sensitivity": "F09_direct + MedGemma head (and + MedSigLIP head) as sensitivity runs",
-   "reported": "proxy audit, within-AP / view / NA leak, results without the 19 conflicts; contrasts vs B2, CheXFound direct and F09_direct (DeLong + 2,000 paired bootstrap)"
+   "reported": "proxy audit, within-AP / view / NA leak, results without the 19 conflicts; contrasts vs B2, CheXFound direct and F09_direct (DeLong + 2,000 paired bootstrap)",
+   "fusion_heads_locked_2026_12_09": "Locked before any MedGemma output was compared with labels: MedGemma head in S_F09 = direct ridge probe on img_mean_mid (image-token mean, middle decoder layer 21; middle layers of decoder LLMs usually carry the richest visual features). Stacks (sensitivity): S_F09_medgemma = F09_direct members + MedGemma head; S_F09_medsiglip = + MedSigLIP direct head; S_F09_both = + both. Brixia F02 substitute: S_F02_brixia = XRV-6 + [sum of sigmoid(6 zone scores), sigmoid(severe)]. Question-score head: direct ridge on the 14 scores. Zero-shot (no fitting): AUC of zs_death30, severe and brixia_sum. All four embeddings get the F04 PCA (locked 1-SE) and direct probes; contrasts vs B2 dev-Platt, CheXFound direct, F09_direct (DeLong + 2,000 paired bootstrap for dAUC, dAP, dBrier) and S_F02_brixia vs F02. No multiplicity adjustment (exploratory)."
   }
  }
 }
